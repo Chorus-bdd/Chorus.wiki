@@ -1,2 +1,2 @@
 # Chorus BDD Framework
-Chorus is a pure Java implementation of an integration testing framework, motivated by Behaviour Driven Development (BDD) techniques. It has been inspired by Cucumber and its BDD language Gherkin and is based around the key features found in these.
+Chorus is a pure Java implementation of an integration testing framework, motivated by Behaviour Driven Development (BDD) techniques. It has been inspired by Cucumber, and its BDD language Gherkin, and is based around the key features found in these.
