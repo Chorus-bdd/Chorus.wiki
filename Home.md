@@ -2,9 +2,7 @@
 
 **What is Chorus?**
 
-Chorus is a Behaviour Driven Development tool written in Java.
-In common with the Cucumber project (amongst others) it supports tests written in the Gherkin language.
-Chorus is an interpreter for Gherkin, and provides an execution framework for Gherkin-based tests.
+Chorus is a Behaviour Driven Development tool written in Java. Just like the well-known Cucumber project, it supports tests written in the 'Plain English' Gherkin language. Chorus works well for component testing, but has an extra set of features to assist with the testing of distributed components (true integration testing, where tests have to span multiple components).  
 
 **Why not use Cucumber, Cuke4Duke, JCucumber, JBehave or (insert your framework here)?**
 
