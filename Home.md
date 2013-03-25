@@ -45,7 +45,7 @@ features to start the processes you want to test, or you can test components whi
 integration testing environment.
 
 Whichever approach you choose, these processes will need to be set up to export @Handler classes, so that the Chorus interpreter
-can connect up and remotely discover the @Step methods they support at runtime. (Chorus provides classes to allow you to easily
+can connect up and remotely discover the @Step methods they export at runtime. (Chorus provides classes to allow you to easily
 export handlers using JMX). You can then write features which contain steps which will be executed by these remote handlers.
 When the interpreter is run, it will connect to the remote components and attempt to match your plain English test steps
 against the @Step methods they export, and if it finds a match it will remotely execute the step logic.
