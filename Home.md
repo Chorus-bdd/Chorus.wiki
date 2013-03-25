@@ -2,7 +2,10 @@
 
 **What is Chorus?**
 
-Chorus is a Behaviour Driven Development tool written in Java. Just like the well-known Cucumber project, it supports tests written in the 'Plain English' Gherkin language. Chorus works well for component testing, but has an extra set of features to assist with the testing of distributed components (true integration testing, where tests have to span multiple components).  
+Chorus is a Behaviour Driven Development tool written in Java.
+Just like the well-known Cucumber project, it supports tests written in the 'Plain English' Gherkin language.
+Chorus works well for component testing, but has an extra set of features to assist with the testing of distributed
+components (true integration testing, where tests have to span multiple components).
 
 **Why not use Cucumber, Cuke4Duke, JCucumber, JBehave or (insert your framework here)?**
 
@@ -10,7 +13,7 @@ Chorus brings several unique features to the party:
 
 1. Built in support for distributed test steps (allow your BDD test steps to span multiple components)
 2. Built in support for process control (start or stop processes as part of your test)
-3. Supports several language extensions to the basic Gherkin syntax
+3. Several language extensions to the basic Gherkin syntax
 
 The language extensions include:
 
@@ -24,8 +27,8 @@ Chorus is a pure-java solution with zero third party dependencies, which is easy
 First write tests in plain English (as .feature files according to the standard Gherkin syntax). You then run the Chorus
 interpreter and point it at the root directory where your feature files are located, and the interpreter will find all
 your test features and try to execute them. To make the tests pass, you need supply some java classes which implement
-the logic to run the test steps in your feature files. These classes are called 'Handler' classes in Chorus' parlance,
-and they are marked with the `@Handler` annotation.
+the logic to run the test steps in your feature files. These classes are called 'Handler' classes, and they are marked
+with the `@Handler` annotation.
 
 The Handler classes implement methods which are annotated with the `@Step` annotation. Each `@Step` annotation contains
 a regular expression. Each time the interpreter encounters a plain English test step in a feature file, it attempts to match
