@@ -17,7 +17,7 @@ The language extensions include:
 * 'Configurations' - run the same test more than once with your components in different configurations
 * 'Step-Macro' - Group common steps together for reuse within a Scenario
 
-In addition, Chorus is a pure-java solution with zero third party dependencies, which is easy to integrate with java projects.
+Chorus is a pure-java solution with zero third party dependencies, which is easy to integrate with java projects.
 
 **How do I use Chorus?**
 
