@@ -5,11 +5,11 @@
 Chorus is a Behaviour Driven Development tool written in Java.
 Just like the well-known Cucumber project, it supports tests written in the 'Plain English' Gherkin language.
 Chorus works well for component testing, but has an extra set of features to assist with the testing of distributed
-components (true integration testing, where tests have to span multiple components).
+components (true integration testing, where tests span multiple components).
 
-**Why not use Cucumber, Cuke4Duke, JCucumber, JBehave or (insert your framework here)?**
+**Why not use Cucumber, Cuke4Duke, JCucumber, JBehave or (insert your BDD framework here)?**
 
-Chorus brings several unique features to the party:
+Chorus adds several features:
 
 1. Built in support for distributed test steps (allow your BDD test steps to span multiple components)
 2. Built in support for process control (start or stop processes as part of your test)
@@ -17,10 +17,10 @@ Chorus brings several unique features to the party:
 
 The language extensions include:
 
-* 'Configurations' - run the same test more than once with your components in different configurations
-* 'Step-Macro' - Group common steps together for reuse within a Scenario
+* *Configurations* - run the same test more than once with your components in different configurations
+* *Step-Macro* - Group frequently used step sequences together for reuse within scenarios.
 
-Chorus is a pure-java solution with zero third party dependencies, which is easy to integrate with java projects.
+Chorus is also a pure-java solution with no third-party dependencies, which is easy to integrate with java projects.
 
 **How do I use Chorus?**
 
@@ -38,7 +38,7 @@ method will be executed.
 **How does distributed testing work in Chorus?**
 
 Chorus provides several features which make it much easier to test components in a distributed architecture.
-In fact, this is where the name Chorus comes from - the ability for multiple components to participate in a test feature
+In fact, this is where the name Chorus comes from - the ability for multiple components to participate in a test
 'in chorus'.
 
 Before you can test all these components, of course they have to be running. So you can either use Chorus' process control
