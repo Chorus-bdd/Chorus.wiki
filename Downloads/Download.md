@@ -1,4 +1,3 @@
-
 # Download Chorus #
 
 In general, the best way to get Chorus is to use the maven central repository
@@ -23,10 +22,7 @@ Alternatively, download links are below:
 
 ###1.5.1###
 
-[[chorus-1.5.1.jar|1.5.1/chorus-1.5.1.jar]]
-
-[[chorus-1.5.1-sources.jar|1.5.1/chorus-1.5.1-sources.jar]]
-
-[[chorus-spring-1.5.1.jar|1.5.1/chorus-spring-1.5.1.jar]]
-
-[[chorus-spring-1.5.1-sources.jar|1.5.1/chorus-spring-1.5.1-sources.jar]]
+[[chorus-1.5.1.jar|1.5.1/chorus-1.5.1.jar]]  
+[[chorus-1.5.1-sources.jar|1.5.1/chorus-1.5.1-sources.jar]]  
+[[chorus-spring-1.5.1.jar|1.5.1/chorus-spring-1.5.1.jar]]  
+[[chorus-spring-1.5.1-sources.jar|1.5.1/chorus-spring-1.5.1-sources.jar]]  
