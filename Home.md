@@ -1,15 +1,14 @@
-# Introduction to Chorus #
 
 **What is Chorus?**
 
-Chorus is a Behaviour Driven Development tool written in Java.
+Chorus is a Behaviour Driven Development testing utility written in Java.
 Just like the well-known Cucumber project, it supports tests written in the 'Plain English' Gherkin language.
 Chorus works well for component testing, but has an extra set of features to assist with the testing of distributed
 components (true integration testing, where tests span multiple components).
 
 **Why not use Cucumber, Cuke4Duke, JCucumber, JBehave or (insert your BDD framework here)?**
 
-Chorus adds several features:
+Chorus brings several new features to the party:
 
 1. Built in support for distributed test steps (allow your BDD test steps to span multiple components)
 2. Built in support for process control (start or stop processes as part of your test)
@@ -17,8 +16,8 @@ Chorus adds several features:
 
 The language extensions include:
 
-* *Configurations* - run the same test more than once with your components in different configurations
-* *Step-Macro* - Group frequently used step sequences together for reuse within scenarios.
+* *Step-Macro* - Group frequently used step sequences together for reuse within your scenarios.
+* *Configurations* - run the same feature more than once, with your components in different configurations
 
 Chorus is also a pure-java solution with no third-party dependencies, which is easy to integrate with java projects.
 
@@ -46,9 +45,9 @@ features to start the processes you want to test, or you can test components whi
 integration testing environment.
 
 Whichever approach you choose, these processes will need to be set up to export @Handler classes, so that the Chorus interpreter
-can connect up and remotely discover the @Step methods they export at runtime. (Chorus provides classes to allow you to easily
-export handlers using JMX). You can then write features which contain steps which will be executed by these remote handlers.
-When the interpreter is run, it will connect to the remote components and attempt to match your plain English test steps
+can connect up and remotely discover the @Step methods they export at runtime. (Chorus provides a mechanism to allow you to easily
+export handlers using JMX). You can then write features which reference the steps exported by these remote handlers.
+When the interpreter runs your features, it will connect to the remote components and attempt to match your Plain English test steps
 against the @Step methods they export, and if it finds a match it will remotely execute the step logic.
 
 
