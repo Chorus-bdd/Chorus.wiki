@@ -1,6 +1,8 @@
 
 ## Content
 
-* [[GettingStarted]]
-* Downloads
-* ... [[Download.md]]
+**Getting Started**
+* - [[GettingStarted]]
+* - [[SimpleExample]]
+**Resources**
+* - [[Download.md]]
