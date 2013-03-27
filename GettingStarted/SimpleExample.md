@@ -67,12 +67,12 @@ Then the java handler class:
 
 Some things to note about the above:
 
-* The **@Handler("Calculator")** annotation on the class file has the value **Calculator**.  
-This matches the feature name (the value after the **Feature:** in the .feature file).  
+* The `@Handler("Calculator")` annotation on the class file has the value **Calculator**.  
+This matches the feature name (the value after the `Feature:` in the .feature file).  
 This is how Chorus determines which Handler class to use when executing your feature.  
 (n.b. this default handler is actually optional, you can also share handlers between different features)  
 
-* We are using Chorus' built in **ChorusAssert** utility to make some assertions, you could use JUnit Assert, if you prefer.
+* We are using Chorus' built in `ChorusAssert` utility to make some assertions, you could use JUnit Assert, if you prefer.
 
 
 ## Running the test ##

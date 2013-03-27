@@ -14,6 +14,6 @@ pattern which can match against String values - in this case the String values a
 feature file).
 
 Each time the interpreter encounters a plain English test step in a feature file, it attempts to match the step text against 
-the Regular Expressions associated with the @Step methods. If it a match is found, then the annotated method will be executed.
+the Regular Expressions associated with the `@Step` methods. If it a match is found, then the annotated method will be executed.
 
 That's enough theory, time for a [[Simple Example|SimpleExample]]

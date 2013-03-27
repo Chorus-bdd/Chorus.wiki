@@ -1,10 +1,11 @@
-
 ## Content
 
 **Getting Started**  
 * - [[GettingStarted]]  
 * - [[SimpleExample]]
-**Distributed Testing**
+
+**Distributed Testing**  
 * - [[DistributedTestingIntro]]
+
 **Resources**  
 * - [[Download]]
