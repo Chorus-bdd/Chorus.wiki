@@ -1,6 +1,11 @@
-# Getting Started #
+# Simple Example #
 
 Let's look at a very simple example, which tests a Calculator.
+
+In this example we're just going to test a Calculator class. This is the sort of testing you might do in a JUnit test -
+except here we have the advantage of the Gherkin syntax which lets us describe how a Calculator works in plain English.
+The actual implementation of the Calculator is entirely independent from our plain English specification.
+
 To make this work you'll just need to create two files:
 
  1. A feature file, **Calculator.feature** - this contains the plain English test definition.
@@ -14,6 +19,7 @@ First here is the feature file:
     #File: Calculator.feature
     Feature: Calculator
         You should put a description of the feature under test here
+        In this test we'll check our Calculator can add two numbers
 
     Scenario: Add two numbers
         Given I have entered 50 into the calculator
