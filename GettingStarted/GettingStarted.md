@@ -16,4 +16,6 @@ feature file).
 Each time the interpreter encounters a plain English test step in a feature file, it attempts to match the step text against 
 the Regular Expressions associated with the `@Step` methods. If it a match is found, then the annotated method will be executed.
 
+This wiki does't document the core Gherkin syntax [[but you can find information here|https://github.com/cucumber/cucumber/wiki/Gherkin]] and on many other websites.
+
 That's enough theory, time for a [[Simple Example|SimpleExample]]
