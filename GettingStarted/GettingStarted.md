@@ -8,9 +8,12 @@ your test features and try to execute them. To make the tests pass, you need sup
 the logic to run the test steps in your feature files. These classes are called 'Handler' classes, and they are marked
 with the `@Handler` annotation.
 
-The Handler classes implement methods which are annotated with the `@Step` annotation. Each `@Step` annotation contains
-a regular expression. Each time the interpreter encounters a plain English test step in a feature file, it attempts to match
-the step text against the regular expressions defined for the @Step methods. If it a match is found, then the annotated
-method will be executed.
+The Handler classes implement test methods which are annotated with the `@Step` annotation. Each `@Step` annotation contains
+a Regular Expression. (If you are not very familiar with Regular Expressions, essentially a Regular Expression is a search
+pattern which can match against String values - in this case the String values are the plain English steps in the
+feature file).
 
-[[Simple Example|SimpleExample]]
+Each time the interpreter encounters a plain English test step in a feature file, it attempts to match the step text against 
+the Regular Expressions associated with the @Step methods. If it a match is found, then the annotated method will be executed.
+
+That's enough theory, time for a [[Simple Example|SimpleExample]]
