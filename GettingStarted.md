@@ -6,7 +6,7 @@ To make this work you'll just need to create two files:
  1. A feature file, **Calculator.feature** - this contains the plain English test definition.
  2. A java handler class **CalculatorHandler.java** which will execute the steps in the feature.
 
-You'll also need the class Calculator.java which we are going to test
+You'll also need the class **Calculator.java** which we are going to test
 You can find the code listing for that at the foot of this page.
 
 First here is the feature file:
