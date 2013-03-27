@@ -12,3 +12,5 @@ The Handler classes implement methods which are annotated with the `@Step` annot
 a regular expression. Each time the interpreter encounters a plain English test step in a feature file, it attempts to match
 the step text against the regular expressions defined for the @Step methods. If it a match is found, then the annotated
 method will be executed.
+
+[[Simple Example|SimpleExample]]
