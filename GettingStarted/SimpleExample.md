@@ -72,7 +72,8 @@ This matches the feature name (the value after the `Feature:` in the .feature fi
 This is how Chorus determines which Handler class to use when executing your feature.  
 (n.b. this default handler is actually optional, you can also share handlers between different features)  
 
-* We are using Chorus' built in `ChorusAssert` utility to make some assertions, you could use JUnit Assert, if you prefer.
+* We are using Chorus' built in `ChorusAssert` utility to make some assertions, this duplicates the API of JUnit Assert, but
+if you already have JUnit you may prefer to use that.
 
 
 ## Running the test ##
