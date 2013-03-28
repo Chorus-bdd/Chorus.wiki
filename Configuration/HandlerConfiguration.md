@@ -14,7 +14,7 @@ will allow you to place such configuration into properties files.
 
 Chorus properties files contain key value style properties in the following general form:
 
-    (handlerType).propertyGroup.propertyName=propertyValue
+    (handlerType.)propertyGroup.propertyName=propertyValue
 
 * **handlerType** identifies the handler type by which the property is used, e.g. **remoting** indicates the `RemotingHandler`
 * **propertyGroup** may have varying interpretations.
@@ -27,26 +27,25 @@ An example of a remoting property might therefore be
 
 This property would make the remoting handler attempt to connect to the tradeServer on network port 10811
 
-The **handlerType** token is only require where the properties file is a general file (e.g. chorus.properties). 
+The **handlerType** token is only required where the properties file is a general purpose file (e.g. chorus.properties). 
 This file may contain a mixture of properties for different handler types.
 
-In handler-specific properties files (e.g. chorus-remoting.properties) you can omit the handlerType token.
-When you omit the handlerType token, this is the 'short form' for setting properties.
+In *handler-specific* properties files (e.g. chorus-remoting.properties) you can omit the handlerType token.
 
 ## The **default** property group ##
 
 One very useful feature is the ability to set defaults for property values.  
  In chorus this is achieved by defining properties for the predefined propertyGroup named 'default'
 
-Let's imagine all my remote components are going to listen for connections on the same port, port 10811
+Let's imagine all my remote components are going to listen for connections on the same port, port 10811  
 I could declare the port property for each of them, e.g.:
 
 * `remoting.tradeServer.port=18011`
 * `remoting.pricingServer.port=10811`
 * `remoting.salesUI.port=10811`
 
-but for a lot of components that would get boring pretty quickly.
-Instead I could simply set the following property, using the reomting default group:
+but if I have a lot of components that would get boring pretty quickly.
+Instead I could simply set the property for the remoting handler's default group:
 
 * `remoting.default.port=10811`
 
@@ -59,11 +58,13 @@ It will also look for properties files in the same directory as your feature fil
 
 The table below lists possible locations and paths for properties files 
 
-Where the same property is set in two files, the file with highest precedence will be used according to the table below  
- This allows you to set defaults at a higher level which are overridden in more specific files.
+Where the same property is set in two files, the file with highest precedence will be used according to the table below.
+This allows you to set defaults at a higher level which are overridden in more specific files.
 
 Some of the property names use the feature name, handler type and feature configuration.  
 For the examples below, we will use a feature called *calculator.feature*, the *remoting* handler and *config1*
+
+The short form of properties files omit the handlerType token from the propertyName
 
 ### Table of properties file locations: ###
 
