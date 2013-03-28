@@ -20,7 +20,7 @@ Or to use System Properties:
 ## Table of Chorus Interpreter Parameters ##
 <br/>
 
-<table>
+<table width="650px">
 <thead>
 <tr><th>Switch</th><th>Short Form</th><th>System Property</th><th>Is Mandatory</th><th>Default</th><th>Example</th><th>Description</th>
 </tr>
