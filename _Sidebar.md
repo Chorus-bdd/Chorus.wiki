@@ -5,7 +5,7 @@
 * - [[Simple Example|SimpleExample]]
 
 **Distributed Testing**  
-* - [[Intro|DistributedTestingIntro]]
+* - [[Intro|DistributedTestingOverview]]
 
 **Resources**  
 * - [[Download]]
