@@ -1,11 +1,6 @@
 ## &nbsp;Content
 
-**Getting Started**  
-* - [[Getting Started|GettingStarted]]  
-* - [[Simple Example|SimpleExample]]
-
-**Distributed Testing**  
-* - [[Intro|DistributedTestingIntro]]
-
-**Resources**  
-* - [[Download]]
+| **Getting Started**                   | **Distributed Testing**               | **Resources** |
+|---------------------------------------|---------------------------------------|---------------|
+| [[Getting Started|GettingStarted]]    |  [[Intro|DistributedTestingIntro]]    | [[Download]]  |  
+| [[Simple Example|SimpleExample]]      |                                       |               |
