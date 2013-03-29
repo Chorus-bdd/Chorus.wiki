@@ -12,7 +12,7 @@ Adding these configuration details to the feature file would not be ideal. The f
 plain English description of the system under test - they are not supposed to contain technical details. Instead, Chorus 
 will allow you to place such configuration into properties files.
 
-## Standard form for Chorus properties ##
+## Standard form for Chorus Handler properties ##
 
 Chorus properties files contain key value style properties in the following general form:
 
