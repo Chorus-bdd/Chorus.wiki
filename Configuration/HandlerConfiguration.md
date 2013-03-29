@@ -1,5 +1,7 @@
 # Handler Configuration #
 
+## Properties Files ##
+
 Chorus provides several built in handlers. For example, the `RemotingHandler`  helps you to connect up and test 
 distributed components. The `ProcessesHandler` allows you to start and stop processes during a Chorus test.
 
@@ -51,7 +53,7 @@ Instead I could simply set the property for the remoting handler's default group
 
 With that set, unless I override it with a component specific property, the port will default to 10811 for all my components.
 
-## Properties files ##
+## Properties File Locations ##
 
 Chorus will look for a chorus.properties file at the top of your test classpath. 
 It will also look for properties files in the same directory as your feature files, and in a /conf subdirectory 
