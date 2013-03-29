@@ -21,11 +21,9 @@ Or to use System Properties:
 <br/>
 
 <table>
-<thead>
-<tr><th>Switch</th><th>Short Form</th><th>System Property</th><th>Is Mandatory</th><th>Default</th><th>Example</th><th>Description</th>
+<tr>
+  <th>Switch</th><th>Short Form</th><th>System Property</th><th>Is Mandatory</th><th>Default</th><th>Example</th><th>Description</th>
 </tr>
-</thead>
-<tbody>
 <tr>
   <td>featurePaths</td>
   <td>-f</td>
@@ -125,5 +123,4 @@ Or to use System Properties:
   <td>-p org.chorusbdd.<br />chorus.util.logging.<br />StandardOutLogProvider</td>
   <td>The log provider which chorus uses for its log output and errors (n.b. the interpreter output is written to the interpreter process Standard out)</td>
 </tr>
-</tbody>
 </table>
