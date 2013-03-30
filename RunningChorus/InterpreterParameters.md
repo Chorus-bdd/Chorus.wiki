@@ -1,23 +1,11 @@
-# Interpreter Parameters #
-
-When running the chorus interpreter, the following switches/parameters are supported.  
-Each parameter or switch also has a System property equivalent
-
-The only properties which are mandatory are
-
-* feature paths (filesystem paths to your feature files) and
-* handler packages (package names for your handler classes)
-
-
-    java -cp ${CLASSPATH} org.chorusbdd.chorus.Chorus -featurePaths ./features -handlerPackages com.mycompany
-    or
-    java -cp ${CLASSPATH} org.chorusbdd.chorus.Chorus -f ./features -h com.mycompany
-
-Or to use System Properties:
-
-    java -cp ${CLASSPATH} -DchorusFeaturePaths="./features" -DchorusHandlerPackages="com.mycompany" org.chorusbdd.chorus.Chorus
 
 ## Table of Chorus Interpreter Parameters ##
+
+When running the chorus interpreter, the following parameters are supported.  
+Each parameter can be set as a command line argument, but also has a System property equivalent
+
+Where a parameter value is set as a System property this will override any value set as a command line switch.
+
 <br/>
 
 <table>

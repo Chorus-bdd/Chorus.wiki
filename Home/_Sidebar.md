@@ -7,9 +7,11 @@
 **Distributed Testing**  
 * - [[Intro|DistributedTestingOverview]]
 
-**Configuration**
+**Running Chorus**  
+* - [[Running Chorus|RunningChorus]]  
 * - [[Interpreter Parameters|InterpreterParameters]]  
-* - [[Handler Configuration|HandlerConfiguration]]
+* - [[Handler Configuration|HandlerConfiguration]]  
+* - [[JUnit Integration|JUnit integration]]
 
 **Resources**  
 * - [[Download]]
