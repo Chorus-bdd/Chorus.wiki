@@ -11,7 +11,7 @@
 * - [[Running Chorus|RunningChorus]]  
 * - [[Interpreter Parameters|InterpreterParameters]]  
 * - [[Handler Configuration|HandlerConfiguration]]  
-* - [[JUnit Integration|JUnit integration]]
+* - [[JUnit Integration|JUnitIntegration]]
 
 **Resources**  
 * - [[Download]]
