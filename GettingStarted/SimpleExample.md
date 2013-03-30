@@ -2,9 +2,7 @@
 
 Let's look at a very simple example, which tests a Calculator.
 
-In this example we're just going to test a Calculator class. This is the sort of testing you might do in a JUnit test -
-except here we have the advantage of the Gherkin syntax which lets us describe how a Calculator works in plain English.
-The actual implementation of the Calculator is entirely independent from our plain English specification.
+In this example we're just going to test a Calculator class. This is the sort of testing you might do with a JUnit test - except here we have the advantage of the Gherkin syntax which lets us describe how a Calculator works in plain English. 
 
 To make this work you'll just need to create two files:
 

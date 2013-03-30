@@ -1,6 +1,6 @@
 # Interpreter Parameters #
 
-When running the chorus interpreter, the following switches/parameters are supported
+When running the chorus interpreter, the following switches/parameters are supported.  
 Each parameter or switch also has a System property equivalent
 
 The only properties which are mandatory are
