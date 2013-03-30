@@ -22,6 +22,8 @@ To do this, define a class with a static method `suite()`, as demonstrated below
 
 The above example will find any .feature files in the directory ‘./features’ and its subdirectories, and run each feature as a separate JUnit test.
 
+Of course, if you specify a single feature file with the -f switch (e.g. `-f ./myPath/myFeature.feature`) then JUnit will run just a single feature.
+
 
 
 
