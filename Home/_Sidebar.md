@@ -4,14 +4,18 @@
 * - [[Getting Started|GettingStarted]]  
 * - [[Simple Example|SimpleExample]]
 
-**Distributed Testing**  
-* - [[Intro|DistributedTestingOverview]]
-
 **Running Chorus**  
 * - [[Running Chorus|RunningChorus]]  
 * - [[Interpreter Parameters|InterpreterParameters]]  
 * - [[Handler Configuration|HandlerConfiguration]]  
 * - [[JUnit Integration|JUnitIntegration]]
+
+**Built in Handlers**  
+* - [[Built in Handlers|BuiltInHandlers]]  
+* - *Remoting*  
+* - - [[Distributed Testing|DistributedTestingOverview]]  
+* - *Processes*  
+* - - [[Processes|ProcessesOverview]]
 
 **Resources**  
 * - [[Download]]
