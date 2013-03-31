@@ -11,6 +11,7 @@
 * - [[JUnit Integration|JUnitIntegration]]
 
 **Chorus Language Extensions**  
+* - [[Supported Gherkin Features||GherkinFeatureTable]]  
 * - [[Uses Keyword|UsesKeyword]]  
 * - [[Step Macro|StepMacro]]  
 * - [[Configurations|Configurations]]
