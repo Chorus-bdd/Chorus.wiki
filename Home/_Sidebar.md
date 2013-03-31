@@ -10,12 +10,26 @@
 * - [[Handler Configuration|HandlerConfiguration]]  
 * - [[JUnit Integration|JUnitIntegration]]
 
+**Chorus Language Extensions**  
+* - [[Uses Keyword|UsesKeyword]]  
+* - [[Step Macro|StepMacro]]  
+* - [[Configurations|Configurations]]
+
+**Writing Handlers**    
+* - [[Handler Basics||HandlerBasics]]  
+* - [[Step Methods||StepMethods]]  
+* - [[Handler Scoping||HandlerScoping]]  
+* - [[Variable Injection||VariableInjection]]  
+
 **Built in Handlers**  
 * - [[Built in Handlers|BuiltInHandlers]]  
 * - *Remoting*  
 * - - [[Distributed Testing|DistributedTestingOverview]]  
 * - *Processes*  
 * - - [[Processes|ProcessesOverview]]
+
+**Spring Integration**  
+* - [[Spring Integration|SpringIntegration]]  
 
 **Resources**  
 * - [[Download]]
