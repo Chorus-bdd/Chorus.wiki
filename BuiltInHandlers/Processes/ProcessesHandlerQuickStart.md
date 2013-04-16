@@ -2,54 +2,53 @@
 
 
 ###Import the Processes handler###
-First you need to make sure the ProcessesHandler is imported for your feature, with the `Uses: keyword`
+
+Make sure the ProcessesHandler is imported for your feature, with the `Uses: keyword`
 
     Uses: Processes
 
     Feature: My Feature
 
 
-###Use the Processes step definitions to start and stop processes###
-Now you are able to use the step definitions defined by ProcessesHandler to start and stop processes
+###Use the Processes handler step definitions to start and stop processes###
 
     I start a publisher process named pub1
     ...
     I stop the process named pub1
 
 
-note: You don't generally need to stop processes. Every process started during a feature will be terminated by Chorus automatically when that feature is completed.
+You don't generally need to stop processes. Every process started during a feature will be terminated when that feature is completed.
 
 
 ###Configure the processes###
 
-In the ProcessesHandler, the configuration for a process is different from the name. In the example above, the configuration is **publisher** and the name is **pub1**
+All processes properties are set using the configuration (publisher) in the property key, not the process name (pub1).
 
-This separation allows you to start processes using the same configuration under different names, if need be. If you want to start and stop the same configration twice during the same feature, you should use a different name each time.
-
-To configure the processes, add a chorus.properties file in the same directory as your .feature file.
-
-You must at least set a property for the main class of your process:
+Add a chorus.properties file in the same directory as your .feature file to configure the processes.
 
     processes.publisher.mainclass=com.mycom.publisher.Publisher
 
-All processes properties are set using the configuration (publisher) in the property key, not the process name (pub1).
+You must at least set a property for the main class of your process, as above.
 
-By default, the new process will pick up the same JVM and classpath as the chorus interpreter, but you can override these by setting properties. For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
+Separating configuration **publisher** from process name **pub1** allows you to start the same config several times under different names. If you want to start the same configration twice during the same feature, you should use a different name.
+
+The new process will pick up the same JVM and classpath as the chorus interpreter, but you can override these by setting properties.
+
+For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
 
 
 ###Logging from your processes###
 
-The processes you are starting may write to their standard output and standard error streams. If you don't set any logging properties then any output will be shown in the interpreter's standard out. It's generally better to set a log directory, and turn on logging. This will write the output of each process to a log file, using that processes' configuration and name. e.g.:
+The processes you are starting may write to their standard output and standard error streams. By default any output will be shown in the interpreter's standard out. It's generally better to set a log directory, and turn on logging. This will write the output of each process to a log file e.g.:
 
     processes.publisher.logging=true
     processes.publisher.logDirectory=${user.dir}/test/chorus/logs
     processes.publisher.appendToLogs=false
 
-Setting append to logs false causes the log files to be overwritten each time your feature runs, rather than appended.
 
 ###Log4j support###
 
-If the ProcessesHandler finds a file called log4j.xml in the same directory as your feature file, then it will use the appropriate log4j system property when starting your processes.
+If the ProcessesHandler finds a file called log4j.xml in the same directory as your feature file, then it will set the appropriate log4j system property when starting your processes.
 
     -Dlog4j.configuration=${path to your log4j.xml}
 
@@ -61,7 +60,7 @@ It will also set the following system properties which can be useful in your log
 
 ###Setting defaults for all your processes###
 
-If you want all your processes to log to the same directory, you could set defaults for this (or for any other Processes properties you want to standardise.) The easiest way to do this is by adding a chorus.properties file at the top level on your test classpath. You use the special 'default' configuration group to specify the default property values:
+If you want all your processes to log to the same directory, you could a default for this. The easiest way is to add a chorus.properties file at the top level on your test classpath. Use the special 'default' configuration group to specify the default property values:
 
     processes.default.logging=true
     processes.default.logDirectory=${user.dir}/test/chorus/logs
