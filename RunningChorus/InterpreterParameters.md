@@ -16,7 +16,7 @@ Where a parameter value is set as a System property this will override any value
   <td>-featurePaths</td>
   <td>-f</td>
   <td>chorusFeaturePaths</td>
-  <td></td>
+  <td>none, must be set</td>
   <td>-f c:mypath ..mypath ..mypathmyfeature.feature</td>
   <td>Relative or absolute paths to the directories containing your feature files or paths to specific feature files. Directories will be searched recursively</td>
 </tr>
@@ -24,7 +24,7 @@ Where a parameter value is set as a System property this will override any value
   <td>-handlerPackages</td>
   <td>-h</td>
   <td>chorusHandlerPackages</td>
-  <td></td>
+  <td>none, must be set</td>
   <td>-h com.mycompany.mycomponent</td>
   <td>Handler package names to restrict the search for handler classes. Any packages which are subpackages/descendants of the package names specified are also included</td>
 </tr>
