@@ -68,7 +68,7 @@ Some things to note about the above:
 * The `@Handler("Calculator")` annotation on the class file has the value **Calculator**.  
 This matches the feature name (the value after the `Feature:` in the .feature file).  
 This is how Chorus determines which Handler class to use when executing your feature.  
-(n.b. this default handler is actually optional, you can also share handlers between different features)  
+(Providing his default handler is optional, you can also share handlers between different features by using the Chorus special `Uses:` keyword at the top of your feature files)
 
 * We are using Chorus' built in `ChorusAssert` utility to make some assertions, this duplicates the API of JUnit Assert, but
 if you already have JUnit you may prefer to use that.

@@ -9,11 +9,9 @@ components (true integration testing, where tests span multiple components).
 
 In fact, this is where the name 'Chorus' comes from - the ability to test distributed components *'in chorus'*.
 
-**Why not use Cucumber, Cuke4Duke, JCucumber, JBehave or (insert your BDD framework here)?**
+**What extra features does Chorus provide?**
 
-Chorus brings several new features to the party:
-
-1. Built in support for distributed test steps (allow your BDD test steps to span multiple components)  
+1. Built in support for distributed test steps/remoting (allow your BDD test steps to span multiple components)
 2. Built in support for process control (start or stop processes as part of your test)
 3. Several language extensions to the basic Gherkin syntax
 
