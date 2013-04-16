@@ -42,7 +42,7 @@ So in the same directory as the .feature file add a chorus.properties file with 
 
 Now for any step with the suffix `in myComponent` the Chorus interpreter will try to connect to myserver:18806 to find the step handler
 
-For all the supported RemotingHandler properties see [Remoting Handler Properties|RemotingHandlerProperties]
+For all the supported RemotingHandler properties see [[Remoting Handler Properties|RemotingHandlerProperties]]
 
 
 
