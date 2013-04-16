@@ -7,7 +7,7 @@ You can also set defaults and override them locally for a specific feature, see 
 These properties can be set in a chorus.properties file in the same directory as your feature file:
 
 	remoting.myComponent.connection=jmx:localhost:12345
-	remoting.myComponent.connectionAttempts=10
+	remoting.myComponent.connectionAttempts=40
 
 <table>
 <tr>

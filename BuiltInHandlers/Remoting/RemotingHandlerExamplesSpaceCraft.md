@@ -4,7 +4,7 @@ Let's assume I'm trying to test the control systems on my spacecraft. In my spac
 
 Unlike Battlestar Galactica, in this spacecraft all those components are connected to a network. 
 
-Let's see if we can use Chorus to test our spacecraft's response to an alien attack.
+Let's see if we can use Chorus to test our spacecraft's response to a Cylon attack.
 
 
 	Uses: Remoting
@@ -12,7 +12,7 @@ Let's see if we can use Chorus to test our spacecraft's response to an alien att
 	Feature: Cylon Base Ship Attack
 		Given spacecraft is not docked in navigation
 		When I detect a cylon base ship in tactical
-		Then shields are up in weaponsControl
+		Then shields go up in weaponsControl
 		
 This feature involves three of my spacecraft's distributed components:
 
@@ -51,7 +51,7 @@ c) For weapons control, I'm going to use a `PolledAssertion` to allow up to 10 s
 	@Hander("WeaponsControl")
 	public class WeaponsControlHandler {
 	
-		@Step("shields are up") 
+		@Step("shields go up")
 		public void checkSheildsAreUp(){
 			new PolledAssertion() {
 				public void validate() {

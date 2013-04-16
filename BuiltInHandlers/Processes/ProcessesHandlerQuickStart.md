@@ -28,11 +28,11 @@ Add a chorus.properties file in the same directory as your .feature file to conf
 
     processes.publisher.mainclass=com.mycom.publisher.Publisher
 
-You must at least set a property for the main class of your process, as above.
-
-Separating configuration **publisher** from process name **pub1** allows you to start the same config several times under different names. If you want to start the same configration twice during the same feature, you should use a different name.
+You must set a property for the main class of your process as above, other properties are optional
 
 The new process will pick up the same JVM and classpath as the chorus interpreter, but you can override these by setting properties.
+
+Separating configuration **publisher** from process name **pub1** allows you to start the same config several times under different names.
 
 For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
 
@@ -48,7 +48,7 @@ The processes you are starting may write to their standard output and standard e
 
 ###Log4j support###
 
-If the ProcessesHandler finds a file called log4j.xml in the same directory as your feature file, then it will set the appropriate log4j system property when starting your processes.
+If the ProcessesHandler finds a file called **log4j.xml** in the same directory as your feature file, then it will set the appropriate log4j system property when starting your processes.
 
     -Dlog4j.configuration=${path to your log4j.xml}
 
@@ -60,7 +60,7 @@ It will also set the following system properties which can be useful in your log
 
 ###Setting defaults for all your processes###
 
-If you want all your processes to log to the same directory, you could a default for this. The easiest way is to add a chorus.properties file at the top level on your test classpath. Use the special 'default' configuration group to specify the default property values:
+If you want all your processes to log to the same directory, you could set a default for this. The easiest way is to add a chorus.properties file at the top level on your test classpath. Use the special 'default' configuration group to specify the default property values:
 
     processes.default.logging=true
     processes.default.logDirectory=${user.dir}/test/chorus/logs
