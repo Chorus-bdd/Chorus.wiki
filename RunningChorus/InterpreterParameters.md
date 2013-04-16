@@ -1,10 +1,10 @@
 
 ## Table of Chorus Interpreter Parameters ##
 
-When running the chorus interpreter, the following parameters are supported.  
-Each parameter can be set as a command line argument, but also has a System property equivalent
-
-Where a parameter value is set as a System property this will override any value set as a command line switch.
+When running the chorus interpreter, the following parameters are supported. 
+ 
+Each parameter can be set as a command line argument. It also has a System property equivalent
+Where a parameter value is set as a System property this will generally override any value set as a command line switch.
 
 <br/>
 

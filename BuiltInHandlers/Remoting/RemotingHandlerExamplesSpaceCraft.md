@@ -10,9 +10,12 @@ Let's see if we can use Chorus to test our spacecraft's response to a Cylon atta
 	Uses: Remoting
 
 	Feature: Cylon Base Ship Attack
-		Given spacecraft is not docked in navigation
-		When I detect a cylon base ship in tactical
-		Then shields go up in weaponsControl
+	
+	    Scenario:  Shields up when Base Ship Detected
+		    Given spacecraft is not docked in navigation
+		    When I detect a cylon base ship in tactical
+		    Then shields go up in weaponsControl
+		    
 		
 This feature involves three of my spacecraft's distributed components:
 
