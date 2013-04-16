@@ -63,9 +63,9 @@ c) For weapons control, I'm going to use a `PolledAssertion` to allow up to 10 s
 
 ### How it all works ###
 
-I'm assuming that the navigation and tactical computers are publishing some sort of feed or stream of messages to weapons control. When `undock()` and `setBaseShipDetected()` are called this will (temporarily) change the status information published in this feed, leading the weapons control computer to think we are now undocked, and under attack.
+I'm assuming that the navigation and tactical computers are publishing message feeds which are subscribed by weapons control. Weapons control uses these message feeds to make appropriate strategic responses to given situations (e.g. shields up). So, when `undock()` and `setBaseShipDetected()` are called on the navigation and tactical componentss, this will (temporarily) change the status information published in the feeds, leading the weapons control computer to think the spaceship is now undocked, and under attack. We can then check that shields go up, as expected.
 
-Since these are distributed systems, there are latencies involved. That's why I have used the `PolledAssertion` in the weapons control step. This polls for a limited period, waiting for the assertions to be satisfied, instead of failing immediately.
+Since these are distributed systems, there are latencies involved. The messages from the navigation and tactical components may take some time to arrive. That's why I have used the `PolledAssertion` in the weapons control step. This polls for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
 
 ### Getting this to run ###
 

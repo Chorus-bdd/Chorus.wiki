@@ -18,7 +18,8 @@ The next step is to make sure your component has the jmx management service enab
 
 **Enabling Chrous Remoting**
 
-You need to set just one more system property on your remote component to turn on chorus remoting.
+You need to set one more system property on your remote component to turn on chorus remoting.
+This would generally be turned on in your testing environment, but off in production.
 
 	-Dorg.chorusbdd.chorus.jmxexporter.enabled=true
 
@@ -32,7 +33,7 @@ Now in your feature files you can import the Remoting handler with Chorus' `Uses
 	Feature: My Feature
 		Given I call a step in myComponent
 
-Any step ending `in .*` is matched by the RemotingHandler. The suffix `in myComponent` tells the Remoting handler that you want to run the step 'I call a step' in a remote component named myComponent. 
+Any step ending `in .*` or `from .*` is matched by the RemotingHandler. The suffix `in myComponent` tells the Remoting handler that you want to run the step 'I call a step' in a remote component named myComponent. 
 
 We just need to add a property which will tell chorus where myComponent is running. 
 So in the same directory as the .feature file add a chorus.properties file with the following property:
