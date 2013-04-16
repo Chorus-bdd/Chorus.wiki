@@ -34,7 +34,7 @@ You must at least set a property for the main class of your process:
 
 All processes properties are set using the configuration (publisher) in the property key, not the process name (pub1).
 
-By default, the new process will pick up the same JVM and classpath as the chorus interpreter, but you can override these by setting properties. For a full list of processes properties see [[Processes Properties|ProcessesProperties]]
+By default, the new process will pick up the same JVM and classpath as the chorus interpreter, but you can override these by setting properties. For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
 
 
 ###Output from your processes###
