@@ -37,7 +37,7 @@ All processes properties are set using the configuration (publisher) in the prop
 By default, the new process will pick up the same JVM and classpath as the chorus interpreter, but you can override these by setting properties. For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
 
 
-###Output from your processes###
+###Logging from your processes###
 
 The processes you are starting may write to their standard output and standard error streams. If you don't set any logging properties then any output will be shown in the interpreter's standard out. It's generally better to set a log directory, and turn on logging. This will write the output of each process to a log file, using that processes' configuration and name. e.g.:
 
@@ -46,6 +46,17 @@ The processes you are starting may write to their standard output and standard e
     processes.publisher.appendToLogs=false
 
 Setting append to logs false causes the log files to be overwritten each time your feature runs, rather than appended.
+
+###Log4j support###
+
+If the ProcessesHandler finds a file called log4j.xml in the same directory as your feature file, then it will use the appropriate log4j system property when starting your processes.
+
+    -Dlog4j.configuration=${path to your log4j.xml}
+
+It will also set the following system properties which can be useful in your log4j configuration:
+
+    -Dfeature.dir=${path to your feature directory}
+    -Dfeature.process.name=${name of current feature}
 
 
 ###Setting defaults for all your processes###
@@ -82,16 +93,6 @@ The standard process properties are not used in this case.
     I start a process using script 'myscript.bat' named script1
 
 
-###Log4j support###
-
-If the ProcessesHandler finds a file called log4j.xml in the same directory as your feature file, then it will use the appropriate log4j system property when starting your processes.
-
-    -Dlog4j.configuration=${path to your log4j.xml}
-
-It will also set the following system properties which can be useful in your log4j configuration:
-
-    -Dfeature.dir=${path to your feature directory}
-    -Dfeature.process.name=${name of current feature}
 
 
 
