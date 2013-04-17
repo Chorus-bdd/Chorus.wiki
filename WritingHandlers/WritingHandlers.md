@@ -16,13 +16,13 @@ If the name ('Simple Feature') matches a Feature name from you feature files, th
     Feature: Simple Feature
     
         Scenario: I can run a simple feature
-            Given I run a simple feature
+            Given I run a simple step
             ...
 
         
 You can also use the `Uses:` keyword in your feature files to indicate which handler classes should be used.  
 The `Uses:` keyword is a Chorus extension to Gherkin.  
-This feature would match step methods in 'My Shared Handler', 'Remoting' or default 'Simple Feature Handler':
+This feature would match step methods in 'My Shared Handler', 'Remoting' or the default 'Simple Feature':
 
     Uses: My Shared Handler
     Uses: Remoting
@@ -30,7 +30,7 @@ This feature would match step methods in 'My Shared Handler', 'Remoting' or defa
     Feature: Simple Feature
         
             Scenario: I can run a simple feature
-                Given I run a simple feature
+                Given I run a simple step
                 ...
 
 
@@ -42,31 +42,24 @@ The first word of the step, (e.g. Given, Then, When) is stripped before matching
 
         #feature file:
         Scenario: I can run a simple feature
-            Given I run a simple feature
+            Given I run a simple step
             ...
 
         #handler class:
-        @Handler("Simple Feature")
-        public class SimpleFeatureHandler {
-
-            @Step("I run a simple feature") 
-            public void runAFeature() {
-                ...do something here
-            }
+        @Step("I run a simple step") 
+        public void runAStep() {
+            ...do something here
         }
-        
 
+        
 The value of the `@Step` annotation can be a simple String, or a regular expression with wildcards:
 
-        @Handler("Calculator")
-        public class CalculatorHandler {
-
-            @Step("I press the button .*") 
-            public void aButtonWasPressed() {
-                ...do something here
-            }
+        @Step("I press the button .*") 
+        public void aButtonWasPressed() {
+            ...do something here
         }
         
+
 Where a regular expression is used, you can use capture groups (brackets) in order to pick up variables from the step  
 For each capture group, you need a matching argument in your step method:
 
@@ -88,14 +81,10 @@ For each capture group, you need a matching argument in your step method:
     
 Chorus will perform type coercion to covert the captured text values to the correct type  
 Below both of the step method arguments are ints, so Chorus will convert the values to int:
-
-        @Handler("Calculator")
-        public class CalculatorHandler {
         
-            @Step("I add the numbers (\d+) and (.*)") 
-            public void addTheNumbers(int number1, int number2) {
-                System.out.println("Adding " + number1 + " and " + number2:" + (number1 + number2));
-            }
+        @Step("I add the numbers (\d+) and (.*)") 
+        public void addTheNumbers(int number1, int number2) {
+            System.out.println("Adding " + number1 + " and " + number2:" + (number1 + number2));
         }
         
 
@@ -104,34 +93,28 @@ Below both of the step method arguments are ints, so Chorus will convert the val
 If you want to fail a step, simply throw an exception from the step method  
 The best way to do test conditions is to use the ChorusAssert or JUnit Assert methods, which throw AssertionError on failure.
 
-        @Handler("Calculator")
-        public class CalculatorHandler {
         
-            @Step("The result is (\d+)") 
-            public void checkTheResult(int result) {
-                ChorusAssert.assertEquals(result, this.actualResult);
-            }
+        @Step("The result is (\d+)") 
+        public void checkTheResult(int result) {
+            ChorusAssert.assertEquals(result, this.actualResult);
         }
         
         
 When testing distributed systems, you often need to allow some time for a condition to be satisfied  
 To do this, rather than fail immeditately, you can use PolledAssertion:  
 The example below waits for up to 10 seconds for the assertion to pass:
-
-        @Handler("Calculator")
-        public class CalculatorHandler {
         
-            @Step("The result is (\d+)") 
-            public void checkTheResult(int result) {
-                new PolledAssertion() {
-                    public void validate() {
-                        ChorusAssert.assertEquals(result, this.actualResult);
-                    }
-                }.await(10);
-            }
+        @Step("The result is (\d+)") 
+        public void checkTheResult(int result) {
+            new PolledAssertion() {
+                public void validate() {
+                    ChorusAssert.assertEquals(result, this.actualResult);
+                }
+            }.await(10);
         }
         
-By using `PolledAssertion` check() you can also test that a condition passes throughout a period of time:
+By using `PolledAssertion` check() you can also test that a condition passes for a period of time
+The below checks the condition passes for five seconds:
 
         new PolledAssertion() {
             public void validate() {
@@ -140,8 +123,18 @@ By using `PolledAssertion` check() you can also test that a condition passes thr
         }.check(5);
 
 
-### Handler Lifecycle ###
+### Returning results from step methods ###
 
+If you return a value from a step method, this value will be visible in the Chorus interpreter output
+
+        @Step("show the result") 
+        public String showTheResult() {
+            return "result was " +  this.actualResult;
+        }
+
+
+
+### Handler Lifecycle ###
 
 Handler classes are usually scoped to a scenario. At the start of each scenario, all relevant handlers are instantiated.  
 At the end of the scenario all the handlers are destroyed.  
@@ -174,6 +167,19 @@ This field will then have its value set at the start of each scenario:
             @ChorusResource("feature.token")
             FeatureToken featureToken;      //provides extra metadata about running feature
         }
+        
+### Storing values in ChorusContext ###
+
+You can store values in the ChorusContext during step method.
+These values are accessible via the context to subsequent step methods, whether locally or remotely executed:
+See also [[Chorus Context||ChorusContext]]
+
+        @Step("I read the result") 
+        public void readTheResult() {
+            System.out.println("Storing the result " + this.actualResult + " in the ChorusContext");
+            ChorusContext.getContext().put("result", this.actualResult);
+        }
+        
 
 
 
