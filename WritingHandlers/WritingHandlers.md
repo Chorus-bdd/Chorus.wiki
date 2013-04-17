@@ -29,9 +29,6 @@ This feature would match step methods in 'My Shared Handler', 'Remoting' or the 
     
     Feature: Simple Feature
         
-            Scenario: I can run a simple feature
-                Given I run a simple step
-                ...
 
 
 ### Step methods ###
@@ -121,6 +118,25 @@ The below checks the condition passes for five seconds:
                 ChorusAssert.assertEquals(result, this.actualResult);
             }
         }.check(5);
+
+### Marking steps Pending ###
+
+You can mark a step as pending, indicating that your will implement it properly later
+It can be useful to discriminate between 'failing' tests and tests which are awaiting implemention.
+
+        @Step(
+            value="The result is (\d+)", 
+            pending="I'll implement this later"
+        ) 
+        public void checkTheResult(int result) {
+        }
+        
+        or you can throw StepPendingException:
+        
+        @Step("The result is (\d+)") 
+        public void checkTheResult(int result) {
+            throw new StepPendingException("I'll implement this later");
+        }
 
 
 ### Returning results from step methods ###
