@@ -10,6 +10,12 @@ import java.io.FileFilter;
  */
 public class WikiFileFilter implements FileFilter {
 
+    private boolean dirs;
+
+    public WikiFileFilter(boolean dirs) {
+        this.dirs = dirs;
+    }
+
     public static String[] EXCLUDED_FILES = new String[] {
             ".idea",
             ".gitignore",
@@ -39,6 +45,6 @@ public class WikiFileFilter implements FileFilter {
             result &= ! f.getName().endsWith(e);
         }
 
-        return result;
+        return result && (f.isDirectory() ? dirs : !dirs);
     }
 }

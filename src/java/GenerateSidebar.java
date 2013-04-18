@@ -1,6 +1,8 @@
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.List;
 
 /**
  * Created with IntelliJ IDEA.
@@ -25,24 +27,31 @@ public class GenerateSidebar {
     }
 
     private void buildWikiNodeTree(WikiNode parent, int level) {
-        File[] children = parent.getFile().listFiles(new WikiFileFilter());
-        if ( children != null ) {
 
+        List<File> orderedChildren = new ArrayList<File>();
+        addChildren(parent, orderedChildren, false);
+        addChildren(parent, orderedChildren, true);
+        
+        for (File c : orderedChildren) {
+            WikiNode child = new WikiNode(c, level);
+            parent.addChild(child);
+            buildWikiNodeTree(child, level + 1);
+        }
+    }
+
+    private File[] addChildren(WikiNode parent, List<File> orderedChildren, boolean directories) {
+        File[] children = parent.getFile().listFiles(new WikiFileFilter(directories));
+        if ( children != null) {
             Arrays.sort(children, new Comparator<File>() {
                 public int compare(File o1, File o2) {
                     return o1.getName().compareTo(o2.getName());
                 }
             });
-            
-            
-            for (File c : children) {
-                WikiNode child = new WikiNode(c, level);
-                parent.addChild(child);
-                buildWikiNodeTree(child, level + 1);
-            }
+            orderedChildren.addAll(Arrays.asList(children));    
         }
+        return children;
     }
-    
+
     public static void main(String[] args) {
         new GenerateSidebar();        
     }
