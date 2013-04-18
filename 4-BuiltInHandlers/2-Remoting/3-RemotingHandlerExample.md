@@ -74,6 +74,6 @@ Since these are distributed systems, there are latencies involved. The messages 
 
 To get this to run we need to export the handler classes from each of the components, and also create a properties file locally to the .feature file to tell the chorus interpreter how to connect to these remote components.
 
-See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] for the details of how to do this
+See [[Remoting Handler Quick Start|2-RemotingHandlerQuickStart]] for the details of how to do this
 
    

@@ -18,5 +18,5 @@ Or to use System Properties:
     java -cp ${CLASSPATH} -DchorusFeaturePaths="./features" -DchorusHandlerPackages="com.mycompany" org.chorusbdd.chorus.Chorus
 
 
-A table of the supported parameters [[is available here|InterpreterParameters]]
+A table of the supported parameters [[is available here|2-InterpreterParameters]]
     
