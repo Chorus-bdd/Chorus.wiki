@@ -34,7 +34,7 @@ The new process will pick up the same JVM and classpath as the chorus interprete
 
 Separating configuration **publisher** from process name **pub1** allows you to start the same config several times under different names.
 
-For a full list of processes properties see [[Processes Properties|3-ProcessesHandlerProperties]]
+For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
 
 
 ###Logging from your processes###
@@ -66,7 +66,7 @@ If you want all your processes to log to the same directory, you could set a def
     processes.default.logDirectory=${user.dir}/test/chorus/logs
 
 Now all processes will log into the above directory, unless you override them with a configuration specific property.
-For full details on chorus properties files see [[Handler Configuration|2-HandlerConfiguration]]
+For full details on chorus properties files see [[Handler Configuration|HandlerConfiguration]]
 
 ###Enabling the Remoting Handler###
 

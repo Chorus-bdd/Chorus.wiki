@@ -10,10 +10,8 @@ import java.io.FileFilter;
  */
 public class WikiFileFilter implements FileFilter {
 
-    private boolean dirs;
 
-    public WikiFileFilter(boolean dirs) {
-        this.dirs = dirs;
+    public WikiFileFilter() {
     }
 
     public static String[] EXCLUDED_FILES = new String[] {
@@ -26,7 +24,8 @@ public class WikiFileFilter implements FileFilter {
             "src",
             "Home",
             "out",
-            "1.5.1"
+            "1.5.1,",
+            "pageOrder"
     };
 
     public static String[] EXCLUDED_EXTENSIONS = new String[] {
@@ -47,6 +46,6 @@ public class WikiFileFilter implements FileFilter {
             result &= ! f.getName().endsWith(e);
         }
 
-        return result && (f.isDirectory() ? dirs : !dirs);
+        return result;
     }
 }

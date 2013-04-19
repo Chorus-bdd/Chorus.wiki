@@ -2,7 +2,7 @@
 
 The processes handler allows you to set the following properties for each of your processes
 
-You can also set defaults and override them locally for a specific feature, see [[Handler Configuration|2-HandlerConfiguration]]
+You can also set defaults and override them locally for a specific feature, see [[Handler Configuration|HandlerConfiguration]]
 
 These properties can be set in a chorus.properties file in the same directory as your feature file, e.g.:
 

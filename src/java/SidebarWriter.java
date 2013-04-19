@@ -1,10 +1,5 @@
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
 /**
  * Created with IntelliJ IDEA.
@@ -46,13 +41,88 @@ public class SidebarWriter {
         
         System.out.println(s);
 
-        writeSidebar(sidebarFile, s);
+        writeFile(sidebarFile, s);
         return root;
     }
 
-    private void writeSidebar(File sidebarFile, String s) {
+    private void buildWikiNodeTree(WikiNode parent, int level) {
+
+        if ( parent.isDirectory() ) {
+        
+            File pageOrderFile = new File(parent.getFile(), "pageOrder");
+            
+            List<String> orderedFileNames = readFile(pageOrderFile);
+            
+            Map<String, File> files = getChildren(parent);
+            List<String> actualOrdering = new ArrayList<String>();
+            
+            //first add an children from page order which actually exist
+            for ( String s : orderedFileNames) {
+                File child = files.remove(s);
+                if ( child != null) {
+                    processChild(parent, level, child, actualOrdering);
+                }
+            }
+            
+            //then add all the rest which were not in page order
+            Iterator<Map.Entry<String, File>> i = files.entrySet().iterator();
+            for (File f : files.values()) {
+                processChild(parent, level, f, actualOrdering);
+            }
+            
+            //now write the updated page order
+            writePageOrder(actualOrdering, pageOrderFile);
+        }
+    
+    }
+
+    private void writePageOrder(List<String> actualOrdering, File pageOrderFile) {
+        StringBuilder sb = new StringBuilder();
+        for (String s : actualOrdering) {
+            sb.append(s).append("\n");
+        }
+        writeFile(pageOrderFile, sb.toString());
+    }
+
+    private void processChild(WikiNode parent, int level, File c, List<String> actualOrdering) {
+        if ( c != null) {
+            actualOrdering.add(c.getName());            
+            WikiNode child = new WikiNode(c, level);
+            parent.addChild(child);
+            buildWikiNodeTree(child, level + 1);
+        }
+    }
+
+    private Map<String, File> getChildren(WikiNode parent) {
+       Map<String, File> fileNames = new LinkedHashMap<String,File>();
+       File[] children = parent.getFile().listFiles(new WikiFileFilter());
+       if (children != null) {
+           for ( File f : children ) {
+               fileNames.put(f.getName(), f);
+           }
+       }
+       return fileNames;
+    }
+    
+    private List<String> readFile( File file ) {
+        List<String> result = new ArrayList<String>();
         try {
-            PrintWriter out = new PrintWriter(sidebarFile.getPath());
+            if ( file.canRead()) {
+                BufferedReader reader = new BufferedReader( new FileReader (file));
+                String line = null;
+                while( ( line = reader.readLine() ) != null ) {
+                    result.add(line);
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+    
+    private void writeFile(File file, String s) {
+        try {
+            PrintWriter out = new PrintWriter(file.getPath());
             out.print(s);
             out.flush();
             out.close();
@@ -61,29 +131,4 @@ public class SidebarWriter {
         }
     }
 
-    private void buildWikiNodeTree(WikiNode parent, int level) {
-
-        List<File> orderedChildren = new ArrayList<File>();
-        addChildren(parent, orderedChildren, false);
-        addChildren(parent, orderedChildren, true);
-
-        for (File c : orderedChildren) {
-            WikiNode child = new WikiNode(c, level);
-            parent.addChild(child);
-            buildWikiNodeTree(child, level + 1);
-        }
-    }
-
-    private File[] addChildren(WikiNode parent, List<File> orderedChildren, boolean directories) {
-        File[] children = parent.getFile().listFiles(new WikiFileFilter(directories));
-        if (children != null) {
-            Arrays.sort(children, new Comparator<File>() {
-                public int compare(File o1, File o2) {
-                    return o1.getName().compareTo(o2.getName());
-                }
-            });
-            orderedChildren.addAll(Arrays.asList(children));
-        }
-        return children;
-    }
 }

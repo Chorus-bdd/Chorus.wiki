@@ -14,4 +14,4 @@ When the interpreter runs a test step in a feature file, it attempts to match th
 
 This wiki doesn't cover the core Gherkin syntax [[but you can find information here|https://github.com/cucumber/cucumber/wiki/Gherkin]] and on many other websites.
 
-That's enough theory, time for a [[Simple Example|2-SimpleExample]]
+That's enough theory, time for a [[Simple Example|SimpleExample]]
