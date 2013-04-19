@@ -7,7 +7,7 @@
  */
 public class SidebarWritingVisitor implements WikiNodeVisitor {
     
-    private StringBuilder sb = new StringBuilder("## &nbsp;Content\n");
+    private StringBuilder sb = new StringBuilder();
     
     public void visit(WikiNode wikiNode) {
         if (wikiNode.isDirectory()) {

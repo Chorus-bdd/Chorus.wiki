@@ -14,7 +14,7 @@ public class SidebarSectionVisitor implements WikiNodeVisitor{
             File root = wikiNode.getFile();
             File target = new File(root, "_Sidebar.md");
             
-            new SidebarWriter().writeSidebar(root, target);
+            new SidebarWriter(root, target).writeSidebar();
         }
     }
 }

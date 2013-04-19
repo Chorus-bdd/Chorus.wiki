@@ -21,6 +21,7 @@ public class WikiFileFilter implements FileFilter {
             ".gitignore",
             "_Footer.md",
             "_Header.md",
+            "_Sidebar.md",
             ".git",
             "src",
             "Home",

@@ -14,14 +14,36 @@ import java.util.List;
  */
 public class SidebarWriter {
 
-    public WikiNode writeSidebar(File rootDir, File sidebarFile) {
-        WikiNode root = new WikiNode(rootDir, 0);
+    private File rootDir;
+    private File sidebarFile;
+    private List<SidebarPostProcessor> postProcessors;
+    private final WikiNode root;
+
+    public SidebarWriter(File rootDir, File sidebarFile) {
+        this.rootDir = rootDir;
+        this.sidebarFile = sidebarFile;
+
+        root = new WikiNode(rootDir, 0);
+        
+        postProcessors = Arrays.asList(
+           new SidebarHeaderPostProcessor(root),
+           new RegexPostProcessor("J Unit", "JUnit"),
+           new RegexPostProcessor("Chorus.wiki", "Chorus")                
+        );
+    }
+    
+    public WikiNode writeSidebar() {
         buildWikiNodeTree(root, 1);
 
         SidebarWritingVisitor v = new SidebarWritingVisitor();
         root.accept(v);
 
         String s = v.getSidebarMarkdown();
+        
+        for (SidebarPostProcessor p : postProcessors) {
+            s = p.postProcess(s);
+        }
+        
         System.out.println(s);
 
         writeSidebar(sidebarFile, s);

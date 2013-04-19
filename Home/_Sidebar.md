@@ -1,4 +1,4 @@
-## &nbsp;Content
+## &nbsp;Chorus.wiki
 
 **Getting Started**
 * - [[Getting Started|1-GettingStarted]]
@@ -7,7 +7,7 @@
 **Running Chorus**
 * - [[Running Chorus|1-RunningChorus]]
 * - [[Interpreter Parameters|2-InterpreterParameters]]
-* - [[J Unit Integration|3-JUnitIntegration]]
+* - [[JUnit Integration|3-JUnitIntegration]]
 
 **Writing Handlers**
 * - [[Writing Handlers|1-WritingHandlers]]

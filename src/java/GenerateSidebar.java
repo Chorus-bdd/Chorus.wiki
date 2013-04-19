@@ -20,11 +20,9 @@ public class GenerateSidebar {
         File rootDir = new File(System.getProperty("user.dir"));
         File sidebarFile = new File(rootDir, "Home/_Sidebar.md");
         
-        WikiNode root = new SidebarWriter().writeSidebar(rootDir, sidebarFile);
+        WikiNode root = new SidebarWriter(rootDir, sidebarFile).writeSidebar();
         root.accept(new SidebarSectionVisitor());
     }
-
-   
 
     public static void main(String[] args) {
         new GenerateSidebar();        

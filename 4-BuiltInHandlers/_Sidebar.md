@@ -1,4 +1,4 @@
-## &nbsp;Content
+## &nbsp;Built In Handlers
 * - [[Built In Handlers|1-BuiltInHandlers]]
 * - [[Handler Configuration|2-HandlerConfiguration]]
 
