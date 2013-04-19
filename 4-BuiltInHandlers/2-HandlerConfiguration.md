@@ -67,7 +67,7 @@ The short form of properties files omit the handlerType token from the propertyN
 <br/>
 <table>
 <tr>
-  <th>Precedence</th>
+  <th></th>
   <th>location</th>
   <th>file name</th>
   <th>example</th>
@@ -118,14 +118,14 @@ The short form of properties files omit the handlerType token from the propertyN
 <tr>
   <td>7</td>
   <td>In the same directory as the feature file</td>
-  <td>{featureName}-{configuration}.properties</td>
+  <td>{featureName}-{config}.properties</td>
   <td>calculator-config1.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>8</td>
   <td>In the same directory as the feature file</td>
-  <td>{featureName}-{handlerType}-{configuration}.properties</td>
+  <td>{featureName}-{handlerType}-{config}.properties</td>
   <td>calculator-remoting-config1.properties</td>
   <td>short</td>
 </tr>
@@ -160,14 +160,14 @@ The short form of properties files omit the handlerType token from the propertyN
 <tr>
   <td>13</td>
   <td>In a /conf subdirectory of the feature file directory</td>
-  <td>{featureName}-{configuration}.properties</td>
+  <td>{featureName}-{config}.properties</td>
   <td>calculator-config1.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>14</td>
   <td>In a /conf subdirectory of the feature file directory</td>
-  <td>{featureName}-{handlerType}-{configuration}.properties</td>
+  <td>{featureName}-{handlerType}-{config}.properties</td>
   <td>calculator-remoting-config1.properties</td>
   <td>short</td>
 </tr>
