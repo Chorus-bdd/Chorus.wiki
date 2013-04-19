@@ -3,14 +3,12 @@
 **Getting Started**
 * - [[Getting Started|GettingStarted]]
 * - [[Simple Example|SimpleExample]]
+* - [[Writing Handlers|WritingHandlers]]
 
 **Running Chorus**
 * - [[Running Chorus|RunningChorus]]
 * - [[Interpreter Parameters|InterpreterParameters]]
 * - [[JUnit Integration|JUnitIntegration]]
-
-**Writing Handlers**
-* - [[Writing Handlers|WritingHandlers]]
 
 **Built In Handlers**
 * - [[Built In Handlers|BuiltInHandlers]]
@@ -26,7 +24,7 @@
 * - &nbsp;&nbsp;[[Remoting Handler Properties|RemotingHandlerProperties]]
 * - &nbsp;&nbsp;[[Chorus Context|ChorusContext]]
 
-**Language**
+**Language Extensions**
 * - [[Step Macro|StepMacro]]
 
 **Resources**

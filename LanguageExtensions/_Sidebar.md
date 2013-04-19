@@ -1,2 +1,2 @@
-## &nbsp;Language
+## &nbsp;Language Extensions
 * - [[Step Macro|StepMacro]]
