@@ -9,7 +9,6 @@ public class SidebarWritingVisitor implements WikiNodeVisitor {
     
     private StringBuilder sb = new StringBuilder("## &nbsp;Content\n");
     
-    @Override
     public void visit(WikiNode wikiNode) {
         if (wikiNode.isDirectory()) {
             processDirectory(wikiNode);
@@ -19,7 +18,8 @@ public class SidebarWritingVisitor implements WikiNodeVisitor {
     }
 
     private void processFile(WikiNode wikiNode) {
-        sb.append("* - [[" + wikiNode.getHumanReadableName() + "|" + wikiNode.getLinkPageName() + "]]\n");
+        String buffer = wikiNode.isInSubFolder() ? "  " : "";
+        sb.append("* - " + buffer + "[[" + wikiNode.getHumanReadableName() + "|" + wikiNode.getLinkPageName() + "]]\n");
     }
 
     private void processDirectory(WikiNode wikiNode) {

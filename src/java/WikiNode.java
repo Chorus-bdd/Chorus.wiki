@@ -66,4 +66,8 @@ public class WikiNode {
     public boolean isRoot() {
         return level == 0;
     }
+
+    public boolean isInSubFolder() {
+        return level > 2;
+    }
 }

@@ -1,4 +1,7 @@
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -14,16 +17,33 @@ import java.util.List;
 public class GenerateSidebar {
         
     public GenerateSidebar() {
-        File f = new File(System.getProperty("user.dir"));
+        File rootDir = new File(System.getProperty("user.dir"));
+        File sidebarFile = new File(rootDir, "Home/_Sidebar.md");
+        writeSidebar(rootDir, sidebarFile);
+    }
 
-        WikiNode root = new WikiNode(f, 0);
+    private void writeSidebar(File rootDir, File sidebarFile) {
+        WikiNode root = new WikiNode(rootDir, 0);
         buildWikiNodeTree(root, 1);
-        
+
         SidebarWritingVisitor v = new SidebarWritingVisitor();
         root.accept(v);
-        
+
         String s = v.getSidebarMarkdown();
         System.out.println(s);
+
+        writeSidebar(sidebarFile, s);
+    }
+
+    private void writeSidebar(File sidebarFile, String s) {
+        try {
+            PrintWriter out = new PrintWriter(sidebarFile.getPath());
+            out.print(s);
+            out.flush();
+            out.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();  
+        }
     }
 
     private void buildWikiNodeTree(WikiNode parent, int level) {

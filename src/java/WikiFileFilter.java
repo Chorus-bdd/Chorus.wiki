@@ -31,10 +31,11 @@ public class WikiFileFilter implements FileFilter {
     public static String[] EXCLUDED_EXTENSIONS = new String[] {
             ".iml",
             ".iws",
-            ".jar"
+            ".jar",
+            ".state",
+            ".ipr"
     };
     
-    @Override
     public boolean accept(File f) {
         boolean result = true;
         for (String s : EXCLUDED_FILES) {
