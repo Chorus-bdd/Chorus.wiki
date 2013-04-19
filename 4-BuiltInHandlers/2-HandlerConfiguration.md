@@ -67,108 +67,93 @@ The short form of properties files omit the handlerType token from the propertyN
 <br/>
 <table>
 <tr>
-  <th></th>
-  <th>location</th>
-  <th>file name</th>
-  <th>example</th>
-  <th>short form</th>
+  <th>Priority</th>
+  <th>Location</th>
+  <th>File name</th>
+  <th>Short form?</th>
 </tr>
 <tr>
   <td>1</td>
   <td>top of classpath</td>
-  <td>chorus.properties</td>
-  <td>chorus.properties</td>
+  <td>chorus.properties<br/>example: chorus.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>2</td>
   <td>top of classpath</td>
-  <td>chorus-{handlerType}.properties</td>
-  <td>chorus-remoting.properties</td>
+  <td>chorus-{handlerType}.properties<br/>example: chorus-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>3</td>
   <td>In the same directory as the feature file</td>
-  <td>chorus.properties</td>
-  <td>chorus.properties</td>
+  <td>chorus.properties<br/>example: chorus.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>4</td>
   <td>In the same directory as the feature file</td>
-  <td>chorus-{handlerType}.properties</td>
-  <td>chorus-remoting.properties</td>
+  <td>chorus-{handlerType}.properties<br/>example: chorus-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>5</td>
   <td>In the same directory as the feature file</td>
-  <td>{featureName}.properties</td>
-  <td>calculator.properties</td>
+  <td>{featureName}.properties<br/>example: calculator.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>6</td>
   <td>In the same directory as the feature file</td>
-  <td>{featureName}-{handlerType}.properties</td>
-  <td>calculator-remoting.properties</td>
+  <td>{featureName}-{handlerType}.properties<br/>example: calculator-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>7</td>
   <td>In the same directory as the feature file</td>
-  <td>{featureName}-{config}.properties</td>
-  <td>calculator-config1.properties</td>
+  <td>{featureName}-{config}.properties<br/>example: calculator-config1.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>8</td>
   <td>In the same directory as the feature file</td>
-  <td>{featureName}-{handlerType}-{config}.properties</td>
-  <td>calculator-remoting-config1.properties</td>
+  <td>{featureName}-{handlerType}-{config}.properties<br/>example: calculator-remoting-config1.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>9</td>
   <td>In a /conf subdirectory of the feature file directory</td>
-  <td>chorus.properties</td>
-  <td>chorus.properties</td>
+  <td>chorus.properties<br/>example: chorus.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>10</td>
   <td>In a /conf subdirectory of the feature file directory</td>
-  <td>chorus-{handlerType}.properties</td>
-  <td>chorus-remoting.properties</td>
+  <td>chorus-{handlerType}.properties<br/>example: chorus-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>11</td>
   <td>In a /conf subdirectory of the feature file directory</td>
-  <td>{featureName}.properties</td>
-  <td>calculator.properties</td>
+  <td>{featureName}.properties<br/>example: calculator.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>12</td>
   <td>In a /conf subdirectory of the feature file directory</td>
-  <td>{featureName}-{handlerType}.properties</td>
-  <td>calculator-remoting.properties</td>
+  <td>{featureName}-{handlerType}.properties<br/>example: calculator-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>13</td>
   <td>In a /conf subdirectory of the feature file directory</td>
-  <td>{featureName}-{config}.properties</td>
-  <td>calculator-config1.properties</td>
+  <td>{featureName}-{config}.properties<br/>example: calculator-config1.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>14</td>
   <td>In a /conf subdirectory of the feature file directory</td>
-  <td>{featureName}-{handlerType}-{config}.properties</td>
-  <td>calculator-remoting-config1.properties</td>
+  <td>{featureName}-{handlerType}-{config}.properties<br/>example: calculator-remoting-config1.properties</td>
   <td>short</td>
 </tr>
 </table>
