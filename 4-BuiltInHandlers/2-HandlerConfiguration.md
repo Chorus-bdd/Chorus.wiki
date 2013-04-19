@@ -75,7 +75,7 @@ The short form of properties files omit the handlerType token from the propertyN
 <tr>
   <td>1</td>
   <td>top of classpath</td>
-  <td>chorus.properties<br/>example: chorus.properties</td>
+  <td>chorus.properties</td>
   <td>long</td>
 </tr>
 <tr>
@@ -87,7 +87,7 @@ The short form of properties files omit the handlerType token from the propertyN
 <tr>
   <td>3</td>
   <td>In the same directory as the feature file</td>
-  <td>chorus.properties<br/>example: chorus.properties</td>
+  <td>chorus.properties</td>
   <td>long</td>
 </tr>
 <tr>
@@ -123,7 +123,7 @@ The short form of properties files omit the handlerType token from the propertyN
 <tr>
   <td>9</td>
   <td>In a /conf subdirectory of the feature file directory</td>
-  <td>chorus.properties<br/>example: chorus.properties</td>
+  <td>chorus.properties</td>
   <td>long</td>
 </tr>
 <tr>
