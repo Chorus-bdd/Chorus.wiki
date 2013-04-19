@@ -1,21 +1,31 @@
 # Running Chorus #
 
-The Chorus interpreter is run as a standard Java process.
+The Chorus interpreter can be run as a standard Java process.  
+In a lot of cases, you will be better off running chorus tests [[as a JUnit suite|JUnitIntegration]]  
 
-The only parameters which are mandatory are
+This is how to launch Chorus:
+
+
+    java -cp ${CLASSPATH} org.chorusbdd.chorus.Chorus -featurePaths ./pathToFeatureDir -handlerPackages com.mycompany
+    or
+    java -cp ${CLASSPATH} org.chorusbdd.chorus.Chorus -f ./pathToFeatureDir -h com.mycompany
+
+The classpath should contain 
+
+1. The chorus.jar
+2. Your classes under test, plus
+3. Any `@Handler` classes you write.
+4. If you are using Chorus spring integration, the chorus-spring.jar
+
+You can also set parameters using System Properties
+In general these override any values passed in as arguments.
+
+    java -cp ${CLASSPATH} -DchorusFeaturePaths="./pathToFeatureDir" -DchorusHandlerPackages="com.mycompany" org.chorusbdd.chorus.Chorus
+
+The only parameters which are mandatory are:
 
 * feature paths (filesystem paths to your feature files) and
 * handler packages (package names for your handler classes)
-
-e.g.
-
-    java -cp ${CLASSPATH} org.chorusbdd.chorus.Chorus -featurePaths ./features -handlerPackages com.mycompany
-    or
-    java -cp ${CLASSPATH} org.chorusbdd.chorus.Chorus -f ./features -h com.mycompany
-
-Or to use System Properties:
-
-    java -cp ${CLASSPATH} -DchorusFeaturePaths="./features" -DchorusHandlerPackages="com.mycompany" org.chorusbdd.chorus.Chorus
 
 
 A table of the supported parameters [[is available here|InterpreterParameters]]
