@@ -18,7 +18,7 @@ public class SidebarWritingVisitor implements WikiNodeVisitor {
     }
 
     private void processFile(WikiNode wikiNode) {
-        String buffer = wikiNode.isInSubFolder() ? "  " : "";
+        String buffer = wikiNode.isInSubFolder() ? "&nbsp;&nbsp;" : "";
         sb.append("* - " + buffer + "[[" + wikiNode.getHumanReadableName() + "|" + wikiNode.getLinkPageName() + "]]\n");
     }
 
