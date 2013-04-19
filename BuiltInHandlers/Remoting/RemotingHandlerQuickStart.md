@@ -2,7 +2,7 @@
 
 **Export Handler classes**
 
-The first thing you need to do is export at least one handler class with some step definitions from your remote component. e.g.:
+The first thing you need to do is export at least one handler class with some step definitions from your remote component:
 
 	MyHandler handler1 = new MyHandler();
 	...
@@ -10,7 +10,7 @@ The first thing you need to do is export at least one handler class with some st
 
 **Start the JMX management service**
 
-Make sure your component has the jmx management service enabled when you start it.  
+Make sure your component has the jmx management service enabled when you start - this provides the network connectivity.  
 This can be done by setting the following system properties when you start the java process:
 
 	java -Dcom.sun.management.jmxremote
