@@ -1,4 +1,4 @@
-## &nbsp;Chorus.wiki
+## &nbsp;Chorus
 
 **Getting Started**
 * - [[Getting Started|1-GettingStarted]]
