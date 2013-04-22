@@ -19,7 +19,7 @@ These include:
 * *Step-Macro* - Group frequently used step sequences together for reuse within your scenarios.
 * *Configurations* - run the same feature more than once, with your components in different configurations
 
-Chorus is also a pure-java solution with no third-party dependencies, which is easy to integrate with java projects.
+Chorus is a pure-java solution with no third-party library dependencies, which is easy to integrate with java projects.
 
 
 
