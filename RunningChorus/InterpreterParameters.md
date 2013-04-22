@@ -7,7 +7,7 @@ Each parameter can be set as a command line argument. It also has a System prope
 Where a parameter value is set as a System property this will generally override any value set as a command line switch.
 
 <br/>
-
+<font size='-2'>
 <table>
 <tr>
   <th>Switch</th><th>Sys Prop</th><th>Default</th><th>Example</th><th>Description</th>
@@ -90,3 +90,4 @@ Where a parameter value is set as a System property this will generally override
   <td>The log provider which chorus uses for its log output and errors (n.b. the interpreter output is written to the interpreter process Standard out)</td>
 </tr>
 </table>
+</font>
