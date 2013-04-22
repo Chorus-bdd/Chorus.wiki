@@ -74,7 +74,7 @@ If you wish to use the Remoting handler to run steps on the processes you are st
 
     processes.publisher.jmxport=1234
 
-For more details on remoting see [[Remoting Handler Quick Start|2-RemotingHandlerQuickStart]]
+For more details on remoting see [[Remoting Handler Quick Start|RemotingHandlerQuickStart]]
 
 
 ###Other Processes Handler steps###
