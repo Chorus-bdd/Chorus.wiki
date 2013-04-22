@@ -9,9 +9,16 @@ public class RegexPostProcessor implements SidebarPostProcessor {
     private String pattern;
     private String replacement;
 
-    public RegexPostProcessor(String pattern, String replacement) {
-        this.pattern = pattern;
-        this.replacement = replacement;
+    public RegexPostProcessor(String replacement) {
+        String[] tokens = replacement.split("=");
+        if ( tokens.length == 2) {
+            this.pattern = tokens[0];
+            this.replacement = tokens[1];
+        } else {
+            throw new UnsupportedOperationException(
+                "Expected pattern in the form pattern=replacement, but got " + replacement
+            );
+        }
     }
     
     public String postProcess(String sidebar) {

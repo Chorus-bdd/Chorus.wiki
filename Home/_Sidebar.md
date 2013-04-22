@@ -1,4 +1,4 @@
-## &nbsp;Chorus
+## &nbsp;Chorus 
 
 **Getting Started**
 * - [[Getting Started|GettingStarted]]
@@ -29,4 +29,3 @@
 
 **Resources**
 * - [[Download|Download]]
-* - *1.5.1*

@@ -11,20 +11,22 @@ public class SidebarWriter {
 
     private File rootDir;
     private File sidebarFile;
+    private List<String> fileFilterPatterns;
     private List<SidebarPostProcessor> postProcessors;
     private final WikiNode root;
 
-    public SidebarWriter(File rootDir, File sidebarFile) {
+    public SidebarWriter(File rootDir, File sidebarFile, List<String> fileFilterPatterns, List<String> replacements) {
         this.rootDir = rootDir;
         this.sidebarFile = sidebarFile;
+        this.fileFilterPatterns = fileFilterPatterns;
 
         root = new WikiNode(rootDir, 0);
         
-        postProcessors = Arrays.asList(
-           new SidebarHeaderPostProcessor(root),
-           new RegexPostProcessor("J Unit", "JUnit"),
-           new RegexPostProcessor("Chorus.wiki", "Chorus")                
-        );
+        postProcessors = new ArrayList<SidebarPostProcessor>();
+        postProcessors.add(new SidebarHeaderPostProcessor(root));
+        for ( String replacement : replacements) {
+            postProcessors.add(new RegexPostProcessor(replacement));
+        }
     }
     
     public WikiNode writeSidebar() {
@@ -39,9 +41,7 @@ public class SidebarWriter {
             s = p.postProcess(s);
         }
         
-        System.out.println(s);
-
-        writeFile(sidebarFile, s);
+        SidebarUtils.writeFile(sidebarFile, s);
         return root;
     }
 
@@ -51,13 +51,13 @@ public class SidebarWriter {
         
             File pageOrderFile = new File(parent.getFile(), "pageOrder");
             
-            List<String> orderedFileNames = readFile(pageOrderFile);
+            List<String> pageOrder = SidebarUtils.readFile(pageOrderFile);
             
             Map<String, File> files = getChildren(parent);
             List<String> actualOrdering = new ArrayList<String>();
             
             //first add an children from page order which actually exist
-            for ( String s : orderedFileNames) {
+            for ( String s : pageOrder) {
                 File child = files.remove(s);
                 if ( child != null) {
                     processChild(parent, level, child, actualOrdering);
@@ -81,7 +81,7 @@ public class SidebarWriter {
         for (String s : actualOrdering) {
             sb.append(s).append("\n");
         }
-        writeFile(pageOrderFile, sb.toString());
+        SidebarUtils.writeFile(pageOrderFile, sb.toString());
     }
 
     private void processChild(WikiNode parent, int level, File c, List<String> actualOrdering) {
@@ -94,41 +94,15 @@ public class SidebarWriter {
     }
 
     private Map<String, File> getChildren(WikiNode parent) {
-       Map<String, File> fileNames = new LinkedHashMap<String,File>();
-       File[] children = parent.getFile().listFiles(new WikiFileFilter());
-       if (children != null) {
-           for ( File f : children ) {
-               fileNames.put(f.getName(), f);
-           }
-       }
-       return fileNames;
-    }
-    
-    private List<String> readFile( File file ) {
-        List<String> result = new ArrayList<String>();
-        try {
-            if ( file.canRead()) {
-                BufferedReader reader = new BufferedReader( new FileReader (file));
-                String line = null;
-                while( ( line = reader.readLine() ) != null ) {
-                    result.add(line);
-                }
+        Map<String, File> fileNames = new LinkedHashMap<String,File>();
+        File parentFile = parent.getFile();
+        File[] children = parentFile.listFiles(new WikiFileFilter(fileFilterPatterns));
+        if (children != null) {
+            for ( File f : children ) {
+                fileNames.put(f.getName(), f);
             }
-        } catch (IOException e) {
-            e.printStackTrace();
         }
-        return result;
-    }
-    
-    private void writeFile(File file, String s) {
-        try {
-            PrintWriter out = new PrintWriter(file.getPath());
-            out.print(s);
-            out.flush();
-            out.close();
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
+        return fileNames;
     }
 
 }

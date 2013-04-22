@@ -1,4 +1,5 @@
 import java.io.File;
+import java.util.List;
 
 /**
  * Created with IntelliJ IDEA.
@@ -8,13 +9,21 @@ import java.io.File;
  */
 public class SidebarSectionVisitor implements WikiNodeVisitor{
 
+    private List<String> excludeFilePatterns;
+    private List<String> postProcessReplacements;
+
+    public SidebarSectionVisitor(List<String> excludeFilePatterns, List<String> postProcessReplacements) {
+        this.excludeFilePatterns = excludeFilePatterns;
+        this.postProcessReplacements = postProcessReplacements;
+    }
+    
     public void visit(WikiNode wikiNode) {
         
         if ( wikiNode.isDirectory() && ! wikiNode.isRoot()) {
             File root = wikiNode.getFile();
             File target = new File(root, "_Sidebar.md");
             
-            new SidebarWriter(root, target).writeSidebar();
+            new SidebarWriter(root, target, excludeFilePatterns, postProcessReplacements).writeSidebar();
         }
     }
 }

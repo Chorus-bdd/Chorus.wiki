@@ -1,10 +1,5 @@
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -19,9 +14,21 @@ public class GenerateSidebar {
     public GenerateSidebar() {
         File rootDir = new File(System.getProperty("user.dir"));
         File sidebarFile = new File(rootDir, "Home/_Sidebar.md");
-        
-        WikiNode root = new SidebarWriter(rootDir, sidebarFile).writeSidebar();
-        root.accept(new SidebarSectionVisitor());
+
+        List<String> fileFilterPatterns = readConfigFile(rootDir, "fileFilterPatterns");
+        List<String> postProcessReplacements = readConfigFile(rootDir, "postProcessReplacements");
+
+        WikiNode root = new SidebarWriter(rootDir, sidebarFile, fileFilterPatterns, postProcessReplacements).writeSidebar();
+        root.accept(new SidebarSectionVisitor(fileFilterPatterns, postProcessReplacements));
+    }
+
+    private List<String> readConfigFile(File rootDir, String fileName) {
+        File postProcessReplacements = new File(rootDir, fileName);
+        List<String> result = new ArrayList<String>();
+        if ( postProcessReplacements.canRead()) {
+            result = SidebarUtils.readFile(postProcessReplacements);
+        }
+        return result;    
     }
 
     public static void main(String[] args) {

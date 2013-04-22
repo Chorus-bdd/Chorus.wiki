@@ -1,5 +1,10 @@
 import java.io.File;
 import java.io.FileFilter;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Created with IntelliJ IDEA.
@@ -10,42 +15,20 @@ import java.io.FileFilter;
  */
 public class WikiFileFilter implements FileFilter {
 
+    private Map<String, Pattern> filterExpressions = new HashMap<String, Pattern>();
 
-    public WikiFileFilter() {
+    public WikiFileFilter(List<String> filters) {
+        for(String s : filters) {
+            filterExpressions.put(s, Pattern.compile(s));    
+        }
     }
-
-    public static String[] EXCLUDED_FILES = new String[] {
-            ".idea",
-            ".gitignore",
-            "_Footer.md",
-            "_Header.md",
-            "_Sidebar.md",
-            ".git",
-            "src",
-            "Home",
-            "out",
-            "1.5.1,",
-            "pageOrder"
-    };
-
-    public static String[] EXCLUDED_EXTENSIONS = new String[] {
-            ".iml",
-            ".iws",
-            ".jar",
-            ".state",
-            ".ipr"
-    };
     
     public boolean accept(File f) {
         boolean result = true;
-        for (String s : EXCLUDED_FILES) {
-            result &= ! s.equals(f.getName());
+        for ( Pattern p : filterExpressions.values()) {
+            Matcher m = p.matcher(f.getName());
+            result &= ! m.matches();
         }
-
-        for (String e : EXCLUDED_EXTENSIONS) {
-            result &= ! f.getName().endsWith(e);
-        }
-
         return result;
     }
 }
