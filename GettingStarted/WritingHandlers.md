@@ -20,16 +20,15 @@ If the name ('Simple Feature') matches a Feature name from you feature files, th
             ...
 
         
-You can also use the `Uses:` keyword in your feature files to indicate which handler classes should be used.  
+You can also use the `Uses:` keyword in your feature files to indicate other handler classes which should be used.  
 The `Uses:` keyword is a Chorus extension to Gherkin.  
-This feature would match step methods in 'My Shared Handler', 'Remoting' or the default 'Simple Feature':
+This feature would match steps in 'My Shared Handler', 'Remoting' or, if it exists, the default 'Simple Feature' handler:
 
     Uses: My Shared Handler
     Uses: Remoting
     
     Feature: Simple Feature
         
-
 
 ### Step methods ###
 

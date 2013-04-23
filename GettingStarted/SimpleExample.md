@@ -2,8 +2,7 @@
 
 Let's look at a very simple example, which tests a Calculator.
 
-In this example we're just going to test a Calculator class. This is the sort of testing you might do with a JUnit test - except here we have the advantage of the Gherkin syntax which lets us describe how a Calculator works in plain English. 
-
+In this example we're just going to test a Calculator class.  
 To make this work you'll just need to create two files:
 
  1. A feature file, **Calculator.feature** - this contains the plain English test definition.
@@ -69,8 +68,8 @@ You can find some [[notes on writing handler classes here|WritingHandlers]]
 ## Running the test ##
 
 To run Chrous, you need jdk 1.5 or later.  
-First you need to compile the Handler class, and make sure it is in your java classpath, along with chorus-{version}.jar  
-Then, assuming your feature file is saved in c:/features, and your handler package is org.chorus.example
+First you need to compile the Handler and Calculator class, and make sure they are in your java classpath, along with chorus-{version}.jar  
+Then, if your feature file was saved in c:/features, and your handler package was org.chorus.example
 
 `java -cp ${classpath} org.chorusbdd.chorus.Chorus -f c:/features -h org.chorus.example`
 
