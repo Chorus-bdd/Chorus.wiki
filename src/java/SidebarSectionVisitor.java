@@ -19,7 +19,7 @@ public class SidebarSectionVisitor implements WikiNodeVisitor{
     
     public void visit(WikiNode wikiNode) {
         
-        if ( wikiNode.isDirectory() && ! wikiNode.isRoot()) {
+        if ( wikiNode.isDirectory() && ! wikiNode.isRoot() && ! new File(wikiNode.getFile(), "suppressSidebar").exists()) {
             File root = wikiNode.getFile();
             File target = new File(root, "_Sidebar.md");
             

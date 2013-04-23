@@ -5,6 +5,11 @@
 * - [[Simple Example|SimpleExample]]
 * - [[Writing Handlers|WritingHandlers]]
 
+**Running Chorus**
+* - [[Running Chorus|RunningChorus]]
+* - [[Interpreter Parameters|InterpreterParameters]]
+* - [[JUnit Integration|JUnitIntegration]]
+
 **Built In Handlers**
 * - [[Built In Handlers|BuiltInHandlers]]
 * - [[Handler Configuration|HandlerConfiguration]]

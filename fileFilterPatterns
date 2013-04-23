@@ -10,7 +10,7 @@ out
 pageOrder
 fileFilterPatterns
 postProcessReplacements
-RunningChorus
+suppressSidebar
 .*\.gitignore
 .*\.idea
 .*\.git
