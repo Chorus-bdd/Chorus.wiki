@@ -187,7 +187,7 @@ This field will then have its value set at the start of each scenario:
 
 You can store values in the ChorusContext during step method.
 These values are accessible via the context to subsequent step methods, whether locally or remotely executed:
-See also [[Chorus Context|5-ChorusContext]]
+See also [[Chorus Context|ChorusContext]]
 
         @Step("I read the result") 
         public void readTheResult() {
