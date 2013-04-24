@@ -106,7 +106,7 @@ Here's the Calculator class itself:
 
 ## Running the test ##
 
-See [[Running Chorus|Running Chorus]]  
+See [[Running Chorus|RunningChorus]]  
 
 First you need to compile the Handler and Calculator class
 Make sure they are in your java classpath, along with chorus-{version}.jar  
