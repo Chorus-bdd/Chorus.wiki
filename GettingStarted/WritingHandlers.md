@@ -20,8 +20,8 @@ If the name ('Simple Feature') matches a Feature name from you feature files, th
             ...
 
         
-You can also use the `Uses:` keyword in your feature files to indicate other handler classes which should be used.  
-The following feature would use handlers named 'My Shared Handler', 'Remoting' and, if it exists, the 'Simple Feature' handler:
+You can also use the `Uses:` keyword in your feature files to name other handler classes  
+The following feature would use 'My Shared Handler', 'Remoting' and, if it exists, the 'Simple Feature' handler:
 
     Uses: My Shared Handler
     Uses: Remoting
@@ -55,7 +55,7 @@ The value of the `@Step` annotation can be a simple String, or a regular express
         }
         
 
-Where a regular expression is used, you can use capture groups (brackets) in order to pick out variables  
+Where a regular expression is used, you can use capture groups in order to pick out variables  
 For each capture group, you need to add an argument to your step method:
 
         #feature file:
