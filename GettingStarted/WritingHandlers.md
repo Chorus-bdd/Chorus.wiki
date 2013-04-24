@@ -32,7 +32,7 @@ The following feature would use 'My Shared Handler', 'Remoting' and, if it exist
 ### Step methods ###
 
 Handlers classes contains methods annotated with the @Step annotation  
-The `@Step` annotation has a text value which is matched against the plain English steps in your feature  
+The `@Step` annotation has a text value which is matched against your scenario steps  
 The first word of the step, (e.g. Given, Then, When) is stripped before matching:
 
         #feature file:
