@@ -21,5 +21,6 @@ The classpath should include:
 2. Any `@Handler` classes you wrote.
 3. Your classes under test
 
-A table of all supported Chorus parameters [[is available here|InterpreterParameters]]
+**Parameters**
+[[A table of all Chorus parameters is available here|InterpreterParameters]]
     
