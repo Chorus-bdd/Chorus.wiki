@@ -25,15 +25,17 @@ An example of a remoting property might therefore be
 
 This property would make the remoting handler attempt to connect to the tradeServer on network port 10811
 
+### Short form ###
+
 The **handlerType** token is only required where the properties file is a general purpose file (e.g. chorus.properties). This file may contain a mixture of properties for different handler types.
 
-In *handler-specific* properties files (e.g. chorus-remoting.properties) you can omit the handlerType token.
+In *handler-specific* properties files (e.g. chorus-remoting.properties) you should omit the handlerType token.
 
 ## The **default** property group ##
 
 One very useful feature is the ability to set defaults for property values. In chorus this is achieved by defining properties for the predefined propertyGroup named 'default'
 
-Let's imagine all my remote components are going to listen for connections on the same port, port 10811  
+Let's imagine my remote components on various servers are going to listen for connections on the same port, port 10811  
 
 I could declare the port property for each of them, e.g.:
 
@@ -50,8 +52,12 @@ With that set, unless I override it with a component specific property, the port
 
 ## Properties File Locations ##
 
-Chorus will look for a chorus.properties file at the top of your test classpath. 
-It will also look for properties files in the same directory as your feature files, and in a /conf subdirectory 
+Chorus looks in several locations for shared properties files.
+It will look for a chorus.properties file at the top of your test classpath. 
+It will also look for chorus.properties files in the same directory as your feature files, and in a /conf subdirectory 
+
+Generally, properties for each feature file should be located in a matching properties file in the same directory
+e.g. `myfeature.feature`, `myfeature.properties`
 
 The table below lists possible locations and paths for properties files. 
 
@@ -74,85 +80,85 @@ The short form of properties files omit the handlerType token from the propertyN
 </tr>
 <tr>
   <td>1</td>
-  <td>top of classpath</td>
+  <td>top of classpath, applicable to all features</td>
   <td>chorus.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>2</td>
-  <td>top of classpath</td>
+  <td>top of classpath, applicable to all features</td>
   <td>chorus-{handlerType}.properties<br/>example: chorus-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>3</td>
-  <td>In the same directory as the feature file</td>
+  <td>In the same directory as the feature file, applicable to all features in that directory</td>
   <td>chorus.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>4</td>
-  <td>In the same directory as the feature file</td>
+  <td>In the same directory as the feature file, applicable to all features in that directory</td>
   <td>chorus-{handlerType}.properties<br/>example: chorus-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>5</td>
-  <td>In the same directory as the feature file</td>
+  <td>In the same directory as the feature file, applicable to feature with matching name</td>
   <td>{featureName}.properties<br/>example: calculator.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>6</td>
-  <td>In the same directory as the feature file</td>
+  <td>In the same directory as the feature file, applicable to feature with matching name</td>
   <td>{featureName}-{handlerType}.properties<br/>example: calculator-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>7</td>
-  <td>In the same directory as the feature file</td>
+  <td>In the same directory as the feature file, applicable to feature with matching name</td>
   <td>{featureName}-{config}.properties<br/>example: calculator-config1.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>8</td>
-  <td>In the same directory as the feature file</td>
+  <td>In the same directory as the feature file, applicable to feature with matching name</td>
   <td>{featureName}-{handlerType}-{config}.properties<br/>example: calculator-remoting-config1.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>9</td>
-  <td>In a /conf subdirectory of the feature file directory</td>
+  <td>In a /conf subdirectory of the feature file directory, applicable to all feature files in that directory</td>
   <td>chorus.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>10</td>
-  <td>In a /conf subdirectory of the feature file directory</td>
+  <td>In a /conf subdirectory of the feature file directory, applicable to all feature files in that directory</td>
   <td>chorus-{handlerType}.properties<br/>example: chorus-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>11</td>
-  <td>In a /conf subdirectory of the feature file directory</td>
+  <td>In a /conf subdirectory of the feature file directory, applicable to feature with matching name</td>
   <td>{featureName}.properties<br/>example: calculator.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>12</td>
-  <td>In a /conf subdirectory of the feature file directory</td>
+  <td>In a /conf subdirectory of the feature file directory, applicable to feature with matching name</td>
   <td>{featureName}-{handlerType}.properties<br/>example: calculator-remoting.properties</td>
   <td>short</td>
 </tr>
 <tr>
   <td>13</td>
-  <td>In a /conf subdirectory of the feature file directory</td>
+  <td>In a /conf subdirectory of the feature file directory, applicable to feature with matching name</td>
   <td>{featureName}-{config}.properties<br/>example: calculator-config1.properties</td>
   <td>long</td>
 </tr>
 <tr>
   <td>14</td>
-  <td>In a /conf subdirectory of the feature file directory</td>
+  <td>In a /conf subdirectory of the feature file directory, applicable to feature with matching name</td>
   <td>{featureName}-{handlerType}-{config}.properties<br/>example: calculator-remoting-config1.properties</td>
   <td>short</td>
 </tr>
