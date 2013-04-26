@@ -56,7 +56,7 @@ Chorus looks in several locations for shared properties files.
 It will look for a chorus.properties file at the top of your test classpath. 
 It will also look for chorus.properties files in the same directory as your feature files, and in a /conf subdirectory 
 
-Generally, properties for each feature file should be located in a matching properties file in the same directory
+Generally, properties specific to a single feature file should be located in a matching properties file in the same directory
 e.g. `myfeature.feature`, `myfeature.properties`
 
 The table below lists possible locations and paths for properties files. 
