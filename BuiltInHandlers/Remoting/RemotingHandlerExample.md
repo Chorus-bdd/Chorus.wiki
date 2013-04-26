@@ -1,8 +1,9 @@
 # Remoting Handler Example #
 
-Let's assume I'm trying to test the control systems on my spacecraft. In my spacecraft I have various distributed components which control aspects of the flight. 
+Let's assume I'm trying to test the control systems on my spacecraft.  
+In my spacecraft I have various distributed components which control aspects of the flight. 
 
-Unlike Battlestar Galactica, in this spacecraft all those components are connected to a network. 
+Unlike Battlestar Galactica, in this spacecraft all those components are connected to a network! 
 
 Let's see if we can use Chorus to test our spacecraft's response to a Cylon attack.
 
@@ -20,8 +21,8 @@ Let's see if we can use Chorus to test our spacecraft's response to a Cylon atta
 This feature involves three of my spacecraft's distributed components:
 
 * navigation (the navigation computer) 
-* tactical (tells me which friendly and enemy spacecraft are in my area) 
-* weaponsControl (for when negotiation fails..)
+* tactical (which friendly and enemy spacecraft are in my area?) 
+* weaponsControl (when negotiation fails..)
 
 Each of the steps will run on a different component
 
@@ -64,15 +65,17 @@ c) For weapons control, I'm going to use a `PolledAssertion` to allow up to 10 s
 		}
 	}
 
-### How it all works ###
+See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] to see how to export these handlers from the components
 
-I'm assuming that the navigation and tactical computers are publishing message feeds which are subscribed by weapons control. Weapons control uses these message feeds to make appropriate strategic responses to given situations (e.g. shields up). So, when `undock()` and `setBaseShipDetected()` are called on the navigation and tactical componentss, this will (temporarily) change the status information published in the feeds, leading the weapons control computer to think the spaceship is now undocked, and under attack. We can then check that shields go up, as expected.
+### Some assumptions ###
+
+I'm assuming that the navigation and tactical computers are publishing message feeds which are subscribed by weapons control. Weapons control uses these message feeds to make appropriate strategic responses to given situations (e.g. shields up). So, when `undock()` and `setBaseShipDetected()` are called on the navigation and tactical componentss, this will (temporarily) change the status information published in the feeds, leading the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
 
 Since these are distributed systems, there are latencies involved. The messages from the navigation and tactical components may take some time to arrive. That's why I have used the `PolledAssertion` in the weapons control step. This polls for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
 
 ### Getting this to run ###
 
-To get this to run we need to export the handler classes from each of the components, and also create a properties file locally to the .feature file to tell the chorus interpreter how to connect to these remote components.
+To get this to run we need to export the handler classes from each of the components, and also create a properties file locally to our .feature file to tell the chorus interpreter how to connect to these remote components.
 
 See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] for the details of how to do this
 

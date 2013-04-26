@@ -26,6 +26,7 @@
 
 **Language Extensions**
 * - [[Step Macro|StepMacro]]
+* - [[Configurations|Configurations]]
 
 **Resources**
 * - [[Download|Download]]

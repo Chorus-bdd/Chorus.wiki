@@ -41,12 +41,15 @@ Any step ending `in .*` or `from .*` is matched by the RemotingHandler.
 The suffix `in myComponent` tells the Remoting handler that you want to run the step 'I call a step' in a remote component named myComponent. 
 
 We just need to add a property which will tell chorus where myComponent is running.  
-So in the same directory as the .feature file add a chorus.properties file with the following property:
+So in the same directory as the .feature file add a properties file
+
+For a feature file named `myfeature.feature`, add a `myfeature.properties` with the contents:
 
 	remoting.myComponent=jmx:myserver:18806
 
 Now for any step with the suffix `in myComponent` the Chorus interpreter will connect to myserver:18806 to find the exported handler
 
+If you want to share properties between feature, you can name the file `chorus.properties`
 For all the supported RemotingHandler properties see [[Remoting Handler Properties|RemotingHandlerProperties]]
 
 
