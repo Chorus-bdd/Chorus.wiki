@@ -30,7 +30,7 @@ e.g. for a feature `myfeature.feature`:
     myfeature-confA.properties,  
     myfeature-confB.properties
 
-Properties in a configuration property file may override those in the default config  
+Properties in a configuration property file will override similar properties in the default config  
 See [[Handler Configuration|HandlerConfiguration]] for more details
 
 ###Using Configurations in a Handler class###
@@ -54,11 +54,12 @@ Use a FeatureToken field and `@ChorusResource` annotation in the following way:
 
 ###Using Configurations with Chorus-Spring###
 
-If you are using chorus-spring, you can add the @SpringContext (or @ContextConfiguration) to your handler class.  
-Using these you can name a spring context xml file which will be loaded and will injected bean instances into 
-fields on your handler class.
+If you are using chorus-spring, you can add the `@ContextConfiguration` annotation to your handler class.  
+This annotation lets you name an xml file containing Spring bean defintions.  
+When the heandler class is instantiated, Chorus creates the Spring context.  
+Bean instances from the context will be injected into fields on your handler class.
 
-When using configurations, Chorus will append the configuration name to the context xml file specified.
+When using configurations, Chorus will append the configuration name to the xml file name in the annotation.
 
 e.g.
 
