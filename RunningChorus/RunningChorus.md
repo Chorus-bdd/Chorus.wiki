@@ -9,8 +9,6 @@ This is how to launch Chorus:
     or
     java -cp ${CLASSPATH} org.chorusbdd.chorus.Chorus -f ./pathToFeatureDir -h com.mycompany
 
-**JDK**
-
 You must use a jdk version 1.5 or later
 
 **Classpath**
@@ -21,6 +19,11 @@ The classpath should include:
 2. Any `@Handler` classes you wrote.
 3. Your classes under test
 
-**Parameters**
+**Parameters**  
+
 [[A table of all Chorus parameters is available here|InterpreterParameters]]
+
+**Detecting success or failure from a script**
+
+If all the tests pass, the java process will exit with the exit code 0, if you have failures, a non-zero exit code
     

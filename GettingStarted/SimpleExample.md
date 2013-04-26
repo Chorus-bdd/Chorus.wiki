@@ -1,15 +1,12 @@
 # Simple Example #
 
-Let's look at a very simple example, which tests a Calculator.
+Let's look at a very simple example, which tests a Calculator class.
 
-In this example we're just going to test a Calculator class.  
-To make this work you'll just need to create two files:
+To make this work you'll just need to create and compile two classes, and write a .feature file:
 
  1. A feature file, **Calculator.feature** - this contains the plain English test definition.
  2. A java handler class **CalculatorHandler.java** which will execute the steps in the feature.
-
-You'll also need the class **Calculator.java** which we are going to test  
-You can find the code listing for that at the foot of this page.
+ 3. The class **Calculator.java** which we are going to test  
 
 First here is the feature file:
 
@@ -61,35 +58,9 @@ Then the java handler class:
         }
     }
 
+Look here for some [[notes on writing handler classes|WritingHandlers]]
 
-You can find some [[notes on writing handler classes here|WritingHandlers]]
-
-
-## Running the test ##
-
-To run Chrous, you need jdk 1.5 or later.  
-First you need to compile the Handler and Calculator class, and make sure they are in your java classpath, along with chorus-{version}.jar  
-Then, if your feature file was saved in c:/features, and your handler package was org.chorus.example
-
-`java -cp ${classpath} org.chorusbdd.chorus.Chorus -f c:/features -h org.chorus.example`
-
-The output should be:
-
-    Feature: Calculator
-
-      Scenario: Add two numbers
-        Given I have entered 50 into the calculator                          PASSED
-        And I have entered 70 into the calculator                            PASSED
-        When I press add                                                     PASSED
-        Then the result should be 120 on the screen                          PASSED
-
-If the test succeeds (all steps pass) then the java interpreter process will exit with the exit code 0
-(otherwise the exit code will be non-zero)
-
-
-## Other Requirements ##
-
-To get the handler class above to compile, you'll also need the Calculator class which we are testing:
+Here's the Calculator class itself:
 
     import java.util.Stack;
 
@@ -131,3 +102,28 @@ To get the handler class above to compile, you'll also need the Calculator class
             return lastResult;
         }
     }
+
+
+## Running the test ##
+
+See [[Running Chorus|RunningChorus]]  
+
+First you need to compile the Handler and Calculator class
+Make sure they are in your java classpath, along with chorus-{version}.jar  
+Then, if your feature file was saved in ./features, and your handler package was org.chorus.example:
+
+`java -cp ${classpath} org.chorusbdd.chorus.Chorus -f ./features -h org.chorus.example`
+
+You can use an absolute or relative path for the features directory.
+
+The output should be:
+
+    Feature: Calculator
+
+      Scenario: Add two numbers
+        Given I have entered 50 into the calculator                          PASSED
+        And I have entered 70 into the calculator                            PASSED
+        When I press add                                                     PASSED
+        Then the result should be 120 on the screen                          PASSED
+
+
