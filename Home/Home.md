@@ -13,7 +13,7 @@ In addition, Chorus has special features to assist with the testing of distribut
 * Several language extensions to the basic Gherkin syntax
 * Spring integration
 
-**Gherkin language extensions**
+**Language extensions:**
 
 * *Step-Macro* - Group frequently used step sequences together and refer to them from scenarios
 * *Configurations* - Run a feature several times in different configurations
