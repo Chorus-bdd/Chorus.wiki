@@ -8,19 +8,17 @@ In addition, Chorus has special features to assist with the testing of distribut
 
 **What extra features does Chorus provide?**
 
-* Support for distributed test steps (your test steps can run remotely on multiple components)
-* Support for process control (start or stop processes during your test)
+* Distributed test steps (your test steps can run remotely on multiple components)
+* Process control (start or stop processes during your test)
 * Several language extensions to the basic Gherkin syntax
 * Spring integration
 
 **Gherkin language extensions**
 
-These include:
-
-* *Step-Macro* - Group frequently used step sequences together for reuse.
+* *Step-Macro* - Group frequently used step sequences together and refer to them from scenarios
 * *Configurations* - Run a feature several times in different configurations
 
-Chorus is a pure-java solution with no third-party library dependencies, which is easy to integrate with java projects.
+Chorus is a pure-java solution with no third-party dependencies, which is easy to integrate with java projects.
 
 
 
