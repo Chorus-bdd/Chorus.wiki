@@ -5,7 +5,7 @@ Chorus Spring integration allows you to link a Handler class to an xml file defi
 The context is loaded when your handler class is constructed, and destroyed at the end of each Scenario
    
 Fields in the handler class can be annotated with the name of a Spring bean using the `@Resource` annotation
-These fields will have their values injected by Chorus with the named Spring bean instances.
+These fields will have their values injected with the named Spring bean instances.
 
 
     @Handler("My Handler)
