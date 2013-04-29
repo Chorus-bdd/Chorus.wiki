@@ -17,7 +17,7 @@ Make sure the ProcessesHandler is imported for your feature, with the `Uses: key
     I stop the process named pub1
 
 
-You don't generally need to stop processes. Every process started during a feature will be terminated when that feature is completed.
+You don't generally need to stop processes explicitly. Every process started during a feature will be terminated when that feature is completed.
 
 
 ###Configure the processes###
