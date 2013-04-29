@@ -31,3 +31,6 @@
 
 **Resources**
 * - [[Download|Download]]
+
+**Spring Integration**
+* - [[Spring Integration|SpringIntegration]]
