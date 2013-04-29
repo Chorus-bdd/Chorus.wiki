@@ -9,6 +9,7 @@
 * - [[Running Chorus|RunningChorus]]
 * - [[Interpreter Parameters|InterpreterParameters]]
 * - [[JUnit Integration|JUnitIntegration]]
+* - [[Tagging Scenarios|TaggingScenarios]]
 
 **Built In Handlers**
 * - [[Built In Handlers|BuiltInHandlers]]
