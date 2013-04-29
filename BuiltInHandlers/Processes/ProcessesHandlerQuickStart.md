@@ -22,8 +22,6 @@ You don't generally need to stop processes explicitly. Every process started dur
 
 ###Configure the processes###
 
-All processes properties are set using the configuration (publisher) in the property key, not the process name (pub1).
-
 Add a chorus.properties file in the same directory as your .feature file to configure the processes.
 
     processes.publisher.mainclass=com.mycom.publisher.Publisher
