@@ -21,11 +21,6 @@ Chorus properties look like this:
 An example of a remoting property might therefore be
 `remoting.tradeServer.port=18011`
 
-### Short form for Properties ###
-
-**handlerType** is only required where a properties file is general-purpose (e.g. (**chorus.properties**). This file may contain a mixture of properties for different handler types.
-
-In *handler-specific* properties files (e.g. **chorus-remoting.properties**) you should omit the handlerType token.
 
 ## Setting Defaults ##
 
@@ -155,5 +150,21 @@ This allows you to set defaults at a high level which are overridden in more spe
   <td>short</td>
 </tr>
 </table>
+
+##Short form for Properties##
+
+The **handlerType** is only required where a properties file is general-purpose (e.g. (**chorus.properties**). 
+Such files may contain a mixture of properties for different handler types.
+
+In *handler-specific* properties files (e.g. **chorus-remoting.properties**) you can omit the handlerType token.
+
+e.g. 
+
+    #file: myfeature.properties 
+    remoting.tradeServer.port=18011
     
+becomes:
+
+    #file: myfeature-remoting.properties
+    tradeServer.port=18011
 
