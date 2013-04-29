@@ -15,7 +15,7 @@ You must use a jdk version 1.5 or later
 
 The classpath should include:
 
-1. chorus.jar (and if you are using Chorus' spring integration, chorus-spring.jar)
+1. [[chorus.jar|Download]] (and if you are using Chorus' spring integration, [[chorus-spring.jar|Download]])
 2. Any `@Handler` classes you wrote.
 3. Your classes under test
 
