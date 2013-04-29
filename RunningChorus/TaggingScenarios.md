@@ -40,7 +40,7 @@ This is best explained with some examples, so given the ‘Verify billing’ fea
 <table>
 <tr>
     <th>Expression</th>
-    <th>Tages required on scenario for it to be run</th>
+    <th>Tags required on scenario for it to be run</th>
     <th>Outcome</th>
 </tr>
 <tr>
