@@ -2,24 +2,22 @@
 
 Chorus Spring integration allows you to link a Handler class to an xml file defining a Spring context. 
 The context is loaded when your handler class is constructed, and destroyed at the end of each Scenario
+The `@ContextConfiguration` annotation is used on the Handler class to set the context xml file.
    
-Fields in the handler class can be annotated with the name of a Spring bean.
-The `@Resource` annotation indicates the bean name
-These fields will be initialised with references to the bean from the Spring context.
+Fields in the handler class can be annotated with the name of a Spring bean using the `@Resource` annotation
+These fields will have their values injected by Chorus with the named Spring bean instances.
 
 
     @Handler("My Handler)
-    @ContextConfiguration("mySpringContext.xml)   //Load this spring context
+    @ContextConfiguration("mySpringContext.xml)   //Load the spring context from this relative path
     public class MyHandler {
     
         @Resource("MyBeanName");
-        private MySpringBean mySpringBean;  //Chorus will look for a bean with MyBeanName name in the context and set this field
-    
-    }
-  
-The `@ContextConfiguration` annotation is used on the Handler class to set the context xml file.
-The context xml file must be on the test classpath.
-The path specified should be a relative path to the context xml file from handler class package.
+        private MySpringBean mySpringBean;  //Chorus will look MyBeanName in the context and set this field
+      
+The Spring context xml file must be on the test classpath.
+The path to the xml file specified should be a relative path from the handler class.
+
 
 ## Chorus Spring ##
 
@@ -33,14 +31,14 @@ These are
 * spring-context
 * spring-test
 
-Chorus itself is using Spring 3.0.7 but any 3.0+ version should be OK.
+Chorus itself is presently using Spring 3.0.7 but any 3.0+ version should be OK.
 If using Maven you may wish to exclude Chorus' 3.0.7 version of Spring in favour of you own chosen Spring version
 
 
 ## Ensuring the Spring xml file is copied to your classpath ##
 
-If your IDE or build environment may automatically copy xml files from you source directories onto the classpath.  
-If it does not, you may need to find a way to automate this.
+Your IDE or build environment *may* copy xml files from you source directories onto the classpath automatically.  
+If it does not, you may need to find a way to automate this process.
  
 If you are using maven, the following may help:
 
@@ -53,4 +51,9 @@ If you are using maven, the following may help:
             </testResource>
         </testResources>
                 
+
+## Using Chorus-Spring with Configurations ##
+
+You can use 'Chorus Configurations' in order to run the same feature with multiple different Spring configs.  
+See [[Configurations|Configurations]] for more details
 
