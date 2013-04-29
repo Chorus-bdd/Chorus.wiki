@@ -1,8 +1,8 @@
 # Processes Handler Overview #
 
-Chorus has a built in handler class which allows you to start and stop local processes during a test. This can be a powerful feature, especially in combination with Chorus' Remoting handler, which allows test steps to be executed by the processes you start and stop.
+Chorus has a built in handler class which allows you to start and stop local processes during a test. 
  
- For example, the Processes handler might allow you to do the following:
+For example, the Processes handler might allow you to do the following:
  
     Uses: Processes
     
@@ -11,7 +11,7 @@ Chorus has a built in handler class which allows you to start and stop local pro
         And I start a subscriber process named sub
         
         
-Using Processes with the Remoting handler lets you do the following:
+Using `Processes` along with the `Remoting` handler lets you do the following:
 
     Uses: Processes
     Uses: Remoting
@@ -21,6 +21,8 @@ Using Processes with the Remoting handler lets you do the following:
         And I start a subscriber process named sub
         When I send 10 messages from pub
         Then I receive 10 messages in sub
+        
+[[Processes Handler Quick Start|ProcessesHandlerQuickStart]]
 
 
 
