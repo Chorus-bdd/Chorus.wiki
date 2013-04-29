@@ -6,7 +6,7 @@ The built in Chorus handlers require some configuration properties. For example,
 
 Adding these configuration details to the feature file would not be ideal. The feature files are intented to be plain English. Instead, Chorus will allow you to place configuration into properties files.
 
-## Standard form for Chorus Handler properties ##
+## Chorus Handler Properties ##
 
 Chorus properties files contain key value style properties in the following form:
 
@@ -23,16 +23,18 @@ An example of a remoting property might therefore be
 
 This would make the remoting handler attempt to connect to the tradeServer on network port 10811
 
-### Short form ###
+### Short form for Properties ###
 
 The **handlerType** is only required where a properties file is general-purpose (e.g. (**chorus.properties**). This file may contain a mixture of properties for different handler types.
 
 In *handler-specific* properties files (e.g. **chorus-remoting.properties**) you should omit the handlerType token.
 
-## The **default** property group ##
+## Setting Defaults ##
 
 You can set defaults for property values.  
 To do this, set properties using the predefined propertyGroup named 'default'
+
+Put default properties into a properties file which is shared between features, such as chorus.properties
 
 Let's imagine my components on various servers are going to listen for connections on the same port, port 10811  
 
@@ -51,10 +53,11 @@ With the default in place, I can still override it by setting a value for a spec
 
 ## Properties File Locations ##
 
-Chorus looks in several locations for shared properties files:
+Chorus looks in several locations for properties files:
 
 It will look for a chorus.properties file at the top of your test classpath. 
-It will also look for chorus.properties files in the same directory as your feature files, and in a /conf subdirectory 
+It will also look for chorus.properties files in the same directory as your feature files.  
+Those properties files are shared between all features, and all features in a directory respectively.
 
 However, properties for single feature should generally be located in a matching properties file:  
 e.g. `myfeature.feature`, `myfeature.properties`
@@ -62,7 +65,7 @@ This properties file goes into the same directory as the .feature file
 
 The table below lists all possible locations and paths for properties files. 
 
-Where the same property is set in two files, the file with highest precedence will be used.  
+Where the same property is set in two files, the file with highest precedence below will be used.  
 This allows you to set defaults at a high level which are overridden in more specific files.
 
 ### Table of properties file locations: ###
