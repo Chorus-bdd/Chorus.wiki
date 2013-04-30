@@ -12,9 +12,10 @@ e.g. tag two scenarios to indicate they relate to a billing use case in our appl
       Scenario: Missing product description
           Steps here..
     
-      @billing
+      @billing @products
       Scenario: Several products
-      
+ 
+The second scenario has two tags, billing and products     
       
 Tags may also be specified at the feature level, causing them to be inherited by the scenarios:
 
