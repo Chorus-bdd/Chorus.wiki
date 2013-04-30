@@ -36,8 +36,7 @@ You may wish to exclude Chorus' Spring in favour of you own chosen Spring versio
 
 ## Ensuring the Spring xml file is copied to your classpath ##
 
-Your IDE or build environment *may* copy xml files onto the classpath automatically.  
-If it does not, you may need to find a way to automate this process.
+Your IDE or build environment *may* copy xml files onto the classpath automatically when you build your project. If it does not, you may need to find a way to automate this process.
  
 If you are using maven, the following may help:
 
