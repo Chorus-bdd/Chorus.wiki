@@ -31,7 +31,7 @@ These are
 * spring-test
 
 Chorus itself is presently using Spring 3.0.7 but any 3.0+ version should be OK.  
-If using Maven you may wish to exclude Chorus' Spring in favour of you own chosen Spring version
+You may wish to exclude Chorus' Spring in favour of you own chosen Spring version
 
 
 ## Ensuring the Spring xml file is copied to your classpath ##
