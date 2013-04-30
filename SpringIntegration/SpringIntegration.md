@@ -16,9 +16,7 @@ These fields will have their values injected with the named Spring bean instance
         private MySpringBean mySpringBean; //Find MyBeanName in the context, set this field
 
       
-The `@ContextConfiguration` annotation is used on the Handler class to set the context xml file.
-The Spring context xml file must be on the test classpath.  
-The ContextConfiguration path is a relative path on the classpath from the handler class.
+The `@ContextConfiguration` annotation is used on the Handler class to set the path to the context xml file. The xml file must be on the test classpath. The path is a relative path from the handler class.
 
 
 ## chorus-spring.jar ##
