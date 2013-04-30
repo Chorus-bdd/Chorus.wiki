@@ -21,8 +21,7 @@ The `@ContextConfiguration` annotation is used on the Handler class to set the p
 
 ## chorus-spring.jar ##
 
-You need to add **chorus-spring-{verison}.jar** to your classpath to use Spring integration.  
-See [[this page for an example|Download]]
+You need to add [[**chorus-spring-{verison}.jar**|Download]] to your classpath to use Spring integration.  
 
 You must also make sure the required Spring dependencies are in your classpath.
 These are
