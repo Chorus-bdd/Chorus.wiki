@@ -38,7 +38,7 @@ a) Write a NavigationHandler for the navigation process, and export it:
 		
 		@Step("spacecraft is not docked")
 		public void undock() {
-			... implement method to simuate undocking
+			... implement method to simulate undocking
 		}
 	}
 	
