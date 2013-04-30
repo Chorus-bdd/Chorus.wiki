@@ -1,12 +1,12 @@
 # Remoting Handler Example #
 
-Let's assume I'm trying to test the control systems on my spacecraft.  
-In my spacecraft I have various distributed components which control aspects of the flight. 
+Chorus is a futuristic test framework, so let's go with a futuristic example..
 
-Unlike Battlestar Galactica, in this spacecraft all those components are connected to a network! 
+Let's assume I'm trying to test the systems on a spacecraft.
+Various distributed components control aspects of the flight.  
+Unlike Battlestar Galactica, all those components are networked! 
 
-Let's see if we can use Chorus to test our spacecraft's response to a Cylon attack.
-
+Let's see if we can use Chorus to test our spacecraft's battle readiness:
 
 	Uses: Remoting
 
@@ -20,16 +20,19 @@ Let's see if we can use Chorus to test our spacecraft's response to a Cylon atta
 		
 This feature involves three of my spacecraft's distributed components:
 
-* navigation (the navigation computer) 
-* tactical (which friendly and enemy spacecraft are in my area?) 
-* weaponsControl (when negotiation fails..)
+* the step ending 'in navigation' will run on the navigation component 
+* the step ending `in tactical' will run on the tactical component
+* the step ending 'in weaponsConrol' will run on the weapons control component
 
-Each of the steps will run on a different component
+To achieve this I am using the built in Chorus 'Remoting' handler, `Uses: Remoting`
 
-### What do I need to do to set this up? ###
+### What do I need to do to make this work? ###
 
-a) Write a NavigationHandler for the navigation process:
+The first thing is to [[write Handler classes|WritingHandlers]] for each component, [[and export them|RemotingHandlerQuickStart]] 
 
+a) Write a NavigationHandler for the navigation process, and export it:
+
+    #File: NavigationHandler.java
 	@Handler("Navigation")
 	public class NavigationHandler {
 		
@@ -38,6 +41,10 @@ a) Write a NavigationHandler for the navigation process:
 			... implement method to simuate undocking
 		}
 	}
+	
+	#File: Navigation.java
+	new ChorusJMXExporter(new NavigationHandler()).export();
+	...
 
 b) Do the same for tactical:
 
@@ -65,13 +72,13 @@ c) For weapons control, I'm going to use a `PolledAssertion` to allow up to 10 s
 		}
 	}
 
-See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] to see how to export these handlers from the components
+### Some Architecture Assumptions ###
 
-### Some assumptions ###
+The Weapons control component is subscribing to message feeds published by the navigation and tactical computers. It uses these message feeds to make appropriate strategic responses to certain situations (e.g. shields up). In my integration testing environment, we can test these responses by sending a message to the navigation and tactical components, and asking them to temporarily change their publications. 
 
-I'm assuming that the navigation and tactical computers are publishing message feeds which are subscribed by weapons control. Weapons control uses these message feeds to make appropriate strategic responses to given situations (e.g. shields up). So, when `undock()` and `setBaseShipDetected()` are called on the navigation and tactical componentss, this will (temporarily) change the status information published in the feeds, leading the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
+When `undock()` and `setBaseShipDetected()` are called on the navigation and tactical components, this will (temporarily) change the status information published in the feeds. This will lead the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
 
-Since these are distributed systems, there are latencies involved. The messages from the navigation and tactical components may take some time to arrive. That's why I have used the `PolledAssertion` in the weapons control step. This polls for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
+Since this is a distributed system using message feeds, there are latencies involved. The messages from the navigation and tactical components may take some time to arrive at weaponsControl. That's why I have used the `PolledAssertion` in the weapons control step. This polls for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
 
 ### Getting this to run ###
 
