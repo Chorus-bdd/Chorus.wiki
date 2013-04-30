@@ -43,7 +43,7 @@ a) Write a NavigationHandler for the navigation process, and export it:
 	}
 	
 	#File: Navigation.java
-	new ChorusJMXExporter(new NavigationHandler()).export();
+	new ChorusHandlerJMXExporter(new NavigationHandler()).export();
 	...
 
 b) Do the same for tactical:
