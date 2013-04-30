@@ -26,7 +26,6 @@
 * - &nbsp;&nbsp;[[Chorus Context|ChorusContext]]
 
 **Language Extensions**
-* - [[Language Extensions|LanguageExtensions]]
 * - [[Step Macro|StepMacro]]
 * - [[Configurations|Configurations]]
 
