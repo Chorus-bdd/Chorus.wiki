@@ -4,6 +4,7 @@
 * - [[Getting Started|GettingStarted]]
 * - [[Simple Example|SimpleExample]]
 * - [[Writing Handlers|WritingHandlers]]
+* - [[Spring Integration|SpringIntegration]]
 
 **Running Chorus**
 * - [[Running Chorus|RunningChorus]]
@@ -32,6 +33,3 @@
 
 **Resources**
 * - [[Download|Download]]
-
-**Spring Integration**
-* - [[Spring Integration|SpringIntegration]]
