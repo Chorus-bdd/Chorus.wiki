@@ -16,7 +16,7 @@ e.g.
         And I wait for 2 seconds for the reservation to be processed
         Then I have a seat reserved for flight VS201 in reservationsManager
          
-In the above example, the step `I wait for 1 second .*` would be matched by Timers handler
+In the above example, the step `I wait for 2 seconds .*` would be matched by Timers handler
 
 ##Consider PolledAssertion instead##
 
