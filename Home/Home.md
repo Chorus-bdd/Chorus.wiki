@@ -19,6 +19,7 @@ In addition, Chorus has special features to assist with the testing of distribut
 * *Configurations* - Run a feature several times in different configurations
 
 Chorus is a pure-java solution with no third-party dependencies, which is easy to integrate with java projects.
+It is available under the [[MIT License|http://opensource.org/licenses/MIT]]
 
 
 
