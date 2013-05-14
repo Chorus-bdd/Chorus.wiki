@@ -18,15 +18,12 @@ This can be done by setting the following system properties when you start the j
 	-Dcom.sun.management.jmxremote.authenticate=false
 	-Dcom.sun.management.jmxremote.port=${choose_a_port_number}
 
-If you are starting your component locally with Chrous' Processes handler, the above is done for you provided you set the process jmxport property.
-
-**Enabling Chrous Remoting**
-
 You need to set one more system property on your remote component to turn on chorus remoting.  
 This would generally be turned on in your testing environment, but off in production.
 
 	-Dorg.chorusbdd.chorus.jmxexporter.enabled=true
 
+If you are starting your component locally with Chrous' Processes handler, the above is done for you when you set the handler's jmxport property.
 
 **Calling Remote Steps**
 
