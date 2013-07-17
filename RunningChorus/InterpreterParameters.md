@@ -103,7 +103,7 @@ Where a parameter value is set as a System property this will generally override
 <tr>
   <td>-scenarioTimeout</td>
   <td>-o</td>
-  <td>chorus-<br/>ScenarioTimeout</td>
+  <td>chorusScenarioTimeout</td>
   <td>360</td>
   <td>-o 60</td>
   <td>Number of seconds after which a scenario will timeout. This should prevent a hung test case. Chorus will first try to interrupt the test thread. If this fails the chorus interpreter will be killed</td>
