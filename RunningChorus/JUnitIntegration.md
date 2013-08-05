@@ -1,7 +1,7 @@
 # JUnit Integration #
 
 
-Chorus’ JUnit integration enables you to run your Chorus features as a suite of JUnit tests. This means they can be executed by tools (such as IDE) which provide JUnit support.
+Chorus JUnit integration enables you to run your Chorus features as a suite of JUnit tests. This means they can be executed by tools (such as IDE) which provide JUnit support.
 
 To create a JUnit test suite from your Chorus features, define a class with a static method `suite()`, as demonstrated below. JUnit tools should be able to recognize this class as a source for JUnit test cases.
 
