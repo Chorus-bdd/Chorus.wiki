@@ -7,7 +7,10 @@ To create a JUnit test suite from your Chorus features, define a class with a st
 
 	import junit.framework.TestSuite;
 	import org.chorusbdd.chorus.ChorusJUnitRunner;
+	import org.junit.runner.RunWith;
+    import org.junit.runners.AllTests;
 
+    @RunWith(AllTests.class)
 	public class TestChorusTests {
 	
 	    public static TestSuite suite() {
