@@ -12,6 +12,7 @@ Simply
 1. Annotate a test class with the @RunWith(ChorusSuite.class) annotation and 
 2. Implement the getChorusArgs static method to return the chorus interpreter parameters
 
+Your test suite class should look like this:
 
 	import org.chorusbdd.chorus.ChorusSuite;
 	import org.junit.runner.RunWith;
@@ -19,9 +20,9 @@ Simply
 	@RunWith(ChorusSuite.class)
 	public class ChorusTestSuite {
 	
-	public static String getChorusArgs() {
-	  return "-f features -h com.mycompany.myapp";
-	}
+        public static String getChorusArgs() {
+          return "-f features -h com.mycompany.myapp";
+        }
 	}
 
 ##Using ChorusSuite as part of an Ant build##
