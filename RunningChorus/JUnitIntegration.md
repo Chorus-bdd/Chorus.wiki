@@ -1,7 +1,6 @@
-# JUnit Integration #
 
-
-Chorus JUnit integration enables you to run your Chorus features as a suite of JUnit tests. This means they can be executed by tools (such as IDE) which provide JUnit support.
+Chorus JUnit integration enables you to run your Chorus features as a suite of JUnit tests.  
+This means they can be executed by tools (such as IDE) which provide JUnit support.
 
 ##JUnit4 ChorusSuite Runner##
 
@@ -19,7 +18,7 @@ Simply
     
     @RunWith(ChorusSuite.class)
     public class ChorusTestSuite {
-  
+    
        public static String getChorusArgs() {
           return "-f features -h com.mycompany.myapp";
        }
