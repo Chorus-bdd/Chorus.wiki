@@ -1,5 +1,5 @@
         
-###Version 1.5.2### 
+### Version 1.5.2 ### 
         
 *Enhancements to process handling and JUnit suite*
         
@@ -15,7 +15,7 @@
 | Chorus JUnit runners now correctly observe tags / tagged tests |
 | If all else fails kill hung interpreter after timeout expires |
         
-###Version 1.5.1### 
+### Version 1.5.1 ### 
         
 *Add support for Step-Macro language feature - resuable groups of steps which are preparsed and available within Scenario*
         
@@ -25,7 +25,7 @@
 | Steps may now have child steps (when the step matches a defined StepMacro the macro steps become child steps) |
 | Support stepMacroPaths config parameter which defaults to be the same as featurePaths when not specified |
         
-###Version 1.5.0### 
+### Version 1.5.0 ### 
         
 *New milestone release of Chorus. This release provides better support for chorus tools via enhanced interpreter result Tokens. Work is underway in the chorus tools project to
         provide a Chorus web agent which can receive results from the interpreter and allows viewing of test suite results in the browser, along with a run history, step timings and rss feed*
@@ -41,7 +41,7 @@
 | Add configurable scenario timeout which will attempt to interrupt a scenario if it takes too long. New interpreter switch to set the max time |
 | Support the visitor pattern in Chorus results tokens |
         
-###Version 1.4.16### 
+### Version 1.4.16 ### 
         
 *Bugfixes*
         
@@ -49,7 +49,7 @@
 | ------ |
 | BUGFIX: Fix premature closing of standard output stream which was causing some lost output when running Chorus tests as junit suites |
         
-###Version 1.4.15### 
+### Version 1.4.15 ### 
         
 *Minor enhancements*
         
@@ -59,7 +59,7 @@
 | Support setting time limit through await() parameters in PolledAssertion |
 | Support for Spring's ContextConfiguration annotation is restored |
         
-###Version 1.4.14### 
+### Version 1.4.14 ### 
         
 *Minor enhancements*
         
@@ -67,7 +67,7 @@
 | ------ |
 | Add shutdown hook to terminate child process under test in the event of early interpreter exit |
         
-###Version 1.4.13### 
+### Version 1.4.13 ### 
         
 *Enhancements to process logging and minor fixes and enhancements*
         
@@ -80,7 +80,7 @@
 | RemotingHandler now supports steps in the form .* from componentName in addition to .* in componentName |
 | Chorus Tools will now be released/maintained as a separate project |
         
-###Version 1.4.12### 
+### Version 1.4.12 ### 
         
 *Minor fixes and enhancements*
         
@@ -89,7 +89,7 @@
 | Now possible to start the interpreter using more succinct org.chorusbdd.Chorus instead of org.chorusbdd.chorus.Main |
 | BUGFIX: Pending steps should not cause interpreter to exit with fail status.         Where all tests either pass or are pending the exit code should be zero (success).         The point of marking a step as pending is to prevent that step causing failure |
         
-###Version 1.4.11### 
+### Version 1.4.11 ### 
         
 *Minor fixes and enhancements for handler property files*
         
@@ -98,7 +98,7 @@
 | More logging when loading handler properties, logging when encountering an unsupported property |
 | BUGFIX: Fixed a bug in which default properties not always applied |
         
-###Version 1.4.10### 
+### Version 1.4.10 ### 
         
 *A new release of chorus with some important enhancements. In particular this release includes more robust handling for establishing remote connections using Remoting handler jmx, and more flexible configuration options for handlers*
         
@@ -118,7 +118,7 @@
 | New configurable property logDirectory for Processes handler - determines where the standard out and error go when logging is on |
 | Handler property files for features with configurations now expect the configuration name before the handler type suffix. e.g. configA-remoting.properties instead of remoting-configA.properties |
         
-###Version 1.3.9### 
+### Version 1.3.9 ### 
         
 *General release, minor enhancements and fixes*
         
@@ -130,7 +130,7 @@
 | BUGFIX: Set log level correctly when executing chorus tests as a JUnit suite with ChorusJUnitRunner |
 | BUGFIX: Handle Runtime exceptions thrown by user defined handler @Destroy methods |
         
-###Version 1.3.8### 
+### Version 1.3.8 ### 
         
 *Full Chorus Release*
         
@@ -138,7 +138,7 @@
 | ------ |
 | No functional changes, complete initial set of chorus self-tests |
         
-###Version 0.3.7### 
+### Version 0.3.7 ### 
         
 *Final beta release candidate for chorus*
         
@@ -148,7 +148,7 @@
 | Fixes for scenario tagging features |
 | Renamed Jxm Handler to Remoting Handler to support future protocols |
         
-###Version 0.3.6### 
+### Version 0.3.6 ### 
         
 *First beta release of Chorus*
         
