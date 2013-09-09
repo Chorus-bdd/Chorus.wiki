@@ -10,7 +10,7 @@ This will generate a junit test suite with one test for each of your feature fil
 Simply
  
 - Annotate a test method with the @RunWith(ChorusSuite.class) annotation and 
-- Implement the getChorusArgs static method  
+- Implement the getChorusArgs static method
 
 
     import org.chorusbdd.chorus.ChorusSuite;
