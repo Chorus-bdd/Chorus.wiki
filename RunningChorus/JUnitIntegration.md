@@ -8,9 +8,9 @@ Chorus provides a junit4 compliant runner for Chorus test suites.
 This will generate a junit test suite with one test for each of your feature files.
 
 Simply
- 
-- Annotate a test method with the @RunWith(ChorusSuite.class) annotation and 
-- Implement the getChorusArgs static method
+
+1. Annotate a test method with the @RunWith(ChorusSuite.class) annotation and 
+2. Implement the getChorusArgs static method
 
 
     import org.chorusbdd.chorus.ChorusSuite;
