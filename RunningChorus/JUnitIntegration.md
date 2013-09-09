@@ -9,20 +9,20 @@ This will generate a junit test suite with one test for each of your feature fil
 
 Simply
 
-1. Annotate a test method with the @RunWith(ChorusSuite.class) annotation and 
-2. Implement the getChorusArgs static method
+1. Annotate a test class with the @RunWith(ChorusSuite.class) annotation and 
+2. Implement the getChorusArgs static method to return the chorus interpreter parameters
 
 
-    import org.chorusbdd.chorus.ChorusSuite;
-    import org.junit.runner.RunWith;
-    
-    @RunWith(ChorusSuite.class)
-    public class ChorusTestSuite {
-    
-       public static String getChorusArgs() {
-          return "-f features -h com.mycompany.myapp";
-       }
-    }
+	import org.chorusbdd.chorus.ChorusSuite;
+	import org.junit.runner.RunWith;
+	
+	@RunWith(ChorusSuite.class)
+	public class ChorusTestSuite {
+	
+	public static String getChorusArgs() {
+	  return "-f features -h com.mycompany.myapp";
+	}
+	}
 
 ##Using ChorusSuite as part of an Ant build##
 Chorus JUnit test suites are often executed as part of an ant build.  
