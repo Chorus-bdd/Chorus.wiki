@@ -1,6 +1,7 @@
 ## &nbsp;Built In Handlers
 * - [[Built In Handlers|BuiltInHandlers]]
 * - [[Handler Configuration|HandlerConfiguration]]
+* - [[Timers Handler|TimersHandler]]
 
 **Processes**
 * - [[Processes Overview|ProcessesOverview]]
