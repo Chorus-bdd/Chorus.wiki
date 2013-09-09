@@ -6,6 +6,7 @@
 **Changes in 1.5.2**  
         
 | Change |
+| ------ |
 | When running under JDK 1.7, use ProcessBuilder to create a process. Set io redirect on std out/err atomically on process start |
 | Add processCheckDelay for ProcessesHandler - check process shortly after start and fail the step if it terminated with an error code |
 | Fail scenario if process is set to log to files, and the log directory is not writable |
@@ -23,6 +24,7 @@
 **Changes in 1.5.1**  
         
 | Change |
+| ------ |
 | Support feature-local and global StepMacro |
 | Steps may now have child steps (when the step matches a defined StepMacro the macro steps become child steps) |
 | Support stepMacroPaths config parameter which defaults to be the same as featurePaths when not specified |
@@ -35,6 +37,7 @@
 **Changes in 1.5.0**  
         
 | Change |
+| ------ |
 | New configuration property modes to set certain interpreter properties to override value. This allows log level to be overridden as a classpath switch, for example |
 | -h handlerPackages is once more a mandatory parameter. Problems with class loading during class scanning were too often a cause of issues |
 | Better logging of interpreter switches |
@@ -51,6 +54,7 @@
 **Changes in 1.4.16**  
         
 | Change |
+| ------ |
 | BUGFIX: Fix premature closing of standard output stream which was causing some lost output when running Chorus tests as junit suites |
         
 ###Version 1.4.15### 
@@ -60,6 +64,7 @@
 **Changes in 1.4.15**  
         
 | Change |
+| ------ |
 | Support check() method which validates conditions over the whole duration of a time period in PolledAssertion |
 | Support setting time limit through await() parameters in PolledAssertion |
 | Support for Spring's ContextConfiguration annotation is restored |
@@ -71,6 +76,7 @@
 **Changes in 1.4.14**  
         
 | Change |
+| ------ |
 | Add shutdown hook to terminate child process under test in the event of early interpreter exit |
         
 ###Version 1.4.13### 
@@ -80,6 +86,7 @@
 **Changes in 1.4.13**  
         
 | Change |
+| ------ |
 | Support process property appendToLog, append to process log files instead of overwriting |
 | Support process property createLogDir, turn off/on auto creation of log directory |
 | log4j.xml process config can now be in local feature directory instead of in ./conf subdirectory |
@@ -94,6 +101,7 @@
 **Changes in 1.4.12**  
         
 | Change |
+| ------ |
 | Now possible to start the interpreter using more succinct org.chorusbdd.Chorus instead of org.chorusbdd.chorus.Main |
 | BUGFIX: Pending steps should not cause interpreter to exit with fail status.         Where all tests either pass or are pending the exit code should be zero (success).         The point of marking a step as pending is to prevent that step causing failure |
         
@@ -104,6 +112,7 @@
 **Changes in 1.4.11**  
         
 | Change |
+| ------ |
 | More logging when loading handler properties, logging when encountering an unsupported property |
 | BUGFIX: Fixed a bug in which default properties not always applied |
         
@@ -114,6 +123,7 @@
 **Changes in 1.4.10**  
         
 | Change |
+| ------ |
 | Remoting handler makes a configurable number of attempts to connect before failing when using JMX protocol. The number of attempts is configured using the connectionAttempts and the wait between each failed attempt and the next is configured using connectionAttemptMillis remoting handler properties |
 | Changes to ChorusHandlerExporter to allow a remote process to export multiple handlers in one atomic operation |
 | Process handler now supports a step to wait until a process terminates |
@@ -135,6 +145,7 @@
 **Changes in 1.3.9**  
         
 | Change |
+| ------ |
 | Better error logging during feature run, don't log as a feature parsing error when the error occurs during feature processing |
 | StandardOutLogProvider is now the default even where apache commons logging is on the classpath. Use -DchorusLogProvider=org.chorusbdd.chorus.util.logging.ChorusCommonsLogProvider if you want Chorus to log using commons logging |
 | ChorusJUnitRunner can now accept interpreter parameters as a String, as an alternative to setting sys props |
@@ -148,6 +159,7 @@
 **Changes in 1.3.8**  
         
 | Change |
+| ------ |
 | No functional changes, complete initial set of chorus self-tests |
         
 ###Version 0.3.7### 
@@ -157,6 +169,7 @@
 **Changes in 0.3.7**  
         
 | Change |
+| ------ |
 | Support a returned value from remote step invocations |
 | Fixes for scenario tagging features |
 | Renamed Jxm Handler to Remoting Handler to support future protocols |
@@ -168,4 +181,5 @@
 **Changes in 0.3.6**  
         
 | Change |
+| ------ |
 | Set up Chorus for publication to Maven central |
