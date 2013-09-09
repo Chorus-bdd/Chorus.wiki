@@ -2,10 +2,8 @@
 ###Version 1.5.2### 
         
 *Enhancements to process handling and JUnit suite*
-
-**Changes in 1.5.2**  
         
-| Change |
+| Changes in 1.5.2 |
 | ------ |
 | When running under JDK 1.7, use ProcessBuilder to create a process. Set io redirect on std out/err atomically on process start |
 | Add processCheckDelay for ProcessesHandler - check process shortly after start and fail the step if it terminated with an error code |
@@ -20,10 +18,8 @@
 ###Version 1.5.1### 
         
 *Add support for Step-Macro language feature - resuable groups of steps which are preparsed and available within Scenario*
-
-**Changes in 1.5.1**  
         
-| Change |
+| Changes in 1.5.1 |
 | ------ |
 | Support feature-local and global StepMacro |
 | Steps may now have child steps (when the step matches a defined StepMacro the macro steps become child steps) |
@@ -33,10 +29,8 @@
         
 *New milestone release of Chorus. This release provides better support for chorus tools via enhanced interpreter result Tokens. Work is underway in the chorus tools project to
         provide a Chorus web agent which can receive results from the interpreter and allows viewing of test suite results in the browser, along with a run history, step timings and rss feed*
-
-**Changes in 1.5.0**  
         
-| Change |
+| Changes in 1.5.0 |
 | ------ |
 | New configuration property modes to set certain interpreter properties to override value. This allows log level to be overridden as a classpath switch, for example |
 | -h handlerPackages is once more a mandatory parameter. Problems with class loading during class scanning were too often a cause of issues |
@@ -50,20 +44,16 @@
 ###Version 1.4.16### 
         
 *Bugfixes*
-
-**Changes in 1.4.16**  
         
-| Change |
+| Changes in 1.4.16 |
 | ------ |
 | BUGFIX: Fix premature closing of standard output stream which was causing some lost output when running Chorus tests as junit suites |
         
 ###Version 1.4.15### 
         
 *Minor enhancements*
-
-**Changes in 1.4.15**  
         
-| Change |
+| Changes in 1.4.15 |
 | ------ |
 | Support check() method which validates conditions over the whole duration of a time period in PolledAssertion |
 | Support setting time limit through await() parameters in PolledAssertion |
@@ -72,20 +62,16 @@
 ###Version 1.4.14### 
         
 *Minor enhancements*
-
-**Changes in 1.4.14**  
         
-| Change |
+| Changes in 1.4.14 |
 | ------ |
 | Add shutdown hook to terminate child process under test in the event of early interpreter exit |
         
 ###Version 1.4.13### 
         
 *Enhancements to process logging and minor fixes and enhancements*
-
-**Changes in 1.4.13**  
         
-| Change |
+| Changes in 1.4.13 |
 | ------ |
 | Support process property appendToLog, append to process log files instead of overwriting |
 | Support process property createLogDir, turn off/on auto creation of log directory |
@@ -97,10 +83,8 @@
 ###Version 1.4.12### 
         
 *Minor fixes and enhancements*
-
-**Changes in 1.4.12**  
         
-| Change |
+| Changes in 1.4.12 |
 | ------ |
 | Now possible to start the interpreter using more succinct org.chorusbdd.Chorus instead of org.chorusbdd.chorus.Main |
 | BUGFIX: Pending steps should not cause interpreter to exit with fail status.         Where all tests either pass or are pending the exit code should be zero (success).         The point of marking a step as pending is to prevent that step causing failure |
@@ -108,10 +92,8 @@
 ###Version 1.4.11### 
         
 *Minor fixes and enhancements for handler property files*
-
-**Changes in 1.4.11**  
         
-| Change |
+| Changes in 1.4.11 |
 | ------ |
 | More logging when loading handler properties, logging when encountering an unsupported property |
 | BUGFIX: Fixed a bug in which default properties not always applied |
@@ -119,10 +101,8 @@
 ###Version 1.4.10### 
         
 *A new release of chorus with some important enhancements. In particular this release includes more robust handling for establishing remote connections using Remoting handler jmx, and more flexible configuration options for handlers*
-
-**Changes in 1.4.10**  
         
-| Change |
+| Changes in 1.4.10 |
 | ------ |
 | Remoting handler makes a configurable number of attempts to connect before failing when using JMX protocol. The number of attempts is configured using the connectionAttempts and the wait between each failed attempt and the next is configured using connectionAttemptMillis remoting handler properties |
 | Changes to ChorusHandlerExporter to allow a remote process to export multiple handlers in one atomic operation |
@@ -141,10 +121,8 @@
 ###Version 1.3.9### 
         
 *General release, minor enhancements and fixes*
-
-**Changes in 1.3.9**  
         
-| Change |
+| Changes in 1.3.9 |
 | ------ |
 | Better error logging during feature run, don't log as a feature parsing error when the error occurs during feature processing |
 | StandardOutLogProvider is now the default even where apache commons logging is on the classpath. Use -DchorusLogProvider=org.chorusbdd.chorus.util.logging.ChorusCommonsLogProvider if you want Chorus to log using commons logging |
@@ -155,20 +133,16 @@
 ###Version 1.3.8### 
         
 *Full Chorus Release*
-
-**Changes in 1.3.8**  
         
-| Change |
+| Changes in 1.3.8 |
 | ------ |
 | No functional changes, complete initial set of chorus self-tests |
         
 ###Version 0.3.7### 
         
 *Final beta release candidate for chorus*
-
-**Changes in 0.3.7**  
         
-| Change |
+| Changes in 0.3.7 |
 | ------ |
 | Support a returned value from remote step invocations |
 | Fixes for scenario tagging features |
@@ -177,9 +151,7 @@
 ###Version 0.3.6### 
         
 *First beta release of Chorus*
-
-**Changes in 0.3.6**  
         
-| Change |
+| Changes in 0.3.6 |
 | ------ |
 | Set up Chorus for publication to Maven central |
