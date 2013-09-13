@@ -36,7 +36,7 @@ These properties can be set in a chorus.properties file (or myfeature.properties
 <tr>
 	<td>logging</td>
 	<td>false</td>
-	<td>DEPRECATED - use stdOutMode and stdErrMode<br/>whether to log process output to log files</td>
+	<td>DEPRECATED - use stdOutMode and stdErrMode to configure logging process output to log files</td>
 </tr>
 <tr>
 	<td>stdOutMode</td>
