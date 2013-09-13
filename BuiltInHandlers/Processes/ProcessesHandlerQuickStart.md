@@ -19,10 +19,39 @@ Make sure the ProcessesHandler is imported for your feature, with the `Uses: key
 
 You don't generally need to stop processes explicitly. Every process started during a feature will be terminated when that feature is completed.
 
+If you need to wait for a process to terminate...
+
+    I wait for the process pub1 to terminate
+    or
+    I wait for up to 10 seconds for the process pub1 to terminate
+
+
+###Matching output from processes###
+
+If you set a process stdOutMode or stdErrMode to 'captured' or 'capturedwithlog' then you can match expressions against its output
+
+    #file: myfeature.properties
+    processes.myProcess.stdOutMode=captured
+
+    I read the line 'my .* pattern' from the myProcess process
+    or
+    I read the line 'my .* pattern' from the myProcess process std error
+    
+    or if you are not expecting a line terminator: 
+    I read 'my .* pattern' from the myProcess process
+    
+###Writing to a process std input###
+
+You can also write input to a process which processes handler has started:
+
+    I write the line 'my text here' to the myProcess process
+    or
+    I write 'my text no line terminator to be appended' to the myProcess process
 
 ###Configure the processes###
 
 Add a chorus.properties file in the same directory as your .feature file to configure the processes.
+(you could also create a feature specific properties file, myFeatureName.properties)
 
     processes.publisher.mainclass=com.mycom.publisher.Publisher
 
@@ -37,9 +66,22 @@ For a full list of processes properties see [[Processes Properties|ProcessesHand
 
 ###Logging from your processes###
 
-The processes you are starting may write to their standard output and standard error streams. By default any output will be shown in the interpreter's standard out. It's generally better to set a log directory, and turn on logging. This will write the output of each process to a log file e.g.:
+The processes you are starting may write to their standard output and standard error streams. By default any output will be shown in the interpreter's standard out (this is called the 'inline' mode). 
 
-    processes.publisher.logging=true
+It's generally better to set a log directory, and turn on logging. 
+Logging is configured independently for the process std out and error streams, using an output mode. 
+Output mode is one of
+
+- inline (the default)
+- file (log to a file)
+- captured (buffer in chorus for pattern matching)
+- capturedwithlog (buffer in chorus and also write output to a log file)
+
+The config below will write the std out of the publisher process process to a log file, and show error output inline
+n.b. the log file name will be calculated automatically from the feature and process name
+
+    processes.publisher.stdOutMode=file
+    processes.publisher.stdErrMode=inline
     processes.publisher.logDirectory=${user.dir}/test/chorus/logs
     processes.publisher.appendToLogs=false
 
@@ -86,6 +128,7 @@ There are some other standard steps in your processes handler which are sometime
 
 It's easiest to define a script which can be called by the feature to do this
 The standard process properties are not used in this case.
+At present the script path must be relative to the feature directory 
 
     I start a process using script 'myscript.bat' named script1
 

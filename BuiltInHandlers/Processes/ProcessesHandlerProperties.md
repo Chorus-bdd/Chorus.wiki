@@ -4,7 +4,7 @@ The processes handler allows you to set the following properties for each of you
 
 You can also set defaults and override them locally for a specific feature, see [[Handler Configuration|HandlerConfiguration]]
 
-These properties can be set in a chorus.properties file in the same directory as your feature file, e.g.:
+These properties can be set in a chorus.properties file (or myfeature.properties file) in the same directory as your feature file, e.g.:
 
 	processes.myprocess.mainclass=org.myorg.myapp.Main
     processes.myprocess.args=arg1
@@ -36,7 +36,27 @@ These properties can be set in a chorus.properties file in the same directory as
 <tr>
 	<td>logging</td>
 	<td>false</td>
-	<td>whether to log process output to log files</td>
+	<td>DEPRECATED - use stdOutMode and stdErrMode<br/>whether to log process output to log files</td>
+</tr>
+<tr>
+	<td>stdOutMode</td>
+	<td>inline</td>
+	<td>What do to with standard output stream from started process, one of inline, file, captured, capturedwithlog</td>
+</tr>
+<tr>
+	<td>stdErrMode</td>
+	<td>inline</td>
+	<td>What do to with standard error stream from started process, one of inline, file, captured, capturedwithlog</td>
+</tr>
+<tr>
+	<td>readAheadBufferSize</td>
+	<td>65536</td>
+	<td>Maximum length in bytes of process output to buffer when a process stdOut or stdErr is in 'captured' mode</td>
+</tr>
+<tr>
+	<td>readTimeoutSeconds</td>
+	<td>10</td>
+	<td>Max time to wait in steps which match against process output in 'captured' mode</td>
 </tr>
 <tr>
 	<td>logDirectory</td>
@@ -46,12 +66,17 @@ These properties can be set in a chorus.properties file in the same directory as
 <tr>
 	<td>appendToLogs</td>
 	<td>false</td>
-	<td>Whether to append to or overwrite log files each time a process is started</td>
+	<td>Whether to append to or overwrite log files</td>
 </tr>
 <tr>
 	<td>createLogDir</td>
 	<td>true</td>
 	<td>Whether to auto-create the log directory if it does not exist</td>
+</tr>
+<tr>
+	<td>processCheckDelay</td>
+	<td>500</td>
+	<td>miiliseconds after which to check started processes are still running or fail the start process step</td>
 </tr>
 <tr>
 	<td>jmxport</td>
