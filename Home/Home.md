@@ -9,7 +9,7 @@ In addition, Chorus has special features to assist with the testing of distribut
 **What extra features does Chorus provide?**
 
 * Distributed test steps (your test steps can run remotely on multiple components)
-* Process control (start or stop processes during your test)
+* Process control (start or stop processes during your test, match patterns in process output)
 * Several language extensions to the basic Gherkin syntax
 * Spring integration
 
