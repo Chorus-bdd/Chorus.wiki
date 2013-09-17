@@ -1,5 +1,3 @@
-#Timers Handler#
-
 Chorus provides a built in handler called `Timers`
 
 You can use this by adding the following to the top of your feature file:
