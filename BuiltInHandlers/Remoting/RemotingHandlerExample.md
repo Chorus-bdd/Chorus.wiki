@@ -72,19 +72,28 @@ c) For weapons control, I'm going to use a `PolledAssertion` to allow up to 10 s
 
 ### Getting this to run ###
 
-To get this to run we need to export the handler classes from each of the components, and also create a properties file locally to our .feature file to tell the chorus interpreter how to connect to these remote components.
+OK, so having exported the handlers for each of our components, and pulled the big green lever which starts all the processes in our space ship simulation environment (UAT) - in order to run the tests we need the feature file, and a properties file next to the .feature file which will tell the chorus interpreter how to connect to these remote components.
 
-See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] for the details of how to do this
+See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] for the details of how to do set this up
 
-What we will end up with is the feature file above (named cylonBaseShipAttack.feature) next to a properties file (cylonBasShipAttack.properties). The properties file contains three properties which tell the Chorus interpreter where to connect to for each of our distributed components:
+What we will end up with is the feature file (e.g. cylonBaseShipAttack.feature) next to a properties file (e.g. cylonBaseShipAttack.properties). 
 
+The properties file contains three properties which tell the Chorus interpreter where to connect to for each of our distributed components:
+
+remoting.navigation=jmx:myserver1.nasa.org:18806
+remoting.tactical=jmx:myserver2.nasa.org:18806
+remoting.weaponsControl=jmx:myserver3.nasa.org:18806
+
+The above tells the interpreter to connect ti the process running on the myserver1.nasa.org server at port 18806 using jmx in order to run the step 'Given spacecraft is not docked in navigation'
 
 ### Some Architecture Assumptions ###
 
-The Weapons control component is subscribing to message feeds published by the navigation and tactical computers. It uses these message feeds to make appropriate strategic responses to certain situations (e.g. shields up). In my integration testing environment, we can test these responses by sending a message to the navigation and tactical components, and asking them to temporarily change their publications. 
+We assume that the Weapons Control component is subscribing to message feeds published by the various navigation and tactical computers in our test environment. It uses these message feeds to make strategic responses to certain situations (e.g. shields up). 
 
-When `undock()` and `setBaseShipDetected()` are called on the navigation and tactical components, this will (temporarily) change the status information published in the feeds. This will lead the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
+In the integration testing environment, we can test these responses by sending a message to the navigation and tactical components, and asking them to temporarily change their publications. i.e. We are asking these components to publish mock data, to simulate a real condition occurring, so that we can test the outcome in the weapons control process.
 
-Since this is a distributed system using message feeds, there are latencies involved. The messages from the navigation and tactical components may take some time to arrive at weaponsControl. That's why I have used the `PolledAssertion` in the weapons control step. This polls for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
+When `undock()` and `setBaseShipDetected()` are called on the navigation and tactical components, we will write some test code to (temporarily) change the status information published in the feeds. This will lead the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
+
+Since this is a distributed system using message feeds, there are latencies involved. The messages from the navigation and tactical components may take some time to arrive at weaponsControl. That's why we have used the `PolledAssertion` in the weapons control step. This polls for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
 
    
