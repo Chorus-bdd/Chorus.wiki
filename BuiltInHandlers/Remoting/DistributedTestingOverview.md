@@ -1,4 +1,3 @@
-# Introduction to Distributed Testing in Chorus #
 
 Usually when you run a scenario, all the test steps are executed locally within the Chorus interpreter process. This is fine when you are testing a component standalone (i.e. for Component testing). When you are testing collaborations between distributed components, it doesn't scale so well.
 
