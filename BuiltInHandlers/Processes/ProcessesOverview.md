@@ -1,5 +1,3 @@
-# Processes Handler Overview #
-
 Chorus has a built in handler class which allows you to start and stop local processes during a test. 
  
 For example, the Processes handler might allow you to do the following:
