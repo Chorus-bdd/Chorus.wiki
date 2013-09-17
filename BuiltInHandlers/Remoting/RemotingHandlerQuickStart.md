@@ -1,5 +1,3 @@
-# Remoting Handler Quick Start #
-
 **Export Handler classes**
 
 The first thing you need to do is export at least one handler class with some step definitions from your remote component:
