@@ -1,5 +1,3 @@
-#Configurations#
-
 Sometimes it is useful to run the same feature twice using different configurations.
 This might help in many situations, e.g.:
 
