@@ -36,16 +36,17 @@ Now in your feature files you can import the Remoting handler with Chorus' `Uses
 Any step ending `in .*` or `from .*` is matched by the RemotingHandler.  
 The suffix `in traderUI` tells the Remoting handler that you want to run the step 'I click the buy button' in a remote component named traderUI. 
 
-We just need to add a property which will tell chorus where myComponent is running.  
+We just need to add a property which will tell chorus where traderUI is running.  
 So in the same directory as the .feature file add a properties file
 
-For a feature file named `myfeature.feature`, add a `myfeature.properties` with the contents:
+For a feature file named `myfeature.feature`, you would add a `myfeature.properties` with the contents:
 
-	remoting.myComponent=jmx:myserver:18806
+	remoting.traderUI=jmx:myserver:18806
 
 Now for any step with the suffix `in myComponent` the Chorus interpreter will connect to myserver:18806 to find the exported handler
 
-If you want to share properties between feature, you can name the file `chorus.properties`
+If you want to share properties between features, you can name the file `chorus.properties`  
+
 For all the supported RemotingHandler properties see [[Remoting Handler Properties|RemotingHandlerProperties]]
 
 
