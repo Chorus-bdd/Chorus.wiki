@@ -1,4 +1,3 @@
-# Getting Started #
 
 **How do I use Chorus?**
 
