@@ -78,13 +78,12 @@ See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] for the details o
 
 What we will end up with is the feature file (e.g. cylonBaseShipAttack.feature) next to a properties file (e.g. cylonBaseShipAttack.properties). 
 
-The properties file contains three properties which tell the Chorus interpreter where to connect to for each of our distributed components:
+The properties file contains three properties which tell the Chorus interpreter which server and port to connect to for each of our distributed components:
 
 remoting.navigation=jmx:myserver1.nasa.org:18806
-remoting.tactical=jmx:myserver2.nasa.org:18806
-remoting.weaponsControl=jmx:myserver3.nasa.org:18806
+remoting.tactical=jmx:myserver2.nasa.org:18807
+remoting.weaponsControl=jmx:myserver3.nasa.org:18808
 
-The above tells the interpreter to connect ti the process running on the myserver1.nasa.org server at port 18806 using jmx in order to run the step 'Given spacecraft is not docked in navigation'
 
 ### Some Architecture Assumptions ###
 
