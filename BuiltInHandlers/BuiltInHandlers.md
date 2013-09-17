@@ -1,5 +1,3 @@
-# Built in Handlers #
-
 The Chorus framework has built in support for 
 
 * [[Testing distributed components|DistributedTestingOverview]] 
