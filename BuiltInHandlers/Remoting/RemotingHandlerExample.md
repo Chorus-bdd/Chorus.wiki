@@ -72,11 +72,11 @@ c) For weapons control, I'm going to use a `PolledAssertion` to allow up to 10 s
 
 ### Getting this to run ###
 
-OK, so having exported the handlers for each of our components, and pulled the big green lever which starts all the processes in our space ship simulation environment (UAT) - in order to run the tests we need the feature file, and a properties file next to the .feature file which will tell the chorus interpreter how to connect to these remote components.
-
-See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] for the details of how to do set this up
+OK, so first we need to export the handlers from each of our components, and pull the big green lever which starts up all the components in our space ship simulation environment (UAT). Then, in order to run the tests, we need the feature file, and a properties file next to the .feature file which will tell the chorus interpreter how to connect to these remote components. 
 
 What we will end up with is the feature file (e.g. cylonBaseShipAttack.feature) next to a properties file (e.g. cylonBaseShipAttack.properties). 
+
+See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] for the details of how to set this up
 
 The properties file contains three properties which tell the Chorus interpreter which server and port to connect to for each of our distributed components:
 
@@ -87,7 +87,7 @@ remoting.weaponsControl=jmx:myserver3.myorg:18808
 
 ### Some assumptions about the architecture ###
 
-This is a real-time distributed system we are testing, and there are message feeds between each of the components. We assume that the Weapons Control component is subscribing to message feeds published by the various navigation and tactical computers in our test environment. It uses these message feeds to make strategic responses to certain situations (e.g. shields up). 
+This is a real-time distributed system we are testing, and we assume there are message feeds between each of the components. We assume that the Weapons Control component is subscribing to message feeds published by the various navigation and tactical computers in our test environment. It uses these message feeds to make strategic responses to certain situations (e.g. shields up). 
 
 In our integration testing environment, we can test these responses are correct by sending a message to the navigation and tactical components, and asking them to temporarily change their published state. i.e. We are asking these components to publish mock data, to simulate a real condition occurring, so that we can test the outcome in the weapons control process.
 
