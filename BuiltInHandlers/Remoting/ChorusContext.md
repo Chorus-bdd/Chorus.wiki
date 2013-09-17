@@ -1,5 +1,3 @@
-# Chorus Context #
-
 When you run a normal (i.e. not distributed) chorus feature, all your steps execute in the same java process. This means you can make changes in local memory during a step which are then visible when subsequent steps are executed.
 
 This doesn't work so well for distributed testing. A field value changed in memory in the interpreter session will not be visible to your remote components. For some tests this might be a problem. Hence there is a need for a mechanism which allows state to be shared between handler method invocations both locally and remotely - that mechanism is called the ChorusContext.  
