@@ -1,5 +1,3 @@
-# Remoting Handler Example #
-
 Chorus is a futuristic test framework, so let's go with a futuristic example..
 
 Let's assume I'm trying to test the systems on a spacecraft.
