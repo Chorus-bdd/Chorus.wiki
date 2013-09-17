@@ -19,7 +19,7 @@ To make this possible Chorus provides an extensible system of handler classes. F
 
 **Language extensions:**
 
-* *Step-Macro* - Group frequently used step sequences together and refer to them from scenarios
+* *Step-Macro* - Group steps together and refer to them from different scenarios for reuse (DRY)
 * *Configurations* - Run a feature several times in different configurations
 
 Chorus is a pure-java solution with no third-party dependencies, which is easy to integrate with java projects.
