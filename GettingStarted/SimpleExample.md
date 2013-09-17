@@ -1,5 +1,3 @@
-# Simple Example #
-
 Let's look at a very simple example, which tests a Calculator class.
 
 To make this work you'll just need to create and compile two classes, and write a .feature file:
