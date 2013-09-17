@@ -1,5 +1,3 @@
-#Processes Handler Quick Start#
-
 
 ###Import the Processes handler###
 
