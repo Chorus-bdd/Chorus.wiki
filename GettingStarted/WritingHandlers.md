@@ -1,4 +1,3 @@
-#Writing Handlers#
 
 A handler class is a normal Java class which is annotated with the @Handler annotation  
 The following handler is named 'Simple Feature'
