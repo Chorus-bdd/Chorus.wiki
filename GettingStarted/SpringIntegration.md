@@ -1,5 +1,3 @@
-#Spring Integration#
-
 Chorus Spring integration allows you to link a Handler class to an xml file defining a Spring context.  
 
 The context is loaded when your handler class is constructed, and destroyed at the end of each Scenario
