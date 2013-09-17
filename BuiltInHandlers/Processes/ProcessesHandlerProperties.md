@@ -1,5 +1,3 @@
-# Processes Handler Properties #
-
 The processes handler allows you to set the following properties for each of your processes
 
 You can also set defaults and override them locally for a specific feature, see [[Handler Configuration|HandlerConfiguration]]
