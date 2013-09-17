@@ -1,5 +1,3 @@
-# Handler Configuration #
-
 ## Properties Files ##
 
 The built in Chorus handlers require some configuration properties. 
