@@ -24,7 +24,7 @@ This feature involves three distributed components:
 
 To call steps on each of these components we are using the built in Chorus 'Remoting' handler, `Uses: Remoting`
 
-### What do I need to do to make this work? ###
+### What do we need to do to make this work? ###
 
 The first thing is to [[write Handler classes|WritingHandlers]] for each component, [[and export them|RemotingHandlerQuickStart]] 
 
