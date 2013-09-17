@@ -1,5 +1,3 @@
-# Download Chorus #
-
 In general, the best way to get Chorus is to use the maven central repository  
 If you are using maven for your project, the dependency would be declared as follows:
 
