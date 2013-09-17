@@ -18,9 +18,9 @@ Let's see if we can use Chorus to test our spacecraft's battle readiness:
 		
 This feature involves three distributed components:
 
-* the step ending '**in navigation**' will run on the **navigation** component 
-* the step ending `**in tactical**' will run on the **tactical** component
-* the step ending '**in weaponsControl**' will run on the **weaponsControl** component
+* the step ending **in navigation** will run on the **navigation** component 
+* the step ending **in tactical** will run on the **tactical** component
+* the step ending **in weaponsControl** will run on the **weaponsControl** component
 
 To call steps on each of these components we are using the built in Chorus 'Remoting' handler, `Uses: Remoting`
 
