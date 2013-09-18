@@ -7,8 +7,6 @@ It supports 'Plain English' test features in the [Gherkin](https://github.com/cu
 Chorus is ideal for integration testing a system of distributed components.  
 This is where the name 'Chorus' comes from - the ability to test distributed components *'in chorus'*. 
 
-To make this possible Chorus provides an extensible system of handler classes. For distributed testing, you can use the Remoting handler. To start and stop processes, you can use the Processes handler. But you don't have to use these capabilities - you can also use Chorus standalone if you wish, for testing an individual component.
-
 **What features does Chorus provide?**
 
 * An interpreter for plain English BDD / Gherkin tests 
@@ -21,6 +19,8 @@ To make this possible Chorus provides an extensible system of handler classes. F
 
 * *Step-Macro* - Group steps together and refer to them from different scenarios for reuse (DRY)
 * *Configurations* - Run a feature several times in different configurations
+
+Chorus provides an extensible system of handler classes. For distributed testing, you can use the Remoting handler. To start and stop processes, you can use the Processes handler. But you don't have to use these capabilities - you can also use Chorus standalone if you wish, for testing an individual component.
 
 Chorus is a pure-java solution with no third-party dependencies, which is easy to integrate with java projects.
 It is available under the [[MIT License|http://opensource.org/licenses/MIT]]
