@@ -1,4 +1,3 @@
-
 A handler class is a normal Java class which is annotated with the @Handler annotation  
 The following handler is named 'Simple Feature'
 
@@ -141,11 +140,12 @@ If you return a value from a step method, this value will be visible in the Chor
 
 Handler classes are usually scoped to a scenario. At the start of each scenario, all relevant handlers are instantiated.  
 At the end of the scenario all the handlers are destroyed.  
-You can add a `destroy()` method to your handler if you need to do some clean up:
+You can add a method to your handler which is annotated `@Destroy` if you need to do some clean up:
 
         @Handler("My Feature")
         public class MyFeatureHandler {
 
+            @Destroy
             public void destroy() {
                 ..do my tidy up logic here
             }
