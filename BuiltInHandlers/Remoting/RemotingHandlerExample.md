@@ -80,9 +80,9 @@ See [[Remoting Handler Quick Start|RemotingHandlerQuickStart]] for the details o
 
 The properties file contains three properties which tell the Chorus interpreter which server and port to connect to for each of our distributed components:
 
-remoting.navigation=jmx:myserver1.myorg:18806  
-remoting.tactical=jmx:myserver2.myorg:18807  
-remoting.weaponsControl=jmx:myserver3.myorg:18808
+	remoting.navigation=jmx:myserver1.myorg:18806  
+	remoting.tactical=jmx:myserver2.myorg:18807  
+	remoting.weaponsControl=jmx:myserver3.myorg:18808
 
 
 ### Some assumptions about the architecture ###
