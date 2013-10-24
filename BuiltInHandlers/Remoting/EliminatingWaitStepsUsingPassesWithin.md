@@ -1,6 +1,6 @@
 
-One problem which occurs when testing components in a distributed architecture is messaging latency.
-Since the tests often involve the components sending messages to each other, it is frequently necessary to wait for a message to be received and processed in one or or more components before a step will pass. 
+One problem which occurs when testing components in a distributed architecture is due to messaging latency.
+Since the tests often involve components sending messages to each other, it is frequently necessary to wait for a message to be received and processed in one or or more components before a step will pass. 
 
 This is especially an issue where the messaging in use involves asynchronous message queue or publish subscribe middleware, rather than a synchronous RPC (remote procedure call) architecture.
 
