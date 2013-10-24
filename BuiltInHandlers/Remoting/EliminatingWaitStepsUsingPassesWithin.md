@@ -19,7 +19,7 @@ The effect of this is
 - the tests take longer to run (probably a lot longer)
 - the tests are less easy to read and understand since there are so many wait steps
 
-###PassesWithin###
+###@PassesWithin###
 
 Chorus provides a solution to this conundrum in the form of the `@PassesWithin` annotation
 
@@ -50,11 +50,11 @@ There are two modes under which `@PassesWithin` can operate, UNTIL_FIRST_PASS an
 The first of these UNTIL_FIRST_PASS operates as described above, and this is by far the most common case.
 
 The second, PASS_THROUGHOUT_PERIOD is used to check that the step passes at the outset, and continues to pass throughout the entirety of the period.
-This can be useful to check for example that a condition does not change following an action taking place.
+This can be useful to check that a condition does not change following an action, for example.
 
 You can select the Poll Mode in the annotation. By default this is UNTIL_FIRST_PASS
 
-    `@PassesWithin( length=1, timeUnit=TimeUnit.SECONDS pollMode = PollMode.PASS_THROUGHOUT_PERIOD)`
+`@PassesWithin( length=1, timeUnit=TimeUnit.SECONDS pollMode = PollMode.PASS_THROUGHOUT_PERIOD)`
     
 ###Polling Frequency###
 
