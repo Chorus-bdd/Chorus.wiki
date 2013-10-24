@@ -26,7 +26,7 @@ Chorus provides a solution to this conundrum in the form of the `@PassesWithin` 
 This can be added to any step implementation. When the Chorus interpreter executes the step, it will poll the step method repeatedly 
 for a length of time waiting for it to pass.
 
-The step is considered to pass when it does not throw an AssertionError or other Throwable
+The step is considered to pass when it does not throw an AssertionError or other Throwable (which will be the outcome if you use either JUnit or ChrousAssert assertions and these fail)
 
 This is how it looks:
 
@@ -37,12 +37,11 @@ This is how it looks:
         ChorusAssert.assertEquals(price, currentPrice);
     }
 
-The above step would be polled repeatedly for one second. It will fail initially (and the assertion error will be suppressed) but at some point within
-the one second period it should pass, so the step will be passed and the scenario will continue. 
+The above step would be polled repeatedly for one second. It will fail initially (and at this point the assertion error will be suppressed) but at some point later within the one second period it should pass, so the step will be passed and the scenario will continue. 
 
-If the step method is still failing an assertion after one second has elapsed, then the assertion error will be propagated, and the step will fail
+If the step method is still failing with an error after one second has elapsed, then the error will be propagated, and the step will fail
 
-This is much more efficient, both in speed of execution and in clarity, than adding a sleep step to the feature.
+This is much more efficient, both in speed of execution and in clarity, than adding a sleep step to the scenario.
 
 ###Poll Mode###
 
