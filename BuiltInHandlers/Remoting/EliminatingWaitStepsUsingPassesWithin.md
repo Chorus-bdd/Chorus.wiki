@@ -1,10 +1,8 @@
 
-One problem which occurs when testing components in a distributed architecture which send messages amongst themselves is 
-that it is frequently necessary to wait for a message to be received and processed in one or or more components before 
-a tested condition will pass. 
+One problem which occurs when testing components in a distributed architecture is messaging latency.
+Since the tests often involve the components sending messages to each other, it is frequently necessary to wait for a message to be received and processed in one or or more components before a step will pass. 
 
-This is especially the case where the messaging in use is of the asynchronous publish subscribe variety
-rather than a synchronous remote procedure call.
+This is especially an issue where the messaging in use involves asynchronous message queue or publish subscribe middleware, rather than a synchronous RPC (remote procedure call) architecture.
 
 Have you seen features which look like this?
 
@@ -13,17 +11,17 @@ Have you seen features which look like this?
     Then the price is 999 in traderUI
 
 Here the latency in the price change message between the myPricer and the traderUI components has forced us to add a sleep between
-the two steps. Of course we'd hope the latency would be a lot less than 1 second. However, to avoid spurious failures during
-our test suite we are always forced to use for an upper bound wait period.
+the two steps. Of course we hope the latency will be a lot less than 1 second, however, to avoid occasional failures during
+our test suites we are always forced to use an upper bound as the wait period.
                            
 The effect of this is
 
 - the tests take longer to run (probably a lot longer)
-- the tests are less easy to read and understand
+- the tests are less easy to read and understand since there are so many wait steps
 
 ###PassesWithin###
 
-Chorus provides a solution to this in the form of the `@PassesWithin` annotation
+Chorus provides a solution to this conundrum in the form of the `@PassesWithin` annotation
 
 This can be added to any step method implementation. Then, when the Chorus interpreter executes the step, it will poll the step method repeatedly 
 for a predetermined length of time waiting for it to pass.
@@ -43,6 +41,32 @@ The above step would be polled repeatedly for one second. It will fail initially
 the one second period it should pass and the scenario will continue. This is much more efficient, both in speed of execution and clarity, than adding 
 a sleep step to the feature.
 
-###Modes###
+###Poll Mode###
+
+There are two modes under which `@PassesWithin` can operate, UNTIL_FIRST_PASS and PASS_THROUGHOUT_PERIOD
+
+The first of these UNTIL_FIRST_PASS operates as described above, and this is by far the most common case.
+
+The second, PASS_THROUGHOUT_PERIOD is used to check that the step passes at the outset, and continues to pass throughout the entirety of the period.
+This can be useful to check for example that a condition does not change following an action taking place.
+
+You can select the Poll Mode in the annotation. By default this is UNTIL_FIRST_PASS
+
+    `@PassesWithin( length=1, timeUnit=TimeUnit.SECONDS pollMode = PollMode.PASS_THROUGHOUT_PERIOD)`
+    
+###Polling Frequency###
+
+You can control the frequency at which the step method is polled during the period. 
+To do this set the pollFrequencyInMilliseconds parameter:
+
+`@PassesWithin( length=1, timeUnit=TimeUnit.SECONDS, pollFrequencyInMilliseconds = 50 )`
+
+###Default Parameter Values###
+
+You don't even need to set the length of the poll period. The default is 10 seconds.
+`@PassesWithin`
+So the above annotation with no parameters implies waiting for up to ten seconds for a condition to pass, polling every 200ms
+
+
 
 
