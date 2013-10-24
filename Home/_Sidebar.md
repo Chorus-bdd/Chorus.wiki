@@ -26,6 +26,7 @@
 * - &nbsp;&nbsp;[[Remoting Handler Example|RemotingHandlerExample]]
 * - &nbsp;&nbsp;[[Remoting Handler Properties|RemotingHandlerProperties]]
 * - &nbsp;&nbsp;[[Chorus Context|ChorusContext]]
+* - &nbsp;&nbsp;[[Eliminating Waits Using Passes Within|EliminatingWaitsUsingPassesWithin]]
 
 **Language Extensions**
 * - [[Step Macro|StepMacro]]
