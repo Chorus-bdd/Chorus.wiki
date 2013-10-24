@@ -61,12 +61,9 @@ c) For weapons control, I'm going to use a `PolledAssertion` to allow up to 10 s
 	public class WeaponsControlHandler {
 	
 		@Step("shields go up")
+		@PassesWithin( length=1, timeUnit=TimeUnit.SECONDS )
 		public void checkSheildsAreUp(){
-			new PolledAssertion() {
-				public void validate() {
-					ChorusAssert.assertTrue(getShieldStatus() == UP);
-				}
-			}.await(10);
+            ChorusAssert.assertTrue(getShieldStatus() == UP);
 		}
 	}
 
@@ -93,6 +90,6 @@ In our integration testing environment, we can test these responses are correct 
 
 When `undock()` and `setBaseShipDetected()` are called on the navigation and tactical components, we will write some test code to (temporarily) change the status information published in the feeds. This will lead the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
 
-Since this is a distributed system using message feeds, there are latencies involved. The messages from the navigation and tactical components may take some time to arrive at weaponsControl. That's why we have used the `PolledAssertion` in the weapons control step. This polls for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
+Since this is a distributed system using message feeds, there are latencies involved. The messages from the navigation and tactical components may take some time to arrive at weaponsControl. That's why we have used the `@PassesWithin` annotation in the weapons control step. This polls the method for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
 
    
