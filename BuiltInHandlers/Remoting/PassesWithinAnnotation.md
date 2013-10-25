@@ -1,8 +1,4 @@
-
-One problem which occurs when testing components in a distributed architecture is due to messaging latency.
-Since the tests often involve components sending messages to each other, it is frequently necessary to wait for a message to be received and processed in one or or more components before a step will pass. 
-
-This is especially an issue where the messaging in use involves asynchronous message queue or publish subscribe middleware, rather than a synchronous RPC (remote procedure call) architecture.
+When testing a distributed system it is frequently necessary to wait for a message to be sent, received and processed in one or or more components before a step will pass. 
 
 Have you seen features which look like this?
 
@@ -16,17 +12,17 @@ our test suites we are always forced to use an upper bound as the wait period.
                            
 The effect of this is
 
-- the tests take longer to run (probably a lot longer)
-- the tests are less easy to read and understand since there are so many wait steps
+- the tests take a lot longer to run
+- the scenarios are less easy to read and understand since there are so many wait steps
 
 ###@PassesWithin###
 
-Chorus provides a solution to this conundrum in the form of the `@PassesWithin` annotation
+Chorus provides a solution in the form of the `@PassesWithin` annotation
 
-This can be added to any step implementation. When the Chorus interpreter executes the step, it will poll the step method repeatedly 
+This can be added to any step method. When the Chorus interpreter executes the step, it will poll the step method repeatedly 
 for a length of time waiting for it to pass.
 
-The step is considered to pass when it does not throw an AssertionError or other Throwable (which will be the outcome if you use either JUnit or ChrousAssert assertions and these fail)
+The step is considered to pass when it does not throw an AssertionError (if JUnit or ChrousAssert assertions fail), or another Throwable 
 
 This is how it looks:
 
@@ -37,9 +33,9 @@ This is how it looks:
         ChorusAssert.assertEquals(price, currentPrice);
     }
 
-The above step would be polled repeatedly for one second. It will fail initially (and at this point the assertion error will be suppressed) but at some point later within the one second period it should pass, so the step will be passed and the scenario will continue. 
+The above step would be polled repeatedly for one second. It will fail initially (and at this point the assertion error will be suppressed) but at some point later within the period it should pass - so the step will be passed and the scenario will continue. 
 
-If the step method is still failing with an error after one second has elapsed, then the error will be propagated, and the step will fail
+If the step method is still failing with an error after one second has elapsed, then the final error will be propagated, and the step will fail
 
 This is much more efficient, both in speed of execution and in clarity, than adding a sleep step to the scenario.
 
