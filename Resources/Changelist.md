@@ -1,4 +1,12 @@
         
+### Version 1.5.3 ###
+        
+*Addition of @PassesWithin annotation to help eliminate waits in scenarios*
+        
+| Changes in 1.5.3 |
+| ------ |
+| Add the @PassesWithin annotation as a better alternative to the direct use of PolledAssertion |
+        
 ### Version 1.5.2 ###
         
 *Enhancements to process handling and JUnit suite*
