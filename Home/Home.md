@@ -10,9 +10,9 @@ This is where the name 'Chorus' comes from - the ability to test distributed com
 **What does Chorus provide?**
 
 * An interpreter for plain English BDD / Gherkin tests 
-* A handler for distributed test steps (your test steps can run in a remote process - chorus allows you to export test steps and call them over the network)
+* A handler for distributed test steps (your test steps can run in a remote process - chorus allows you to export test step handlers and call them over the network)
 * A handler for Process control (start or stop processes during your test, match patterns in process output)
-* Several language extensions to the basic Gherkin syntax (see below)
+* Several useful language extensions to the basic Gherkin syntax (see below)
 * Spring integration
 
 **Language extensions:**
