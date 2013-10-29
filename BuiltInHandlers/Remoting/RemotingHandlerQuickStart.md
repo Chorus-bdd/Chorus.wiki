@@ -8,7 +8,8 @@ The first thing you need to do is export at least one handler class with some st
 
 **Start the JMX management service**
 
-Make sure your component has the jmx management service enabled when you start - this provides the network connectivity.  
+Make sure your component has the jmx management service enabled when you start - this provides the network connectivity, since Chorus' exporter bean will be discoverable within the jmx container. 
+ 
 This can be done by setting the following system properties when you start the java process:
 
 	java -Dcom.sun.management.jmxremote
