@@ -1,6 +1,5 @@
 Let's pretend we are running a remote component which we want to involve in a Chorus feature.
-The component is a user interface which traders user to Buy stocks
-We want to remotely click the 'Buy' button as a step in our test feature
+The component is a user interface which traders user to Buy stocks. We want to remotely click the 'Buy' button as a step in our test feature
 
 **Export Handler classes**
 
