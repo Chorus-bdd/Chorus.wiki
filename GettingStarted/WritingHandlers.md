@@ -26,7 +26,7 @@ The following feature would use 'My Shared Handler', 'Remoting' and, if it exist
     
     Feature: Simple Feature
         
-n.b. the `Uses:` keyword is a Chorus extension, it is not part of the core Gherkin syntax
+n.b. the `Uses:` keyword is a Chorus extension, it is not part of the original Gherkin syntax
 
 ### Step methods ###
 
