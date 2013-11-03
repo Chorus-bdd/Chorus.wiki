@@ -1,10 +1,27 @@
 **Export Handler classes**
 
-The first thing you need to do is export at least one handler class with some step definitions from your remote component:
+The first thing you need to do is export at least one handler class with step definitions from your remote component:
 
-	MyHandler handler1 = new MyHandler();
+Let's pretend the remote component is a user interface which traders user to Buy stocks
+We want to remotely click the 'Buy' button as part of our test feature
+
+First create a handler to do this, and export it when your component starts up:
+
+	BuyButtonHandler handler1 = new BuyButtonHandler();
 	...
 	new ChorusHandlerJmxExporter(handler1, handler2, handler3).export();
+
+
+The BuyButtonHandler class may look like this:
+
+  @Handler("Buy Button")
+  public class ByButtonHandler {
+     
+    @Step("I click the buy button")
+    public void clickBuyButton() {
+       ..here write some code to simulate a user clicking the buy button
+    }
+  }
 
 **Start the JMX management service**
 
@@ -24,6 +41,7 @@ This would generally be turned on in your testing environment, but off in produc
 
 If you are starting your component locally with Chrous' Processes handler, the above is done for you when you set the handler's jmxport property.
 
+
 **Calling Remote Steps**
 
 Now in your feature files you can import the Remoting handler with Chorus' `Uses:` keyword
@@ -34,10 +52,16 @@ Now in your feature files you can import the Remoting handler with Chorus' `Uses
 		Given I click the buy button in traderUI
                 ...
 
-Any step ending `in .*` or `from .*` is matched by the RemotingHandler.  
+Any step ending `in .*` or `from .*` will be matched by the `Remoting` Handler.  
+
 The suffix `in traderUI` tells the Remoting handler that you want to run the step 'I click the buy button' in a remote component named traderUI. 
 
-We just need to add a property which will tell chorus where traderUI is running.  
+The remoting handler will then look for a remote component called traderUI, and will call the exported step with the pattern 'I click the buy button'
+
+**Locating the remote process**
+
+We just need to add a property which will tell Chorus' Remoting Handler where traderUI is running. This is done by adding a properties file to add configuration for the feature.
+ 
 So in the same directory as the .feature file add a properties file
 
 For a feature file named `myfeature.feature`, you would add a `myfeature.properties` with the contents:
