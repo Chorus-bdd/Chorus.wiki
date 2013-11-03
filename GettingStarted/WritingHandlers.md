@@ -18,8 +18,10 @@ If the name ('Simple Feature') matches a Feature name from you feature files, th
             ...
 
         
+### Naming extra Handlers with `Uses:` ###
+
 You can also use the `Uses:` keyword in your feature files to name other handler classes  
-The following feature would use 'My Shared Handler', 'Remoting' and, if it exists, the 'Simple Feature' handler:
+The following feature would use the handler class annotated `@Handler("My Shared Handler")`, `@Handler("Remoting")` and, if it exists, the `@Handler("Simple Feature")` handler which would be the default:
 
     Uses: My Shared Handler
     Uses: Remoting
