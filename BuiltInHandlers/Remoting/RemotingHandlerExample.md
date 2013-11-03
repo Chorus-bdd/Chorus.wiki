@@ -82,7 +82,7 @@ The properties file contains three properties which tell the Chorus interpreter 
 	remoting.weaponsControl=jmx:myserver3.myorg:18808
 
 
-### Some assumptions about the architecture ###
+### Some observations about the architecture ###
 
 This is a real-time distributed system we are testing, and we assume there are message feeds between each of the components. We assume that the Weapons Control component is subscribing to message feeds published by the various navigation and tactical computers in our test environment. It uses these message feeds to make strategic responses to certain situations (e.g. shields up). 
 
