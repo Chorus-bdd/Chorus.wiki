@@ -1,4 +1,3 @@
-
 Chorus JUnit integration enables you to run your Chorus features as a suite of JUnit tests.  
 This means they can be executed by tools (such as IDE) which provide JUnit support.
 
@@ -24,6 +23,8 @@ Your test suite class should look like this:
           return "-f features -h com.mycompany.myapp";
         }
 	}
+
+Most IDE should recognize the @RunWith annotation on this class, and allow you to run it as a JUnit suite with full IDE support.
 
 ###Using ChorusSuite as part of an Ant build###
 Chorus JUnit test suites are often executed as part of an ant build.  
