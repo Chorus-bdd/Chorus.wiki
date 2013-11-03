@@ -55,7 +55,7 @@ The 'I click the buy button' step is suffixed with 'in traderUI'
 Any step ending `in .*` or `from .*` will be matched by the `Remoting` Handler.  
 Here the suffix `in traderUI` tells the Remoting handler that you want to run the step 'I click the buy button' in a remote component named 'traderUI'. 
 
-The remoting handler will then look for a remote component called traderUI, and will attempt to call the exported step with the pattern 'I click the buy button'
+The remoting handler will then look for a remote component called traderUI, and will attempt to call the exported step which matches the text 'I click the buy button'
 
 
 **Locating the remote process**
