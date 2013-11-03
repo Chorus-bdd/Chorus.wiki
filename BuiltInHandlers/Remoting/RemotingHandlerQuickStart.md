@@ -1,11 +1,12 @@
+Let's pretend we are running a remote component which we want to involve in a Chorus feature.
+The component is a user interface which traders user to Buy stocks
+We want to remotely click the 'Buy' button as a step in our test feature
+
 **Export Handler classes**
 
 The first thing you need to do is export at least one handler class with step definitions from your remote component:
 
-Let's pretend the remote component is a user interface which traders user to Buy stocks
-We want to remotely click the 'Buy' button as part of our test feature
-
-First create a handler to do this, and export it when your component starts up:
+First create a handler class with a 'click the buy button' step, and export it when your component starts up:
 
 	BuyButtonHandler handler1 = new BuyButtonHandler();
 	...
@@ -14,18 +15,19 @@ First create a handler to do this, and export it when your component starts up:
 
 The BuyButtonHandler class may look like this:
 
-  @Handler("Buy Button")
-  public class ByButtonHandler {
+    @Handler("Buy Button")
+    public class ByButtonHandler {
      
-    @Step("I click the buy button")
-    public void clickBuyButton() {
-       ..here write some code to simulate a user clicking the buy button
+        @Step("I click the buy button")
+        public void clickBuyButton() {
+            ..here write some code to simulate a user clicking the buy button
+        }
     }
-  }
 
 **Start the JMX management service**
 
-Make sure your component has the jmx management service enabled when you start - this provides the network connectivity, since Chorus' exporter bean will be discoverable within the jmx container. 
+We need to make sure our remote component has the jmx management service enabled when started - this provides the network connectivity. 
+Chorus' exporter will be discoverable as a JMX bean within the jmx container. 
  
 This can be done by setting the following system properties when you start the java process:
 
@@ -34,17 +36,15 @@ This can be done by setting the following system properties when you start the j
 	-Dcom.sun.management.jmxremote.authenticate=false
 	-Dcom.sun.management.jmxremote.port=${choose_a_port_number}
 
-You need to set one more system property on your remote component to turn on chorus remoting.  
-This would generally be turned on in your testing environment, but off in production.
+You also need to set the following system property on your remote component to turn on chorus remoting.  
+This would generally be turned *on* in your testing environment, but *off* in production.
 
 	-Dorg.chorusbdd.chorus.jmxexporter.enabled=true
-
-If you are starting your component locally with Chrous' Processes handler, the above is done for you when you set the handler's jmxport property.
 
 
 **Calling Remote Steps**
 
-Now in your feature files you can import the Remoting handler with Chorus' `Uses:` keyword
+Now in our feature file we need to import the Remoting handler with Chorus' `Uses:` keyword
 
 	Uses: Remoting
 
@@ -52,27 +52,32 @@ Now in your feature files you can import the Remoting handler with Chorus' `Uses
 		Given I click the buy button in traderUI
                 ...
 
+Note, the 'I click the buy button' step above is suffixed with 'in traderUI'
+
 Any step ending `in .*` or `from .*` will be matched by the `Remoting` Handler.  
+Here the suffix `in traderUI` tells the Remoting handler that you want to run the step 'I click the buy button' in a remote component named 'traderUI'. 
 
-The suffix `in traderUI` tells the Remoting handler that you want to run the step 'I click the buy button' in a remote component named traderUI. 
+The remoting handler will then look for a remote component called traderUI, and will attempt to call the exported step with the pattern 'I click the buy button'
 
-The remoting handler will then look for a remote component called traderUI, and will call the exported step with the pattern 'I click the buy button'
 
 **Locating the remote process**
 
-We just need to add a property which will tell Chorus' Remoting Handler where traderUI is running. This is done by adding a properties file to add configuration for the feature.
+We just need to add a property which will tell Chorus' Remoting Handler where traderUI is running and how to connect to it. 
+This is done by adding a properties file next to the feature file, so the Chorus interpreter can find it.
  
 So in the same directory as the .feature file add a properties file
 
-For a feature file named `myfeature.feature`, you would add a `myfeature.properties` with the contents:
+For a feature file named `clickbuy.feature`, you would add a `clickbuy.properties` with the contents:
 
 	remoting.traderUI=jmx:myserver:18806
 
-Now for any step with the suffix `in myComponent` the Chorus interpreter will connect to myserver:18806 to find the exported handler
+Now for any step with the suffix `in traderUI` the Chorus interpreter will connect to myserver:18806 to find the exported handler
 
-If you want to share properties between features, you can name the file `chorus.properties`  
+
+**More about Remoting properites**
 
 For all the supported RemotingHandler properties see [[Remoting Handler Properties|RemotingHandlerProperties]]
+If you want to share remoting properties between features, you can name the file `chorus.properties`  
 
 
 
