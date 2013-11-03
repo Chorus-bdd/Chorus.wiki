@@ -3,9 +3,9 @@ The component is a user interface which traders user to Buy stocks. We want to r
 
 **Export Handler classes**
 
-The first thing you need to do is export at least one handler class with step definitions from your remote component:
+The first thing we need to do is export at least one handler class with a step definition from our remote user interface component:
 
-First create a handler class with a 'click the buy button' step, and export it when your component starts up:
+First create a handler class with a 'click the buy button' step, and export it when the component starts up:
 
 	BuyButtonHandler handler1 = new BuyButtonHandler();
 	...
@@ -25,8 +25,7 @@ The BuyButtonHandler class may look like this:
 
 **Start the JMX management service**
 
-We need to make sure our remote component has the jmx management service enabled when started - this provides the network connectivity. 
-Chorus' exporter will be discoverable as a JMX bean within the jmx container. 
+We need to make sure our remote component has the jmx management service enabled when started - this provides the network connectivity. Chorus' exporter will be discoverable as a JMX bean within the jmx container. 
  
 This can be done by setting the following system properties when you start the java process:
 
@@ -43,7 +42,7 @@ This would generally be turned *on* in your testing environment, but *off* in pr
 
 **Calling Remote Steps**
 
-Now in our feature file we need to import the Remoting handler with Chorus' `Uses:` keyword
+Now at the top of our feature file we need to add the Remoting handler with Chorus' `Uses:` keyword
 
 	Uses: Remoting
 
@@ -51,7 +50,7 @@ Now in our feature file we need to import the Remoting handler with Chorus' `Use
 		Given I click the buy button in traderUI
                 ...
 
-Note, the 'I click the buy button' step above is suffixed with 'in traderUI'
+The 'I click the buy button' step is suffixed with 'in traderUI'
 
 Any step ending `in .*` or `from .*` will be matched by the `Remoting` Handler.  
 Here the suffix `in traderUI` tells the Remoting handler that you want to run the step 'I click the buy button' in a remote component named 'traderUI'. 
