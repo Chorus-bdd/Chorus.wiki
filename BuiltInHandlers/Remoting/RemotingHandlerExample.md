@@ -55,7 +55,7 @@ b) Do the same for tactical:
 		}
 	}
 
-c) For weapons control, I'm going to use a `PolledAssertion` to allow up to 10 seconds for the shields to go up. 
+c) For weapons control, I'm going to use the `@PassesWithin` annotation to allow up to 10 seconds for the shields to go up. 
 
 	@Hander("WeaponsControl")
 	public class WeaponsControlHandler {
