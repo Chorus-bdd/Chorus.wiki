@@ -1,15 +1,7 @@
-A handler class is a normal Java class which is annotated with the @Handler annotation  
-The following handler is named 'Simple Feature'
+A handler class is a Java class which is annotated with the @Handler annotation  
+Handler classes provide the Java code which executes for each test step.
 
-    import org.chorusbdd.chorus.annotations.Handler;
-
-    @Handler("Simple Feature")
-    public class SimpleFeatureHandler {
-    ...
-    }
-    
-    
-If the name ('Simple Feature') matches a Feature name from you feature files, the Handler will be used for that feature.
+Take the following feature file, simplefeature.feature
  
     Feature: Simple Feature
     
@@ -17,7 +9,21 @@ If the name ('Simple Feature') matches a Feature name from you feature files, th
             Given I run a simple step
             ...
 
-        
+    
+For this feature, Chorus will look for a handler class with an annotation which matches the feature name - `@Handler("Simple Feature")` :
+
+    import org.chorusbdd.chorus.annotations.Handler;
+
+    @Handler("Simple Feature")
+    public class SimpleFeatureHandler {
+
+        @Step("I run a simple step") 
+        public void runAStep() {
+            ...do something here
+        }
+
+    }
+            
 ### Naming extra Handlers with `Uses:` ###
 
 You can also use the `Uses:` keyword in your feature files to name other handler classes  
