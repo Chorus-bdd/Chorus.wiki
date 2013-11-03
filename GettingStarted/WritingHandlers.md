@@ -90,8 +90,7 @@ Below both of the step method arguments are ints, so Chorus will try to convert 
 
 ### Checking conditions and failing steps ###
 
-If you want to fail a step, simply throw an exception from the step method  
-A better way is to use the ChorusAssert or JUnit Assert methods, which will throw AssertionError on failure.
+If you want to fail a step, simply throw an exception from the step method  The recommended way to do this is to use the ChorusAssert or JUnit Assert methods, which will throw AssertionError on failure.
 
         
         @Step("The result is (\d+)") 
@@ -99,28 +98,13 @@ A better way is to use the ChorusAssert or JUnit Assert methods, which will thro
             ChorusAssert.assertEquals(result, this.actualResult);
         }
         
-        
-When testing distributed systems, you often need to allow some time for a condition to be satisfied  
-In this case, you can use PolledAssertion:  
-The example below waits for up to 10 seconds for the assertion to pass, checking periodically:
-        
-        @Step("The result is (\d+)") 
-        public void checkTheResult(int result) {
-            new PolledAssertion() {
-                public void validate() {
-                    ChorusAssert.assertEquals(result, this.actualResult);
-                }
-            }.await(10);
-        }
-        
-You can also test that a condition which is in initially true continues to be true for a period of time
-The below checks the condition passes for five seconds:
+### Handling latency when testing conditions ###
 
-        new PolledAssertion() {
-            public void validate() {
-                ChorusAssert.assertEquals(result, this.actualResult);
-            }
-        }.check(5);
+When testing distributed systems, you often need to allow some time for a condition to be satisfied  
+In this case, you can use the @PassesWithin annotation, to allow a certain amount of time within which your Assertion should succeed.
+
+See [[PassesWithinAnnotation]] 
+
 
 ### Marking steps Pending ###
 
