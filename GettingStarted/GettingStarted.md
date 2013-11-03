@@ -7,6 +7,10 @@ To make the features pass, supply some java classes which implement the logic to
 
 See [[Writing Handlers|WritingHandlers]] for tips on writing handler classes
 
-You will need to provide handler classes to implement your own test steps, but Chorus also provides some built in handlers. For distributed testing, you can use the Remoting handler. To start and stop processes, you can use the Processes handler. But you don't have to use these capabilities - you can also use Chorus standalone if you wish, for testing an individual component.
+You will need to provide handler classes to implement your own test steps, but Chorus also provides some [[Built In Handlers|BuiltInHandlers]] which provide standard steps which help to accomplish some useful things. 
+
+For example, for distributed testing, you can use the Remoting handler. To start and stop processes, you can use steps provided by the Processes handler. 
+
+But you don't have to use these handlers and their capabilities - you can use Chorus without them if you wish, for testing an individual component, or invent your own.
 
 Enough theory, time for a [[Simple Example|SimpleExample]]
