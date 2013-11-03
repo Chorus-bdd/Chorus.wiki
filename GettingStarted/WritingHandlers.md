@@ -26,13 +26,16 @@ For this feature, Chorus will look for a handler class with an annotation which 
             
 ### Naming extra Handlers with `Uses:` ###
 
-You can also use the `Uses:` keyword in your feature files to name other handler classes  
-The following feature would use the handler class annotated `@Handler("My Shared Handler")`, `@Handler("Remoting")` and, if it exists, the `@Handler("Simple Feature")` handler which would be the default:
+You can also add the `Uses:` keyword to the top of your feature files to name other handler classes.  
 
     Uses: My Shared Handler
     Uses: Remoting
     
     Feature: Simple Feature
+
+The feature above would use handler class annotated `@Handler("My Shared Handler")`, `@Handler("Remoting")` as well as, if it exists, the `@Handler("Simple Feature")` handler which is the default.
+
+This mechanism enables you to share some handler classes between multiple features.
         
 n.b. the `Uses:` keyword is a Chorus extension, it is not part of the original Gherkin syntax
 
