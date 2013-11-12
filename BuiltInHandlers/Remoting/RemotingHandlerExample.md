@@ -10,9 +10,9 @@ Let's see if we can use Chorus to test our spacecraft's battle readiness:
 
 	Feature: Cylon Base Ship Attack
 	
-	    Scenario:  Shields up when Base Ship Detected
-		    Given spacecraft is not docked in navigation
-		    When I detect a cylon base ship in tactical
+	    Scenario:  Shields up when Cylon Ship Detected
+		    Given the spacecraft is undocked in navigation
+		    When a Cylon base ship is detected in tactical
 		    Then shields go up in weaponsControl
 		    
 		
@@ -34,7 +34,7 @@ a) Write a NavigationHandler for the navigation process, and export it:
 	@Handler("Navigation")
 	public class NavigationHandler {
 		
-		@Step("spacecraft is not docked")
+		@Step("the spacecraft is undocked")
 		public void undock() {
 			... publish a message to simulate undocking
 		}
@@ -49,7 +49,7 @@ b) Do the same for tactical:
 	@Handler("Tactical")
 	public class TacticalHandler {
 
-		@Step("I detect a cylon base ship")
+		@Step("a Cylon base ship is detected")
 		public void setBaseShipDetected() {
 			... publish a message to simulate detecting a base ship
 		}
