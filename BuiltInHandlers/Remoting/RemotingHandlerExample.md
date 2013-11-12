@@ -12,7 +12,7 @@ Let's see if we can use Chorus to test our spacecraft's battle readiness:
 	
 	    Scenario:  Shields up when Cylon Ship Detected
 		    Given the spacecraft is undocked in navigation
-		    When a Cylon base ship is detected in tactical
+		    When a Cylon ship is detected in tactical
 		    Then shields go up in weaponsControl
 		    
 		
@@ -49,9 +49,9 @@ b) Do the same for tactical:
 	@Handler("Tactical")
 	public class TacticalHandler {
 
-		@Step("a Cylon base ship is detected")
+		@Step("a Cylon ship is detected")
 		public void setBaseShipDetected() {
-			... publish a message to simulate detecting a base ship
+			... publish a message to simulate detecting a Cylon ship
 		}
 	}
 
