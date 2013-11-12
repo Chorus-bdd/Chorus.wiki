@@ -36,7 +36,7 @@ The above step would be polled repeatedly for one second. It will fail initially
 
 If the step method is still failing with an error after one second has elapsed, then the final error will be propagated, and the step will fail
 
-This is much more efficient, both in speed of execution and in clarity, than adding a sleep step to the scenario.
+This is much more efficient, both in speed of execution and in clarity, than adding a wait step to the scenario.
 
 ###Poll Mode###
 
