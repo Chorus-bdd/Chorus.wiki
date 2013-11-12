@@ -1,4 +1,4 @@
-Distributed testing is a particular strength of Chorus. 
+Chorus has some unique capabilities for distributed testing: 
 
 To help test distributed systems, the Remoting handler allows you to export test steps from remote components, and have the interpreter call those components over the network to run test steps.
 
