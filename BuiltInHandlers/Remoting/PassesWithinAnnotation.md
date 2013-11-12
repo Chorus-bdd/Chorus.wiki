@@ -15,12 +15,11 @@ The effect of this is
 - the tests take a lot longer to run
 - the scenarios are less easy to read and understand since there are so many wait steps
 
-###@PassesWithin###
-
 Chorus provides a solution in the form of the `@PassesWithin` annotation
 
-This can be added to any step method. When the Chorus interpreter executes the step, it will poll the step method repeatedly 
-for a length of time waiting for it to pass.
+###@PassesWithin###
+
+The `@PassesWithin` annotation can be added to any step method. When the Chorus interpreter executes the step, it will poll the step method repeatedly for a length of time waiting for it to pass.
 
 The step is considered to pass when it does not throw an AssertionError (if JUnit or ChrousAssert assertions fail), or another Throwable 
 
