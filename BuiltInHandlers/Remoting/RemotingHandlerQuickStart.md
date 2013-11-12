@@ -1,9 +1,10 @@
-Let's pretend we are running a remote component which we want to involve in a Chorus feature.
-The component is a user interface which traders user to Buy stocks. We want to remotely click the 'Buy' button as a step in our test feature
+Let's pretend we have an integration test environment all ready to run some tests. Several components are running, and we wish to write a feature which tests these components are interacting in the way we expect.
+
+One component is a user interface which traders user to Buy stocks. This component is called *traderUI*. We want to remotely click the 'Buy' button as a step in our test feature
+
+The first thing we need to do is export a handler class with a step definition from the user interface component:
 
 **Export Handler classes**
-
-The first thing we need to do is export at least one handler class with a step definition from our remote user interface component:
 
 First create a handler class with a 'click the buy button' step, and export it when the component starts up:
 
@@ -25,7 +26,7 @@ The BuyButtonHandler class may look like this:
 
 **Start the JMX management service**
 
-We need to make sure our remote component has the jmx management service enabled when started - this provides the network connectivity. Chorus' exporter will be discoverable as a JMX bean within the jmx container. 
+We need to make sure our user interface component has the jmx management service enabled when it is started up - this provides the network connectivity. Chorus' exporter will be discoverable as a JMX bean within the jmx container. 
  
 This can be done by setting the following system properties when you start the java process:
 
@@ -34,25 +35,29 @@ This can be done by setting the following system properties when you start the j
 	-Dcom.sun.management.jmxremote.authenticate=false
 	-Dcom.sun.management.jmxremote.port=${choose_a_port_number}
 
-You also need to set the following system property on your remote component to turn on chorus remoting.  
-This would generally be turned *on* in your testing environment, but *off* in production.
+You also need to set the following system property on your remote component to turn on chorus handler export. This would generally be turned *on* in your testing environment, but *off* in production.
 
 	-Dorg.chorusbdd.chorus.jmxexporter.enabled=true
 
 
-**Calling Remote Steps**
+**Calling Remote Steps from Chorus**
 
-Now at the top of our feature file we need to add the Remoting handler with Chorus' `Uses:` keyword
+We are going to run Chorus locally, and add a feature which calls the 'I click the buy button' step on the user interface component. 
+
+At the top of our feature file we need to add `Uses: Remoting`, to tell Chorus that we will use the built in Remoting Handler. The feature may start like this:
 
 	Uses: Remoting
 
-	Feature: I can click to buy 
-		Given I click the buy button in traderUI
+	Feature: I can buy some stocks 
+          
+           Scenario: Buy stocks in traderUI
+		When I click the buy button in traderUI
                 ...
 
-The 'I click the buy button' step is suffixed with 'in traderUI'
+Note that in the scenario above, the 'I click the buy button' step is suffixed with 'in traderUI'
 
-Any step ending `in .*` or `from .*` will be matched by the `Remoting` Handler.  
+Any step ending `in .*` or `from .*` will be matched by the `Remoting` Handler.
+  
 Here the suffix `in traderUI` tells the Remoting handler that you want to run the step 'I click the buy button' in a remote component named 'traderUI'. 
 
 The remoting handler will then look for a remote component called traderUI, and will attempt to call the exported step which matches the text 'I click the buy button'
@@ -60,7 +65,7 @@ The remoting handler will then look for a remote component called traderUI, and 
 
 **Locating the remote process**
 
-We just need to add a property which will tell Chorus' Remoting Handler where traderUI is running and how to connect to it. 
+We need to add a property which will tell Chorus' Remoting Handler where traderUI is running and how to connect to it. 
 This is done by adding a properties file next to the feature file, so the Chorus interpreter can find it.
  
 So in the same directory as the .feature file add a properties file
