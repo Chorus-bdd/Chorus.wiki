@@ -65,9 +65,9 @@ Here the suffix `in traderUI` tells the Remoting handler that you want to run th
 We need to add a property which will tell Chorus' Remoting Handler where traderUI is running and how to connect to it. 
 This is done by adding a properties file next to the feature file, so the Chorus interpreter can find it.
  
-So in the same directory as the .feature file add a properties file
+To do this we add a properties file in the same folder as the feature file, and with a similar name.
 
-For a feature file named `clickbuy.feature`, you would add a `clickbuy.properties` with the contents:
+e.g. For a feature file named `clickbuy.feature`, we would add a `clickbuy.properties` with the contents:
 
 	remoting.traderUI=jmx:myserver:18806
 
