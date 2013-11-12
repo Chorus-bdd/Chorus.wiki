@@ -84,12 +84,12 @@ The properties file contains three properties which tell the Chorus interpreter 
 
 ### Some observations about the architecture ###
 
-This is a real-time distributed system we are testing. We are assuming there are message feeds between each of the components. We assume that the Weapons Control component is subscribing to message feeds published by the various navigation and tactical computers in our test environment. It uses these message feeds to make strategic responses to certain situations (e.g. shields up). 
+This is a real-time distributed system we are testing and we assume there are message feeds between each of the components. We assume that the Weapons Control component is subscribing to messages published by the navigation and tactical computers in our integration testing environment. It uses these message feeds to make strategic responses to certain situations (e.g. shields up). 
 
 In our integration testing environment, we can test these responses are correct by sending a message to the navigation and tactical components, and asking them to temporarily change their published state. i.e. We are asking these components to publish mock data, to simulate a real condition occurring, so that we can test the outcome in the weapons control process.
 
-When `undock()` and `setBaseShipDetected()` are called on the navigation and tactical components, we will write some test code to change the status information published in the feeds. This will lead the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
+When the step methods `undock()` and `setBaseShipDetected()` are called on the navigation and tactical components, we will write some test code to change the status information published in the feeds. This will lead the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
 
-Since we are using message feeds there are latencies involved. The messages from the navigation and tactical components may take some time to arrive at weaponsControl. That's why we have used the `@PassesWithin` annotation in the weapons control step. This polls the method for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
+Since we are using message feeds there are latencies involved. The messages from the navigation and tactical components may take some time to arrive at weaponsControl. That's why we have used the [[@PassesWithin|PassesWithinAnnotation]] annotation in the weapons control step. This polls the method for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
 
    
