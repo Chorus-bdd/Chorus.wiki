@@ -1,4 +1,4 @@
-Chorus provides a built in handler called `Timers`
+Chorus provides a [[built in handler|BuiltInHandlers]] called `Timers`
 
 You can use this by adding the following to the top of your feature file:
 

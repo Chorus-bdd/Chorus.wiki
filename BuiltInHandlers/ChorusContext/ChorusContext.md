@@ -1,8 +1,9 @@
-When you run a normal (i.e. not distributed) chorus feature, all your steps execute in the same java process. This means you can make changes in local memory during a step which are then visible when subsequent steps are executed.
+When you run a normal (i.e. not distributed) chorus feature, all your steps execute in the same java process. 
+This means you can make changes in local memory during a step which are then visible when subsequent steps are executed.
 
-This doesn't work so well for distributed testing. A field value changed in memory in the interpreter session will not be visible to your remote components. For some tests this might be a problem. Hence there is a need for a mechanism which allows state to be shared between handler method invocations both locally and remotely - that mechanism is called the ChorusContext.  
+This doesn't work so well for distributed testing. A field value changed in memory in the interpreter session will not be visible to your remote components. Hence there is a need for a mechanism which allows state to be shared between handler method invocations both locally and remotely - that mechanism is called the ChorusContext.  
 
-ChorusContext is essentially a Map of key value pairs which is made available to each of your test steps implementations. For remote test steps, this Map is serialized and sent to your remote component when a step is invoked. Any changes made to it in the remote process are likewise propagated back to the interpreter once the step has completed.
+ChorusContext is essentially a Map of key value pairs which is made available to each of your test steps implementations. For remote test steps, this Map is serialized and sent to your remote component when a step is invoked. Any changes made to it in the remote process are likewise propagated back to the interpreter process once the step has completed.
 
 This can be essential in some types of testing. 
 
@@ -43,7 +44,7 @@ So the handler classes which I export from my remote components might look like 
 
 You can use the ChorusContext in both locally executed steps and remotely executed steps. At present ChorusContext
 allows you to store any object in the context - but to maintain compatibility with remoting protocols which may be 
-implemented for Chorus in future releases, it is recommended that you store only Strings, Dates, Numeric values, Lists 
+implemented for Chorus in future releases, it is recommended that you store only Strings, Dates, Number values, Lists 
 and Maps. 
 
 

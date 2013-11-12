@@ -3,5 +3,4 @@
 * - [[Remoting Handler Quick Start|RemotingHandlerQuickStart]]
 * - [[Remoting Handler Example|RemotingHandlerExample]]
 * - [[Remoting Handler Properties|RemotingHandlerProperties]]
-* - [[Chorus Context|ChorusContext]]
 * - [[Passes Within Annotation|PassesWithinAnnotation]]

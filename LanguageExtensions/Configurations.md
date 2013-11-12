@@ -16,7 +16,7 @@ With this added, the feature will be run once for each configuration name specif
 
 ###Using Configurations with Properties files###
 
-Some built in handlers uses properties files for configuration.  
+Some [[built in handlers|BuiltInHandlers.md]] use properties files for configuration.  
 When configurations are used:
 
 * Chorus will first read the properties from the standard locations
