@@ -12,7 +12,7 @@ our test suites we are always forced to use an upper bound as the wait period.
                            
 The problems with this are:
 
-- the tests take a lot longer to run
+- the tests take a lot longer to run, due to the addition of lots of fixed length sleeps
 - the scenarios are less easy to read and understand since there are so many wait steps
 
 Chorus provides a solution in the form of the `@PassesWithin` annotation
