@@ -10,7 +10,7 @@ Here the latency in the price change message between the myPricer and the trader
 the two steps. Of course we hope the latency will be a lot less than 1 second, however, to avoid occasional failures during
 our test suites we are always forced to use an upper bound as the wait period.
                            
-The effect of this is
+The problems with this are:
 
 - the tests take a lot longer to run
 - the scenarios are less easy to read and understand since there are so many wait steps
