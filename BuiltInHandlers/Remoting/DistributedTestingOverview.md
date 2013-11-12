@@ -14,7 +14,5 @@ See
 
 Another feature which makes Chorus remoting powerful is the `ChorusContext`. 
 
-ChorusContext is a Map containing state which is propagated to your handler classes (both local and remote) when steps are executed. This means that your local `@Step` methods can set variables in the context which are then available in subsequent steps, no matter whether those steps are executed locally or remotely.
-
-See [[Chorus Context|ChorusContext]] for more details
+[[Chorus Context|ChorusContext]]is a Map containing state which is propagated to your handler classes (both local and remote) when steps are executed. This means that your local `@Step` methods can set variables in the context which are then available in subsequent steps, no matter whether those steps are executed locally or remotely.
 
