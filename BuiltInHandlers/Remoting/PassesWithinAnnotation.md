@@ -60,9 +60,7 @@ To do this set the pollFrequencyInMilliseconds parameter:
 
 ###Default Parameter Values###
 
-You don't even need to set the length of the poll period. The default is 10 seconds.
-`@PassesWithin`
-So the above annotation with no parameters implies waiting for up to ten seconds for a condition to pass, polling every 200ms
+The default wait length is 10 seconds. So using the `@PassesWithin` annotation without any parameters implies waiting for up to ten seconds for a condition to pass, polling every 200ms
 
 
 
