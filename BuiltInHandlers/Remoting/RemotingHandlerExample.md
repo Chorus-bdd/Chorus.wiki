@@ -69,7 +69,7 @@ c) For weapons control, I'm going to use the `@PassesWithin` annotation to allow
 
 ### Getting this to run ###
 
-OK, so first we need to export the handlers from each of our components, and pull the big green lever which starts up all the components in our space ship simulation environment (UAT). Then, in order to run the tests, we need the feature file, and a properties file next to the .feature file which will tell the chorus interpreter how to connect to these remote components. 
+First we need to export the handlers from each of our components, and start up all the components in our space ship simulation environment (UAT). Then, in order to run the tests, we need to provide a feature file, and a properties file next to the .feature file which will tell the chorus interpreter how to connect to these remote components. 
 
 What we will end up with is the feature file (e.g. cylonBaseShipAttack.feature) next to a properties file (e.g. cylonBaseShipAttack.properties). 
 
@@ -84,12 +84,12 @@ The properties file contains three properties which tell the Chorus interpreter 
 
 ### Some observations about the architecture ###
 
-This is a real-time distributed system we are testing, and we assume there are message feeds between each of the components. We assume that the Weapons Control component is subscribing to message feeds published by the various navigation and tactical computers in our test environment. It uses these message feeds to make strategic responses to certain situations (e.g. shields up). 
+This is a real-time distributed system we are testing. We are assuming there are message feeds between each of the components. We assume that the Weapons Control component is subscribing to message feeds published by the various navigation and tactical computers in our test environment. It uses these message feeds to make strategic responses to certain situations (e.g. shields up). 
 
 In our integration testing environment, we can test these responses are correct by sending a message to the navigation and tactical components, and asking them to temporarily change their published state. i.e. We are asking these components to publish mock data, to simulate a real condition occurring, so that we can test the outcome in the weapons control process.
 
-When `undock()` and `setBaseShipDetected()` are called on the navigation and tactical components, we will write some test code to (temporarily) change the status information published in the feeds. This will lead the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
+When `undock()` and `setBaseShipDetected()` are called on the navigation and tactical components, we will write some test code to change the status information published in the feeds. This will lead the weapons control computer to think the spaceship is now undocked, and under attack. We can then test that shields go up, as expected.
 
-Since this is a distributed system using message feeds, there are latencies involved. The messages from the navigation and tactical components may take some time to arrive at weaponsControl. That's why we have used the `@PassesWithin` annotation in the weapons control step. This polls the method for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
+Since we are using message feeds there are latencies involved. The messages from the navigation and tactical components may take some time to arrive at weaponsControl. That's why we have used the `@PassesWithin` annotation in the weapons control step. This polls the method for a limited period, waiting for the assertion (shields are up) to be satisfied, instead of failing immediately if there is a small delay.
 
    
