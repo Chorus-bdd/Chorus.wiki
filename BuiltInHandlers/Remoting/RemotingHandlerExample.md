@@ -1,4 +1,4 @@
-Chorus is a futuristic test framework, so let's go with a futuristic example..
+Chorus is a futuristic test framework, so let's go with a fun and futuristic example..
 
 Let's assume I'm trying to test the systems on a spacecraft.
 Various distributed components control aspects of the flight.  
