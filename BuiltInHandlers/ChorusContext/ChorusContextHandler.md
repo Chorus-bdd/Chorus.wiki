@@ -1,6 +1,6 @@
 Chorus provides a [[built in handler|BuiltInHandlers]] called `ChorusContext`
 
-This handler is used to view or manipulate variables stored within the [[Chorus Context||ChorusContext]]
+This handler is used to view or manipulate variables stored within the [[Chorus Context|ChorusContext]]
 
 To use the handler, add `Uses: ChorusContext` to the top of your feature file.
 
