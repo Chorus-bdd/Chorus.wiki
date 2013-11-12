@@ -56,7 +56,7 @@ Then the java handler class:
         }
     }
 
-Look here for some [[notes on writing handler classes|WritingHandlers]]
+Look here for some [[notes on writing handler classes|HandlerClasses]]
 
 Here's the Calculator class itself:
 

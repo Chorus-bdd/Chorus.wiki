@@ -22,7 +22,7 @@ In most cases, where you are considering using a sleep, you would be better off 
 PolledAssertion repeatly checks a condition for a period of time, waiting for it to be satisfied.
 This approach can make your features run more quickly, and be less prone to make your tests fail due to timing-related issues.
 
-See [[Writing Handlers|WritingHandlers]] for examples of PolledAssertion
+See [[Handler Classes|HandlerClasses]] for examples of PolledAssertion
 
 ##Some other examples##
 

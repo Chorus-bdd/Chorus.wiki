@@ -1,4 +1,4 @@
-A handler class is a Java class which is annotated with the @Handler annotation  
+A 'Handler Class' is a Java class which is annotated with the @Handler annotation  
 Handler classes provide the Java code which executes for each test step.
 
 Take the following feature file, simplefeature.feature

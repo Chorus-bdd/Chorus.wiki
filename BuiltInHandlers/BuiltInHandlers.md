@@ -5,7 +5,7 @@ The Chorus framework has built in support for
 * [[Manipulate a map of variables between steps|ChorusContext]] - The `ChorusContext` handler
 * [[Timing and sleeping|TimersHandler]] - The `Timers` Handler
 
-These capabilities are provided as built-in handler classes  
+These capabilities are provided as built-in [[handler classes|HandlerClasses]]  
 These handler classes match steps in your feature files, just like your own handler classes. 
 
 You need to use the Chorus keyword `Uses:` to indicate you want to use the steps in a built in handler, just as you 

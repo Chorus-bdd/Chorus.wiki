@@ -26,7 +26,7 @@ To call steps on each of these components we are using the built in Chorus 'Remo
 
 ### What do we need to do to make this work? ###
 
-The first thing is to [[write Handler classes|WritingHandlers]] for each component, [[and export them|RemotingHandlerQuickStart]] 
+The first thing is to [[write Handler classes|HandlerClasses]] for each component, [[and export them|RemotingHandlerQuickStart]] 
 
 a) Write a NavigationHandler for the navigation process, and export it:
 
