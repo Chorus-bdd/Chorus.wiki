@@ -42,11 +42,11 @@ Put default properties into a properties file which is shared between features, 
 
 Properties for single feature should generally be located in a matching properties file:  
 e.g. `myfeature.feature`, `myfeature.properties`
-This properties file goes into the same directory as the .feature file
+This properties file goes into the same directory as the .feature file, or into a subdirectory named conf
 
 Chorus also looks in several locations for shared properties files:  
 It will look for a chorus.properties file at the top of your test classpath. 
-It will also look for chorus.properties files in the same directory as your feature files.  
+It will also look for chorus.properties files in the same directory as your feature files, or in the conf subdirectory
 
 The table below lists all possible locations for properties files. 
 
