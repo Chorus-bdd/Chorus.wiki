@@ -17,6 +17,13 @@ and for chrous-spring
 
 Alternatively, download links are below:
 
+###1.5.4###
+
+[[chorus-1.5.4.jar|1.5.4/chorus-1.5.4.jar]]  
+[[chorus-1.5.4-sources.jar|1.5.4/chorus-1.5.4-sources.jar]]  
+[[chorus-spring-1.5.4.jar|1.5.4/chorus-spring-1.5.4.jar]]  
+[[chorus-spring-1.5.4-sources.jar|1.5.4/chorus-spring-1.5.4-sources.jar]] 
+
 ###1.5.3###
 
 [[chorus-1.5.3.jar|1.5.3/chorus-1.5.3.jar]]  
