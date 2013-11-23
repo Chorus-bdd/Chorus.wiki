@@ -4,7 +4,7 @@ Chorus is a Behaviour Driven Development (BDD) testing framework written in Java
 
 Chorus supports 'Plain English' test features in the [Gherkin](https://github.com/cucumber/cucumber/wiki/Gherkin) language made famous by JBehave and Cucumber. 
 
-All BDD style frameworks have an interpreter which can find and execute step definitions locally. What distinguishes Chorus is the ability to locate and call test steps which are hosted in a remote process. Chorus allows you to export test step handlers from a remote component, and have the test interpreter locate and call them during a scenario. 
+What distinguishes Chorus is the ability to locate and call test steps which are hosted in a remote process. Chorus allows you to export step definitions from a remote component, and have the test interpreter locate and call them during a scenario. 
 
 **What does Chorus provide?**
 
