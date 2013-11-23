@@ -9,7 +9,7 @@ What distinguishes Chorus is the ability to locate and call test steps which are
 **What does Chorus provide?**
 
 * An interpreter for plain English BDD / Gherkin tests 
-* A handler for distributed test steps 
+* A handler for Remoting / distributed test steps 
 * A handler for Process control (start or stop processes during your test, match patterns against their output)
 * Several useful language extensions to the basic Gherkin syntax (see below)
 * Spring integration
