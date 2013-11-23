@@ -16,7 +16,7 @@ What distinguishes Chorus is the ability to locate and call test steps which are
 
 **Language extensions:**
 
-* *Step-Macro* - Group steps together and refer to them from different scenarios for reuse (DRY)
+* *Step-Macro* - Group steps for reuse and refer to them from different scenarios 
 * *Configurations* - Run a feature several times in different configurations
 
 Chorus is a pure-java solution with no third-party dependencies, which is easy to integrate with java projects.
