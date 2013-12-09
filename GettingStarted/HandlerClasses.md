@@ -1,5 +1,5 @@
 A 'Handler Class' is a Java class which is annotated with the @Handler annotation  
-Handler classes provide the Java code which executes for each test step.
+Handler classes provide the Java code which executes for each test step
 
 Take the following feature file, simplefeature.feature
  
@@ -146,7 +146,8 @@ You can add a method to your handler which is annotated `@Destroy` if you need t
                 ..do my tidy up logic here
             }
         }
-
+        
+It is also [[possible to scope a Handler class to Feature scope|HandlerScope]]
 
 ### Accessing interpreter context ###
 
@@ -165,6 +166,9 @@ This field will then have its value set at the start of each scenario:
 
             @ChorusResource("feature.token")
             FeatureToken featureToken;      //provides extra metadata about running feature
+            
+            @ChorusResource("scenario.token")
+            ScenarioToken scenarioToken;    //provides extra metadata about the running scenario
         }
         
 ### Storing values in ChorusContext ###
