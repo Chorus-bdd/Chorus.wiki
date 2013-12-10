@@ -47,7 +47,7 @@ So the handler classes which I export from my remote components might look like 
         ChorusContext.getContext().put("humidity", humidity);
     }
     
-    #DatabaseWriterHandler.java
+    #DatabaseWriterHandler.java                 
     ...
     @Step("the latest humidity value is recorded")
     public void checkRecorded() {
@@ -58,16 +58,6 @@ So the handler classes which I export from my remote components might look like 
 
 You can use the ChorusContext in both locally executed steps and remotely executed steps. 
 
-###Maintaining future compatibiliy###
-
-At present ChorusContext allows you to store any object in the context.
- 
-To maintain compatibility with language-neutral remoting protocols which may be implemented for Chorus in future releases, *it is recommended that you store only:*  
   
- * Primitive types
- * Strings
- * Dates
- * Lists
- * Maps 
 
 
