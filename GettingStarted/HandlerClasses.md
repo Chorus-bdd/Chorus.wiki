@@ -1,5 +1,7 @@
-A 'Handler Class' is a Java class which is annotated with the @Handler annotation  
-Handler classes provide the Java code which executes for each test step.
+A 'Handler' class is a Java class which is annotated with the @Handler annotation 
+ 
+Handler classes have methods annotated with the @Step annotation
+These methods provide the Java code which executes for each step in your test scenarios
 
 Take the following feature file, simplefeature.feature
  
@@ -10,7 +12,7 @@ Take the following feature file, simplefeature.feature
             ...
 
     
-For this feature, Chorus will look for a handler class with an annotation which matches the feature name - `@Handler("Simple Feature")` :
+For this feature, Chorus will look first for a handler class with an annotation which matches the feature name - `@Handler("Simple Feature")` :
 
     import org.chorusbdd.chorus.annotations.Handler;
 
@@ -33,9 +35,10 @@ You can also add the `Uses:` keyword to the top of your feature files to name ot
     
     Feature: Simple Feature
 
-The feature above would use handler class annotated `@Handler("My Shared Handler")`, `@Handler("Remoting")` as well as, if it exists, the `@Handler("Simple Feature")` handler which is the default.
+The feature above would use handler class annotated `@Handler("My Shared Handler")`, `@Handler("Remoting")` 
+The default handler `@Handler("Simple Feature")` will also be used, if it exists.
 
-This mechanism enables you to share some handler classes between multiple features.
+This mechanism enables you to reuse handler classes between multiple features.
         
 n.b. the `Uses:` keyword is a Chorus extension, it is not part of the original Gherkin syntax
 
@@ -65,7 +68,7 @@ The value of the `@Step` annotation can be a simple String, or a regular express
         }
         
 
-Where a regular expression is used, you can use capture groups in order to pick out variables  
+Where a regular expression is used, you can use capture groups in order to pick out variables.  
 For each capture group, you need to add an argument to your step method:
 
         #feature file:
@@ -146,7 +149,8 @@ You can add a method to your handler which is annotated `@Destroy` if you need t
                 ..do my tidy up logic here
             }
         }
-
+        
+It is also [[possible to scope a Handler class to Feature scope|HandlerScope]]
 
 ### Accessing interpreter context ###
 
@@ -165,6 +169,9 @@ This field will then have its value set at the start of each scenario:
 
             @ChorusResource("feature.token")
             FeatureToken featureToken;      //provides extra metadata about running feature
+            
+            @ChorusResource("scenario.token")
+            ScenarioToken scenarioToken;    //provides extra metadata about the running scenario
         }
         
 ### Storing values in ChorusContext ###
