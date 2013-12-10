@@ -22,5 +22,18 @@ You can then make use of the steps provided:
 n.b. Most often Context variables are set or updated by the step implementation methods in handler classes.
 The ChorusContext handler gives you the ability to view and manipulate these directly in your scenario.
 
+## Chorus Context with Feature-Start: ##
+
+The ChorusContext handler has some special support for [[Feature-Start: scenarios|FeatureStartAndEnd]]
+
+It is often useful to pre-populate the context with variables during Feature-Start: and have these made available
+to all subsequent scenarios.
+
+Provided you are using ChorusContext handler for your feature (`Uses: Chorus Context`), the handler will take a snapshot of variable state
+at the end of the Feature-Start: section, and restore this snapshot into the context at the start of each Scenario.
+
+*n.b. this snapshot contains a shallow copy of the ChorusContext, so any mutable values it in will not have their values reset if changed during a scenario.
+If this is a concern, make sure you only store immutable values in the context*
+
 
 

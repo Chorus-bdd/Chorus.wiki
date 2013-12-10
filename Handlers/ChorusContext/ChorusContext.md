@@ -1,16 +1,27 @@
 When you run a simple (i.e. not distributed) chorus feature, all your steps execute in the same java process. 
 This means you can make changes to field values during a step which are then visible when subsequent steps are executed.
 
-This doesn't work with distributed testing. A value changed in memory in the interpreter will not be visible to your remote components. Hence there is a need for a mechanism which allows state to be shared between handler method invocations both locally and remotely - that mechanism is called the ChorusContext.  
+This doesn't work so well with distributed testing. Values in memory in the interpreter will not be visible to your remote components. Hence there is a need for a mechanism which allows state to be shared between handlers both locally and remotely - that mechanism is called the ChorusContext.  
 
 ###Chorus Context###
 
 ChorusContext is a Map of key value pairs which is made available within each of your step methods.  
 
-For remote test steps, this Map is serialized and sent to your remote component when a step is invoked.  
+For remotely executed test steps, this Map is serialized and sent to your remote component when a step is invoked.  
 Any changes made to it in the remote process are propagated back to the interpreter process once the step has completed.
 
-This can be essential in some types of testing. 
+###What can I store in the Chorus Context?###
+
+The keys in the context Map are always Strings, and the values may be any Java object.
+
+However, if you are using Chorus' Remoting, we recommend only storing the following values in the context, since these will be compatible with language-neutral remoting protocols which are under development:
+ 
+* String
+* Number (apart from BigInteger & BigDecimal)
+* Boolean
+* byte[]
+* Map
+* List
 
 ###A Simple Example###
 
@@ -20,21 +31,22 @@ One process takes a reading for humidity and publishes it to a message queue. An
  
 I'd like to write an integration test to take a humidity reading and check that it is saved to the database
 
-When I write the test, I can't know what the humidity will be when it runs.  
-Rather than inject a mock value I'd like a solution which actually takes a real reading.  
-
 My test might be expressed in the following manner:
 
     Feature: Check Humidity Is Captured
         When I take a humidity reading in humiditySensor
-        Then the latest humidity value is recorded in databaseWriter
+        Then the humidity value is recorded in databaseWriter
+
+When I write the test, I can't know what the humidity will be when it runs.
+I could add a fixed mock value to the test and bypass the sensor reading, but really I'd like a solution which takes a real reading, so that my test also exercises the sensor logic.  
     
 I need some way to make sure databaseWriter has actually received and recorded the latest value.  
-The solution here is to save the humidity reading in the ChorusContext during 'I take a humidity reading', so that it is accessible during the subsequent step.
+The solution here is to store the humidity reading in the ChorusContext during the step 'I take a humidity reading'.  
+This will then be available to the databaseWriter component during the step 'the humidity value is recorded'
 
-Since humidity is a float value, I can do this with:
+The code to store the value is:
         `ChorusContext.getContext().put("humidity", humidity);`
-and
+and to read it:
         `float humidity = ChorusContext.getContext().get("humidity", Float.class);`
   
 So the handler classes which I export from my remote components might look like this:
@@ -52,12 +64,12 @@ So the handler classes which I export from my remote components might look like 
     @Step("the latest humidity value is recorded")
     public void checkRecorded() {
         float expectedHumidity = ChorusContext.getContext().get("humidity", Float.class);
-        float latestRecorded = loadLatestHumidity();
+        float latestRecorded = loadLatestHumidityFromDb();
         assertEquals(latestRecorded, expectedHumidity);
     }
 
 You can use the ChorusContext in both locally executed steps and remotely executed steps. 
 
-  
+
 
 
