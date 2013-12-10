@@ -1,6 +1,7 @@
-## &nbsp;Built In Handlers
+## &nbsp;Handlers
 * - [[Built In Handlers|BuiltInHandlers]]
 * - [[Handler Configuration|HandlerConfiguration]]
+* - [[Handler Scope|HandlerScope]]
 
 **Processes**
 * - [[Processes Overview|ProcessesOverview]]

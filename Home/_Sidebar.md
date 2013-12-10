@@ -12,9 +12,10 @@
 * - [[JUnit Integration|JUnitIntegration]]
 * - [[Tagging Scenarios|TaggingScenarios]]
 
-**Built In Handlers**
+**Handlers**
 * - [[Built In Handlers|BuiltInHandlers]]
 * - [[Handler Configuration|HandlerConfiguration]]
+* - [[Handler Scope|HandlerScope]]
 * - *Processes*
 * - &nbsp;&nbsp;[[Processes Overview|ProcessesOverview]]
 * - &nbsp;&nbsp;[[Processes Handler Quick Start|ProcessesHandlerQuickStart]]
@@ -34,6 +35,7 @@
 **Language Extensions**
 * - [[Step Macro|StepMacro]]
 * - [[Configurations|Configurations]]
+* - [[Feature Start And End|FeatureStartAndEnd]]
 
 **Resources**
 * - [[Download|Download]]
