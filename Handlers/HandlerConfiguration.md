@@ -2,7 +2,7 @@
 
 The built in Chorus handlers require some configuration properties. 
 
-Adding these configuration details to the feature file would not be ideal. The feature files are intented to be plain English. Instead, Chorus will allow you to place configuration into properties files.
+Adding these configuration details to the feature file would not be ideal since the feature files are intended to be plain English. Instead, Chorus will allow you to place configuration into properties files.
 
 ## Chorus Handler Properties ##
 
