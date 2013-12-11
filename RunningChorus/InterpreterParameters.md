@@ -1,4 +1,3 @@
-## Table of Chorus Interpreter Parameters ##
 
 When running the chorus interpreter, the following parameters are supported. 
  
