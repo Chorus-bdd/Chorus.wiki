@@ -14,10 +14,12 @@ What distinguishes Chorus is the ability to locate and call test steps which are
 * Several useful language extensions to the basic Gherkin syntax (see below)
 * Spring integration
 
-**Language extensions:**
+**Gherkin Language extensions:**
 
 * *Step-Macro* - Group steps for reuse and refer to them from different scenarios 
+* *Feature-Start and Feature-End* - special sections which perform setup and tear down at feature level
 * *Configurations* - Run the same feature with different configuration settings
+
 
 Chorus is a pure-java solution with no third-party dependencies, which is easy to integrate with java projects.
 It is available under the [[MIT License|http://opensource.org/licenses/MIT]]
