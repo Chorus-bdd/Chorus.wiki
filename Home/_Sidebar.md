@@ -3,18 +3,28 @@
 **Getting Started**
 * - [[Getting Started|GettingStarted]]
 * - [[Simple Example|SimpleExample]]
-* - [[Handler Classes|HandlerClasses]]
-* - [[Spring Integration|SpringIntegration]]
 
 **Running Chorus**
 * - [[Running Chorus|RunningChorus]]
 * - [[Interpreter Parameters|InterpreterParameters]]
 * - [[JUnit Integration|JUnitIntegration]]
 * - [[Tagging Scenarios|TaggingScenarios]]
+* - [[Spring Integration|SpringIntegration]]
 
-**Built In Handlers**
+**Language Extensions**
+* - [[Step Macro|StepMacro]]
+* - [[Configurations|Configurations]]
+* - [[Feature Start And End|FeatureStartAndEnd]]
+
+**Resources**
+* - [[Download|Download]]
+* - [[Changelist|Changelist]]
+
+**Handlers**
+* - [[Handler Classes|HandlerClasses]]
 * - [[Built In Handlers|BuiltInHandlers]]
 * - [[Handler Configuration|HandlerConfiguration]]
+* - [[Handler Scope|HandlerScope]]
 * - *Processes*
 * - &nbsp;&nbsp;[[Processes Overview|ProcessesOverview]]
 * - &nbsp;&nbsp;[[Processes Handler Quick Start|ProcessesHandlerQuickStart]]
@@ -30,11 +40,3 @@
 * - &nbsp;&nbsp;[[Chorus Context Handler|ChorusContextHandler]]
 * - *Timers*
 * - &nbsp;&nbsp;[[Timers Handler|TimersHandler]]
-
-**Language Extensions**
-* - [[Step Macro|StepMacro]]
-* - [[Configurations|Configurations]]
-
-**Resources**
-* - [[Download|Download]]
-* - [[Changelist|Changelist]]
