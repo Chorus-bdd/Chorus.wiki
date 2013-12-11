@@ -1,4 +1,5 @@
 ## &nbsp;Handlers
+* - [[Handler Classes|HandlerClasses]]
 * - [[Built In Handlers|BuiltInHandlers]]
 * - [[Handler Configuration|HandlerConfiguration]]
 * - [[Handler Scope|HandlerScope]]

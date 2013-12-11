@@ -3,8 +3,6 @@
 **Getting Started**
 * - [[Getting Started|GettingStarted]]
 * - [[Simple Example|SimpleExample]]
-* - [[Handler Classes|HandlerClasses]]
-* - [[Spring Integration|SpringIntegration]]
 
 **Running Chorus**
 * - [[Running Chorus|RunningChorus]]
@@ -13,6 +11,7 @@
 * - [[Tagging Scenarios|TaggingScenarios]]
 
 **Handlers**
+* - [[Handler Classes|HandlerClasses]]
 * - [[Built In Handlers|BuiltInHandlers]]
 * - [[Handler Configuration|HandlerConfiguration]]
 * - [[Handler Scope|HandlerScope]]
@@ -40,3 +39,4 @@
 **Resources**
 * - [[Download|Download]]
 * - [[Changelist|Changelist]]
+* - [[Spring Integration|SpringIntegration]]
