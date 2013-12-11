@@ -1,4 +1,3 @@
-
 ## Table of Chorus Interpreter Parameters ##
 
 When running the chorus interpreter, the following parameters are supported. 
@@ -107,5 +106,13 @@ Where a parameter value is set as a System property this will generally override
   <td>360</td>
   <td>-o 60</td>
   <td>Number of seconds after which a scenario will timeout. This should prevent a hung test case. Chorus will first try to interrupt the test thread. If this fails the chorus interpreter will be killed</td>
+</tr>
+<tr>
+  <td>-executionListener</td>
+  <td>-x</td>
+  <td>chorusExecutionListener</td>
+  <td></td>
+  <td>-x com.mycom.MyListener</td>
+  <td>One or more classes which implements org.chorusbdd.chorus.executionlistener.ExecutionListener to receive lifecycle callbacks during the interpeter session. Must provide a nullary constructor.</td>
 </tr>
 </table>
