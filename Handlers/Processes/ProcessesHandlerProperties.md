@@ -91,5 +91,10 @@ These properties can be set in a chorus.properties file (or myfeature.properties
 	<td>30</td>
 	<td>Maximum time to wait for a process to terminate in seconds</td>
 </tr>
+<tr>
+	<td>scope</td>
+	<td>scenario</td>
+	<td>The scope for the process, scenario or feature, feature scoped processes will be terminated at the end of the feature, scenario at the end of each scenario</td>
+</tr>
 
 </table>
