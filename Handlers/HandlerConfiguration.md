@@ -29,7 +29,7 @@ e.g, if the same value for port is used across three components, without a defau
 
 Instead I could simply set the port property for the remoting handler's **default** property group:
 
-* `remoting.**default**.port=10811`
+* `remoting.default.port=10811`
 
 I can still override that default by setting a value for a specific component  
 Put default properties into a properties file which is shared between features, such as chorus.properties
