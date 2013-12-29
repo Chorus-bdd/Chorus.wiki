@@ -152,7 +152,7 @@ Typically you may set defaults in the chorus.properties at top level in your cla
 The **handlerType** is only required where a properties file is general-purpose (e.g. (**chorus.properties**). 
 Such files may contain a mixture of properties for different handler types.
 
-In *handler-specific* properties files (e.g. **chorus-remoting.properties**) you can omit the handlerType token.
+In *handler-specific* properties files (e.g. **chorus-remoting.properties** or **(featurename)-remoting.propertes**) you can omit the handlerType token.
 
 e.g. 
 
