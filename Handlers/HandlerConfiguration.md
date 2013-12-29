@@ -154,13 +154,10 @@ Such files may contain a mixture of properties for different handler types.
 
 In *handler-specific* properties files (e.g. **chorus-remoting.properties** or **(featurename)-remoting.propertes**) you can omit the handlerType token.
 
-e.g. 
+e.g.
 
-    #file: myfeature.properties 
     remoting.tradeServer.port=18011
-    
-becomes:
+in a general-purpose properties file becomes:
 
-    #file: myfeature-remoting.properties
     tradeServer.port=18011
-
+in a Remoting-handler-specific properties file.
