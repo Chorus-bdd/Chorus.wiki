@@ -1,4 +1,3 @@
-
 The built in Chorus handlers require some configuration properties. 
 
 Adding these configuration details to the feature file would not be ideal since the feature files are intended to be plain English. Instead, Chorus will allow you to place configuration into properties files.
@@ -22,16 +21,15 @@ An example of a remoting property might therefore be
 ## Setting Defaults ##
 
 You can set defaults for property values.  
-e.g:
+e.g, if the same value for port is used across three components, without a default it would appear like this:
 
-* `remoting.tradeServer.port=18011`
+* `remoting.tradingServer.port=18011`
 * `remoting.pricingServer.port=10811`
 * `remoting.salesUI.port=10811`
 
-With a lot of components the above would get boring quickly.
-Instead I could simply set the property for the remoting handler's default property group:
+Instead I could simply set the port property for the remoting handler's **default** property group:
 
-* `remoting.default.port=10811`
+* `remoting.**default**.port=10811`
 
 I can still override that default by setting a value for a specific component  
 Put default properties into a properties file which is shared between features, such as chorus.properties
@@ -49,15 +47,16 @@ It will also look for chorus.properties files in the same directory as your feat
 
 The table below lists all possible locations for properties files. 
 
-Where the same property is set in two files, the file with highest precedence below will be used.  
-This allows you to set defaults at a high level which are overridden in more specific files.
+Where the same property is set in two files, the value from the file with highest precedence from the table  below will be used.  This allows you to set defaults which are overridden in more specific files.
 
-### Table of properties file locations: ###
+Typically you may set defaults in the chorus.properties at top level in your classpath, and override them in the properties files local to your features.
+
+### Table of properties file locations, lowest precedence first ###
 
 <br/>
 <table>
 <tr>
-  <th>Priority</th>
+  <th>Precedence</th>
   <th>Location</th>
   <th>File name</th>
   <th>Short form?</th>
