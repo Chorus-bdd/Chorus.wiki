@@ -9,4 +9,4 @@ You will need to provide your own `Handler` classes to implement your own test s
 
 Chorus also provides some [[Built In Handlers|BuiltInHandlers]]. These built in handlers provide build in support for some common testing requirements such as local process control and remoting.
 
-Enough theory, time for a [[Simple Example|SimpleExample]]
+It's time for a [[Simple Example|SimpleExample]]
