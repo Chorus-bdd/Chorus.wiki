@@ -7,6 +7,6 @@ To make the features pass, supply some java classes which implement the test ste
 
 You will need to provide your own `Handler` classes to implement your own test steps. 
 
-Chorus also provides some [[Built In Handlers|BuiltInHandlers]]. These built in handlers provide build in support for some common testing requirements such as local process control and remoting.
+Chorus also provides some [[Built In Handlers|BuiltInHandlers]]. These provide built in support for  local process control and remoting, for example. You can use the built in handlers as you would your own handler classes.
 
 It's time for a [[Simple Example|SimpleExample]]
