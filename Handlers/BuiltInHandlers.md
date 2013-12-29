@@ -2,7 +2,7 @@ The Chorus framework has built in support for
 
 * [[Testing distributed components|DistributedTestingOverview]] - The `Remoting` Handler
 * [[Starting and stopping processes|ProcessesOverview]] - The `Processes` Handler
-* [[Manipulate a map of variables between steps|ChorusContextHandler]] - The `ChorusContext` handler
+* [[Manipulate a map of variables within each Scenario|ChorusContextHandler]] - The `ChorusContext` handler
 * [[Timing and sleeping|TimersHandler]] - The `Timers` Handler
 
 These capabilities are provided as built-in [[handler classes|HandlerClasses]]  
