@@ -13,7 +13,7 @@ would with your own handler classes.
 
 e.g.  
 
-    Uses: Processes`  
+    Uses: Processes  
     Uses: Remoting 
     
     Feature: My feature using both processes and remoting
