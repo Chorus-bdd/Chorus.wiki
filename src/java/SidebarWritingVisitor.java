@@ -19,14 +19,14 @@ public class SidebarWritingVisitor implements WikiNodeVisitor {
 
     private void processFile(WikiNode wikiNode) {
         String buffer = wikiNode.isInSubFolder() ? "&nbsp;&nbsp;" : "";
-        sb.append("* - " + buffer + "[[" + wikiNode.getHumanReadableName() + "|" + wikiNode.getLinkPageName() + "]]\n");
+        sb.append("* - " + buffer + "[[" + wikiNode.getHumanReadableName() + "|" + wikiNode.getLinkPageName() + "]]" +  System.getProperty("line.separator"));
     }
 
     private void processDirectory(WikiNode wikiNode) {
         if ( wikiNode.isTopLevel() ) {
-            sb.append("\n**" + wikiNode.getHumanReadableName() + "**\n");
+            sb.append("\n**" + wikiNode.getHumanReadableName() + "**" +  System.getProperty("line.separator"));
         } else if ( ! wikiNode.isRoot() ) {
-            sb.append("* - *" + wikiNode.getHumanReadableName() +"*\n");
+            sb.append("* - *" + wikiNode.getHumanReadableName() +"*" +  System.getProperty("line.separator"));
         }
     }
     

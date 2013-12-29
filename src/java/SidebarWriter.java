@@ -79,7 +79,7 @@ public class SidebarWriter {
     private void writePageOrder(List<String> actualOrdering, File pageOrderFile) {
         StringBuilder sb = new StringBuilder();
         for (String s : actualOrdering) {
-            sb.append(s).append("\n");
+            sb.append(s).append("" +  System.getProperty("line.separator"));
         }
         SidebarUtils.writeFile(pageOrderFile, sb.toString());
     }

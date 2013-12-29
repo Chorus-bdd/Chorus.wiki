@@ -15,6 +15,6 @@ public class SidebarHeaderPostProcessor implements SidebarPostProcessor {
     }
     
     public String postProcess(String sidebar) {
-        return "## &nbsp;" + rootNode.getHumanReadableName() + "\n" + sidebar;
+        return "## &nbsp;" + rootNode.getHumanReadableName() + "" +  System.getProperty("line.separator") + sidebar;
     }
 }

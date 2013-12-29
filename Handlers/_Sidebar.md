@@ -1,24 +1,42 @@
-## &nbsp;Handlers
+## &nbsp;Chorus 
+
+**Getting Started**
+* - [[Getting Started|GettingStarted]]
+* - [[Simple Example|SimpleExample]]
+
+**Running Chorus**
+* - [[Running Chorus|RunningChorus]]
+* - [[Interpreter Parameters|InterpreterParameters]]
+* - [[JUnit Integration|JUnitIntegration]]
+* - [[Tagging Scenarios|TaggingScenarios]]
+
+**Handlers**
 * - [[Handler Classes|HandlerClasses]]
 * - [[Built In Handlers|BuiltInHandlers]]
 * - [[Handler Configuration|HandlerConfiguration]]
 * - [[Handler Scope|HandlerScope]]
+* - *Processes*
+* - &nbsp;&nbsp;[[Processes Overview|ProcessesOverview]]
+* - &nbsp;&nbsp;[[Processes Handler Quick Start|ProcessesHandlerQuickStart]]
+* - &nbsp;&nbsp;[[Processes Handler Properties|ProcessesHandlerProperties]]
+* - *Remoting*
+* - &nbsp;&nbsp;[[Distributed Testing Overview|DistributedTestingOverview]]
+* - &nbsp;&nbsp;[[Remoting Handler Quick Start|RemotingHandlerQuickStart]]
+* - &nbsp;&nbsp;[[Remoting Handler Example|RemotingHandlerExample]]
+* - &nbsp;&nbsp;[[Remoting Handler Properties|RemotingHandlerProperties]]
+* - &nbsp;&nbsp;[[Passes Within Annotation|PassesWithinAnnotation]]
+* - *Chorus Context*
+* - &nbsp;&nbsp;[[Chorus Context|ChorusContext]]
+* - &nbsp;&nbsp;[[Chorus Context Handler|ChorusContextHandler]]
+* - *Timers*
+* - &nbsp;&nbsp;[[Timers Handler|TimersHandler]]
 
-**Processes**
-* - [[Processes Overview|ProcessesOverview]]
-* - [[Processes Handler Quick Start|ProcessesHandlerQuickStart]]
-* - [[Processes Handler Properties|ProcessesHandlerProperties]]
+**Language Extensions**
+* - [[Step Macro|StepMacro]]
+* - [[Configurations|Configurations]]
+* - [[Feature Start And End|FeatureStartAndEnd]]
 
-**Remoting**
-* - [[Distributed Testing Overview|DistributedTestingOverview]]
-* - [[Remoting Handler Quick Start|RemotingHandlerQuickStart]]
-* - [[Remoting Handler Example|RemotingHandlerExample]]
-* - [[Remoting Handler Properties|RemotingHandlerProperties]]
-* - [[Passes Within Annotation|PassesWithinAnnotation]]
-
-**Chorus Context**
-* - [[Chorus Context|ChorusContext]]
-* - [[Chorus Context Handler|ChorusContextHandler]]
-
-**Timers**
-* - [[Timers Handler|TimersHandler]]
+**Resources**
+* - [[Download|Download]]
+* - [[Changelist|Changelist]]
+* - [[Spring Integration|SpringIntegration]]

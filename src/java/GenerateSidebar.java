@@ -19,7 +19,7 @@ public class GenerateSidebar {
         List<String> postProcessReplacements = readConfigFile(rootDir, "postProcessReplacements");
 
         WikiNode root = new SidebarWriter(rootDir, sidebarFile, fileFilterPatterns, postProcessReplacements).writeSidebar();
-        root.accept(new SidebarSectionVisitor(fileFilterPatterns, postProcessReplacements));
+        root.accept(new SidebarSectionVisitor(fileFilterPatterns, postProcessReplacements, rootDir));
     }
 
     private List<String> readConfigFile(File rootDir, String fileName) {
