@@ -7,14 +7,14 @@ Chorus supports 'Plain English' test features in the [Gherkin](https://github.co
 **What does Chorus provide?**
 
 * An interpreter for plain English BDD / Gherkin tests 
-* A handler for Remoting / distributed test steps 
-* A handler for Process control (start or stop processes during your test, match patterns against their output)
+* Support for Remoting / distributed test steps 
+* Support for Process control (start or stop processes during your test, match patterns against their output)
 * Several useful language extensions to the basic Gherkin syntax (see below)
 * Spring integration
 
 **Gherkin Language extensions:**
 
-* *Step-Macro* - Group steps for reuse and refer to them from different scenarios 
+* *Step-Macro* - Group steps together for reuse and refer to them from different scenarios 
 * *Feature-Start and Feature-End* - special sections which perform setup and tear down at feature level
 * *Configurations* - Run the same feature with different configuration settings
 
