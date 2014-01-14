@@ -17,6 +17,8 @@ and for chrous-spring
 
 Alternatively, download links are below:
 
+[[Changelist|Changelist]]
+
 ###1.6.1###
 
 [[chorus-1.6.1.jar|1.6.1/chorus-1.6.1.jar]]  
