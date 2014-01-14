@@ -19,7 +19,7 @@ These properties can be set in a chorus.properties file (or myfeature.properties
 <tr>
 	<td>pathToExecutable</td>
     <td>no default</td>
-	<td>Path to a non-java executable process or script, the path may be absolute or relative to the feature directory. The properties main class and pathToExecutable are mutually exclusive - you should either set mainclass (for a java process) or pathToExecutable, but not both</td>
+	<td>Path to a native executable process or script, the path may be absolute or relative to the feature directory. This property and the mainclass property are mutually exclusive - you should either one but not both</td>
 </tr>
 <tr>
 	<td>classpath</td>
