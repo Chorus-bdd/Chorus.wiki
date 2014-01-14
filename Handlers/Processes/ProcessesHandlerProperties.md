@@ -17,19 +17,24 @@ These properties can be set in a chorus.properties file (or myfeature.properties
 	<td>The class containing the main method which starts up your component</td>
 </tr>
 <tr>
+	<td>pathToExecutable</td>
+    <td>no default</td>
+	<td>Path to a non-java executable process or script, the path may be absolute or relative to the feature directory. The properties main class and pathToExecutable are mutually exclusive - you should either set mainclass (for a java process) or pathToExecutable, but not both</td>
+</tr>
+<tr>
 	<td>classpath</td>
 	<td>defaults to interpreter classpath</td>
-	<td>Set the classpath which will be used by your process</td>
+	<td>Set the classpath which will be used by your process (for java processes only)</td>
 </tr>
 <tr>
 	<td>args</td>
 	<td>no default</td>
-	<td>Arguments to pass to your processes' main method</td>
+	<td>Arguments to pass to your process</td>
 </tr>
 <tr>
 	<td>jvmargs</td>
 	<td>no default</td>
-	<td>system properties (-D switches) to use when starting the jvm for your process</td>
+	<td>system properties (-D switches) to use when starting the jvm for your process (java processes only)</td>
 </tr>
 <tr>
 	<td>logging</td>
@@ -79,12 +84,12 @@ These properties can be set in a chorus.properties file (or myfeature.properties
 <tr>
 	<td>jmxport</td>
 	<td>no default</td>
-	<td>Port on which to start the jmx management service for your process. This is required when you are using Remoting handler. Setting this property will also cause the system properties which turn on the jmx management service to be set</td>
+	<td>Port on which to start the jmx management service for your process. This is required when you are using Remoting handler. Setting this property will also cause the system properties which turn on the jmx management service to be set. (java processes only)</td>
 </tr>
 <tr>
 	<td>debugport</td>
 	<td>no default</td>
-	<td>Enable the debugger when starting the jvm and set it up to listen for connections on the port specified</td>
+	<td>Enable the debugger when starting the jvm and set it up to listen for connections on the port specified (java processes only)</td>
 </tr>
 <tr>
 	<td>terminateWaitTime</td>
