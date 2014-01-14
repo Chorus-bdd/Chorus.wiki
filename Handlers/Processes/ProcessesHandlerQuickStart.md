@@ -8,6 +8,22 @@ Make sure the ProcessesHandler is imported for your feature, with the `Uses: key
     Feature: My Feature
 
 
+###Configure the processes###
+
+Add a chorus.properties file in the same directory as your .feature file to configure the processes.
+(you could also create a feature specific properties file, myFeatureName.properties)
+
+    processes.publisher.mainclass=com.mycom.publisher.Publisher
+
+You must set a property for the main class of your process as above, other properties are optional
+
+The new process will pick up the same JVM and classpath as the chorus interpreter, but you can override these by setting properties.
+
+Separating configuration **publisher** from process name **pub1** allows you to start the same config several times under different names.
+
+For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
+
+
 ###Use the Processes handler step definitions to start and stop processes###
 
     I start a publisher process named pub1
@@ -45,22 +61,6 @@ You can also write input to a process which processes handler has started:
     I write the line 'my text here' to the myProcess process
     or
     I write 'my text no line terminator to be appended' to the myProcess process
-
-###Configure the processes###
-
-Add a chorus.properties file in the same directory as your .feature file to configure the processes.
-(you could also create a feature specific properties file, myFeatureName.properties)
-
-    processes.publisher.mainclass=com.mycom.publisher.Publisher
-
-You must set a property for the main class of your process as above, other properties are optional
-
-The new process will pick up the same JVM and classpath as the chorus interpreter, but you can override these by setting properties.
-
-Separating configuration **publisher** from process name **pub1** allows you to start the same config several times under different names.
-
-For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
-
 
 ###Logging from your processes###
 
