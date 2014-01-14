@@ -14,7 +14,7 @@ These properties can be set in a chorus.properties file (or myfeature.properties
 <tr>
 	<td>mainclass</td>
 	<td>no default, must be set</td>
-	<td>The class containing the main method which starts up your component</td>
+	<td>The class containing the main method which starts up your component (java processes only)</td>
 </tr>
 <tr>
 	<td>pathToExecutable</td>
