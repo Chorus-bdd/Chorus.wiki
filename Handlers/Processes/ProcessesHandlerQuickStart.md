@@ -1,4 +1,3 @@
-
 ###Import the Processes handler###
 
 Make sure the ProcessesHandler is imported for your feature, with the `Uses: keyword`
@@ -10,16 +9,16 @@ Make sure the ProcessesHandler is imported for your feature, with the `Uses: key
 
 ###Configure the processes###
 
-Add a chorus.properties file in the same directory as your .feature file to configure the processes.
-(you could also create a feature specific properties file, myFeatureName.properties)
+Add a myFeatureName.properties file in the same directory as your .feature file to configure the processes.
+
+e.g. for a feature file myFeatureName.feature add a myFeatureName.properties
+
+In the properties file you can declare the processes you will use in the feature.
+You must set a property for the main class of your process as above, other properties are optional
 
     processes.publisher.mainclass=com.mycom.publisher.Publisher
 
-You must set a property for the main class of your process as above, other properties are optional
-
-The new process will pick up the same JVM and classpath as the chorus interpreter, but you can override these by setting properties.
-
-Separating configuration **publisher** from process name **pub1** allows you to start the same config several times under different names.
+The new process will use the same JVM and classpath as the chorus interpreter, but you can override these by setting properties.
 
 For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
 
@@ -30,6 +29,7 @@ For a full list of processes properties see [[Processes Properties|ProcessesHand
     ...
     I stop the process named pub1
 
+Separating the process configuration **publisher** from process name **pub1** allows you to start the same config several times under different names.
 
 You don't generally need to stop processes explicitly. Every process started during a feature will be terminated when that feature is completed.
 
@@ -108,6 +108,8 @@ For full details on chorus properties files see [[Handler Configuration|HandlerC
 
 ###Enabling the Remoting Handler###
 
+It's a very common requirement to start a process using the Processes Handler and then call exported steps on it using the Remoting Handler
+
 If you wish to use the Remoting handler to run steps on the processes you are starting, you need to turn the jmx management service on for any processes you start (and have your processes export handler classes). Turn jmx on by setting the jmxport property
 
     processes.publisher.jmxport=1234
@@ -124,11 +126,8 @@ There are some other standard steps in your processes handler which are sometime
 
 ###Starting a process which is not a java process###
 
-It's easiest to define a script which can be called by the feature to do this
-The standard process properties are not used in this case.
-At present the script path must be relative to the feature directory 
-
-    I start a process using script 'myscript.bat' named script1
+You can set the property pathToExexutable to point to a script or native process.
+This may be either an absolute path or a path which is relative to the feature file directory
 
 
 
