@@ -6,11 +6,12 @@ Provided this is the case, it is possible to run any one scenario in isolation, 
 Generally, where each scenario shares some set up steps, these steps are put into a `Background:` section which is a standard part of the Cucumber / gherkin language.  
 The background section runs for every scenario.
 
-However, there are often valid and pragmatic reasons why you might want to perform set up and tear down at the feature level.  
+However, there are often valid and pragmatic reasons why you might want to perform background steps at the feature level.  
+
 For example:
 
 * The set up steps are especially expensive to perform
-* The set up steps sometimes fail - when this happens there is no point repeating those steps for all the scenarios in the feature
+* The set up steps sometimes fail - when this happens there is no point repeating that failure for all the scenarios in the feature
 
 To cater for this, Chorus adds two special sections to the Gherkin language.
 
@@ -22,7 +23,7 @@ These sections act like specialised scenarios, with the following important diff
 
 1. `Feature-Start:` section must appear before any other scenarios in the feature file
 2. `Feature-End:` section must appear after all other scenarios.
-3. `Feature-Start:` and `Feature-End:` cannot be tagged. This means they will always get run if any scenarios from the feature pass the tag rules.
+3. `Feature-Start:` and `Feature-End:` cannot be tagged. This means they will always get run if any other scenarios from the feature pass the tag rules.
 4. If `Feature-Start:` fails, no other scenarios from the feature will run, apart from `Feature-End:`
 5. `Background:` steps in the feature will not be included for the `Feature-Start:` and `Feature-End:`
 
