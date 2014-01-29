@@ -1,6 +1,6 @@
 Chorus JUnit integration enables you to run your Chorus features as a suite of JUnit tests.  
 
-This means they can be executed by tools (such as IDE) which provide JUnit support.
+This means they can be executed by tools (such as IDE) which provide JUnit support.  
 All you need to do is make sure the chorus.jar is in the classpath
 
 ###JUnit4 ChorusSuite Runner###
