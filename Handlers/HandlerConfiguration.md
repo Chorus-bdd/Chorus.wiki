@@ -1,4 +1,4 @@
-The built in Chorus handlers require some configuration properties. 
+The [[built in Chorus handlers|BuiltInHandlers]] require some configuration properties. 
 
 Adding these configuration details to the feature file would not be ideal since the feature files are intended to be plain English. Instead, Chorus will allow you to place configuration into properties files.
 
