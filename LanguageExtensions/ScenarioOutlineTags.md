@@ -1,5 +1,7 @@
 
-Chorus Scenario-Outline: can be used in an identical way to the standard Gherkin usage.
+Chorus supports Scenario-Outline:, and this can be used in an identical way to the standard Gherkin usage in Cucumber and other frameworks.
+
+Chorus extends this to allow you to add tags to individual rows in the example table.
 
 e.g.
 
