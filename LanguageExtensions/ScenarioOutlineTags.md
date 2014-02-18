@@ -21,7 +21,6 @@ In Chorus you can also add a `chorusTags` variable to the table
 If you do this, the tags will be added to the scenario for each row/scenario generated
 This can be used to allow you to execute a subset of the scenarios by specifying tags in your run configuration
 
-e.g.
         Examples:
             | myVariable | chorusTags |
             | value1     | @MyTag     |
@@ -32,7 +31,9 @@ Now if I run chorus with -t @MyTag, only the first example (value1) will get run
 
 ###Name of Scenario-Outline: Scenarios###
 
-To make Chorus' output clearer, the value from the first variable column will be appended to the name of each scenario generated from the table. To make this convention clearer, you may wish to define the first column as 'Name'. It doesn't matter if you don't refer to this variable anywhere in the Scenario-Outline: steps
+To make Chorus' output clearer, the value from the first variable column will be appended to the name of each scenario generated from the table.  
+To make this convention clearer, you may wish to define the first column as 'Name'.  
+It doesn't matter if you don't refer to this variable anywhere in the Scenario-Outline: steps
 
 eg.
 
@@ -48,8 +49,8 @@ eg.
         
 Here the generated scenarios will be called 
 
-Create parameterised scenarios [1] Example1
-and
+Create parameterised scenarios [1] Example1  
+and  
 Create parameterised scenarios [2] Example2
 
 
