@@ -1,11 +1,26 @@
+        
+### Version 1.6.3 ###
+        
+*Tagging for Scenario-Outline scenarios, OutputFormatter for interpreter output and logging, Console Mode for output*
+        
+| Changes in 1.6.3 |
+| ------ |
+| Better description for Scenario-Outline scenarios -  the first variable defined in each table row          is appended to the scenario name, to make it easier to match scenario to example in chorus' output |
+| Enable tagging for Scenario-Outline examples - if the examples table defines a variable with the name          chorusTags then use any values in that column as chorus tags for the generated scenarios |
+| Add support for configurable OutputFormatter, which can be used to change both Chorus interpreter output and logging output. |
+| Add an OutputFormatter for console output, and add a -c console mode switch to turn this on. In console mode Chorus shows an animated cursor for steps in progress |
+| Show the parent step for a step macro in the console output up front, before the child steps are executed, rather than waiting for the child steps to complete |
+| Add console output for long running test steps |
+| BUGFIX: Fix ProcessHandler for Mac/OS X when using JDK 1.5/1.6 |
+        
 ### Version 1.6.2 ###
         
 *Minor bugfix release*
         
 | Changes in 1.6.2 |
 | ------ |
-| BUGFIX: PassesWithin / PolledAssertion will now stop polling if the polled step method execution time overruns the specified period |      
-  
+| BUGFIX: PassesWithin / PolledAssertion will now stop polling if the polled step method execution time overruns the specified period |
+        
 ### Version 1.6.1 ###
         
 *Add support to allow non-java processes or scripts to be launched and configured with properties in the same manner as java processes.*

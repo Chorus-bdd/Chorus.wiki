@@ -4,7 +4,7 @@ If you are using maven for your project, the dependency would be declared as fol
     <dependency>
       <groupId>org.chorusbdd</groupId>
       <artifactId>chorus</artifactId>
-      <version>1.6.2</version>
+      <version>1.6.3</version>
     </dependency>
 
 and for chrous-spring
@@ -12,12 +12,19 @@ and for chrous-spring
     <dependency>
       <groupId>org.chorusbdd</groupId>
       <artifactId>chorus-spring</artifactId>
-      <version>1.6.2</version>
+      <version>1.6.3</version>
     </dependency
 
 Alternatively, download links are below:
 
 [[Changelist|Changelist]]
+
+###1.6.3###
+
+[[chorus-1.6.3.jar|1.6.3/chorus-1.6.3.jar]]  
+[[chorus-1.6.3-sources.jar|1.6.3/chorus-1.6.3-sources.jar]]  
+[[chorus-spring-1.6.3.jar|1.6.3/chorus-spring-1.6.3.jar]]  
+[[chorus-spring-1.6.3-sources.jar|1.6.3/chorus-spring-1.6.3-sources.jar]] 
 
 ###1.6.2###
 
