@@ -35,6 +35,7 @@
 * - [[Step Macro|StepMacro]]
 * - [[Configurations|Configurations]]
 * - [[Feature Start And End|FeatureStartAndEnd]]
+* - [[Scenario Outline Tags|ScenarioOutlineTags]]
 
 **Resources**
 * - [[Download|Download]]
