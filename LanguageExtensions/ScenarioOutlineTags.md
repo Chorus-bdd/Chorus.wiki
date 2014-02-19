@@ -2,7 +2,7 @@
 Chorus supports Scenario-Outline:, and this can be used in an identical way to the standard Gherkin usage in Cucumber and other frameworks.
 e.g.
 
-    Scenario-Outline: Create parametrised scenarios
+    Scenario-Outline: Create parameterised scenarios
         When I add placeholder variable <myVariable> to a step
         Then the placeholder is replaced with a value from the table
         And one scenario is generated for each table row
@@ -37,7 +37,7 @@ It doesn't matter if you don't refer to this variable anywhere in the Scenario-O
 
 eg.
 
-    Scenario-Outline: Create parametrised scenarios
+    Scenario-Outline: Create parameterised scenarios
         When I add placeholder variable <myVariable> to a step
         Then the placeholder is replaced with a value from the table
         And one scenario is generated for each table row
