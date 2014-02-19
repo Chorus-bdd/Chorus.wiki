@@ -14,7 +14,7 @@ e.g.
 
 ###Tagging Examples###
 
-Sometimes you may want to create a test suite which runs on a subset of the examples in the table.
+Sometimes you may want to create a test suite which runs a subset of the examples in the table.
 To facilitate this, Chorus extends this to allow you to add tags to individual rows in the example table.
 
 In Chorus you can also add a `chorusTags` variable to the table
