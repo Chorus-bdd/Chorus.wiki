@@ -1,11 +1,8 @@
 
 Chorus supports Scenario-Outline:, and this can be used in an identical way to the standard Gherkin usage in Cucumber and other frameworks.
-
-Chorus extends this to allow you to add tags to individual rows in the example table.
-
 e.g.
 
-    Scenario-Outline: Create parameterised scenarios
+    Scenario-Outline: Create parametrised scenarios
         When I add placeholder variable <myVariable> to a step
         Then the placeholder is replaced with a value from the table
         And one scenario is generated for each table row
@@ -16,7 +13,10 @@ e.g.
             | value2     |
 
 ###Tagging Examples###
-        
+
+Sometimes you may want to create a test suite which runs on a subset of the examples in the table.
+To facilitate this, Chorus extends this to allow you to add tags to individual rows in the example table.
+
 In Chorus you can also add a `chorusTags` variable to the table
 If you do this, the tags will be added to the scenario for each row/scenario generated
 This can be used to allow you to execute a subset of the scenarios by specifying tags in your run configuration
@@ -37,7 +37,7 @@ It doesn't matter if you don't refer to this variable anywhere in the Scenario-O
 
 eg.
 
-    Scenario-Outline: Create parameterised scenarios
+    Scenario-Outline: Create parametrised scenarios
         When I add placeholder variable <myVariable> to a step
         Then the placeholder is replaced with a value from the table
         And one scenario is generated for each table row
