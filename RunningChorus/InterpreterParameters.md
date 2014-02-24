@@ -114,4 +114,20 @@ Where a parameter value is set as a System property this will generally override
   <td>-x com.mycom.MyListener</td>
   <td>One or more classes which implements org.chorusbdd.chorus.executionlistener.ExecutionListener to receive lifecycle callbacks during the interpeter session. Must provide a nullary constructor.</td>
 </tr>
+<tr>
+  <td>-outputFormatter</td>
+  <td>-r</td>
+  <td>chorusOutputFormatter</td>
+  <td></td>
+  <td>--r com.mycom.MyFormatter</td>
+  <td>A formatter which handles Chorus' output. A custom implementation can be supplied to change the way interpreter output and logging is displayedA</td>
+</tr>
+<tr>
+  <td>-console</td>
+  <td>-c</td>
+  <td>chorusConsoleMode</td>
+  <td></td>
+  <td>-c</td>
+  <td>Turn on console output (better progress information). Use this switch when running Chorus in a console or IDE</td>
+</tr>
 </table>
