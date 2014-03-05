@@ -69,7 +69,7 @@ To do this we add a properties file in the same folder as the feature file, and 
 
 e.g. For a feature file named `clickbuy.feature`, we would add a `clickbuy.properties` with the contents:
 
-	remoting.traderUI=jmx:myserver:18806
+	remoting.traderUI.connection=jmx:myserver:18806
 
 Now for any step with the suffix `in traderUI` the Chorus interpreter will connect to myserver:18806 to find the exported handler
 
