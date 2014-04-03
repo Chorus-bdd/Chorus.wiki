@@ -52,7 +52,7 @@ are set up front:
             <fileset dir="${lib.dir}" includes="**/*.jar"/>
             <pathelement location="${build.dir}"/>
         </classpath>
-        <batchtest>
+        <batchtest todir="${dir.reports}">
             <fileset dir="${test.dir}" includes="${testclasses}"/>
             <formatter type="xml" usefile="true"/>                
         </batchtest>
@@ -94,7 +94,6 @@ The above example will find any .feature files in the directory ‘./features’
 You can pass to the suite() method any parameters you would be able to pass to Chorus on the command line.
 
 Adding a JUnit test suite for your Chorus features is also the easiest way to make your test run as part of an Ant or or Maven build.
-
 
 
 
