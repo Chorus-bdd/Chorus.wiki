@@ -52,7 +52,7 @@ are set up front:
             <fileset dir="${lib.dir}" includes="**/*.jar"/>
             <pathelement location="${build.dir}"/>
         </classpath>
-        <batchtest todir="${dir.reports}">
+        <batchtest todir="${report.test.dir}">
             <fileset dir="${test.dir}" includes="${testclasses}"/>
             <formatter type="xml" usefile="true"/>                
         </batchtest>
