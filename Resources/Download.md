@@ -7,7 +7,7 @@ If you are using maven for your project, the dependency would be declared as fol
       <version>1.6.4</version>
     </dependency>
 
-and for chrous-spring
+and for chorus-spring
 
     <dependency>
       <groupId>org.chorusbdd</groupId>
