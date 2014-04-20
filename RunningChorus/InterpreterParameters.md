@@ -19,7 +19,7 @@ Where a parameter value is set as a System property this will generally override
 <tr>
   <td>-handlerPackages -(h, chorusHandlerPackages)</td>
   <td>none, must be set</td>
-  <td>-h com.mycompany.mycomponent</td>
+  <td>-h com.mycompany</td>
   <td>Handler package names to restrict the search for handler classes. Any packages which are subpackages/descendants of the package names specified are also included</td>
 </tr>
 <tr>
@@ -67,7 +67,7 @@ Where a parameter value is set as a System property this will generally override
 <tr>
   <td>-logLevel (-l, chorusLogLevel)</td>
   <td>warn</td>
-  <td>-l (trace|debug|info|warn|error|fatal)</td>
+  <td>-l (trace|debug|info|<br/>warn|error|fatal)</td>
   <td>The log level to be used by Chorus' built in log provider</td>
 </tr>
 <tr>
