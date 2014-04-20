@@ -13,17 +13,17 @@ These properties can be set in a chorus.properties file (or myfeature.properties
 </tr>
 <tr>
 	<td>mainclass</td>
-	<td>no default, must be set</td>
+	<td>no default, must be set for Java processes</td>
 	<td>The class containing the main method which starts up your component (java processes only)</td>
 </tr>
 <tr>
 	<td>pathToExecutable</td>
-    <td>no default</td>
+    <td>no default, must be set for non-Java native processes</td>
 	<td>Path to a native executable process or script, the path may be absolute or relative to the feature directory. This property and the mainclass property are mutually exclusive - you should either one but not both</td>
 </tr>
 <tr>
 	<td>classpath</td>
-	<td>defaults to interpreter classpath</td>
+	<td>For Java, defaults to interpreter classpath</td>
 	<td>Set the classpath which will be used by your process (for java processes only)</td>
 </tr>
 <tr>

@@ -60,6 +60,8 @@ Look here for some [[notes on writing handler classes|HandlerClasses]]
 
 Here's the Calculator class itself:
 
+    package org.chorus.example;
+
     import java.util.Stack;
 
     public class Calculator {
