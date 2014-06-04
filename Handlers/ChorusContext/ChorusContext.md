@@ -78,7 +78,7 @@ For example, once the `humidity` variable is set in the context during the step 
 Your scenario would then look like the below:
 
     When I take a humidity reading in humiditySensor
-    Then the humidity value ${humidity} is recorded in databaseWriter
+    Then the humidity value ${humidity} was recorded in databaseWriter
 
 When the interpreter encounters a variable name in the format ${.*}, e.g. ${humidity}, it will replace it with the value stored in context under the same key, if there is one
 
