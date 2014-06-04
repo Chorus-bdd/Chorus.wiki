@@ -1,66 +1,106 @@
-###Import the Processes handler###
+Let's imagine you are writing a feature called Publisher Test
+This has a scenario in which you want to start a publisher process, which publishes some messages.
 
-Make sure the ProcessesHandler is imported for your feature, with the `Uses: keyword`
+###Create a feature file and import the Processes Handler###
+
+First you might create a feature file called `publisherTest.feature` which contains a scenario to start the publisher.
+
+At the top of your feature, make sure the Processes Handler is imported with the `Uses:` keyword
+
+The top of your feature file may look like this:
 
     Uses: Processes
 
-    Feature: My Feature
+      Feature: Publisher Test
+      
+        Scenario: I start a publisher process
+      
 
+###Now add a step to start the publisher process###
 
-###Configure the processes###
+The Processes handler provides built in steps to start and stop processes
+You can use these during the scenario to start and stop a 'publisher' process
 
-Add a myFeatureName.properties file in the same directory as your .feature file to configure the processes.
+    Scenario: I start a publisher process
+      When I start a publisher process named pub
+      ...
+      Then I stop the process named pub
 
-e.g. for a feature file myFeatureName.feature add a myFeatureName.properties
+Initially this will fail, since you have not yet provided any config to tell Chorus how to start a 'publisher'
 
-In the properties file you can declare the processes you will use in the feature.
-You must set a property for the main class of your process as above, other properties are optional
+###Configure the 'publisher' process###
+
+To configure the process, add a publisherTest.properties file in the same directory as your publisherTest.feature.
+
+In the properties file you can configure processes.
+For a Java process, you must set a property for the main class of your process as below:
 
     processes.publisher.mainclass=com.mycom.publisher.Publisher
 
-The new process will use the same JVM and classpath as the chorus interpreter, but you can override these by setting properties.
+The new process will use the same JVM and classpath as the chorus interpreter, but you can override these by setting other properties.
 
 For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
 
 
-###Use the Processes handler step definitions to start and stop processes###
+###Starting the same process under different names###
+
+In the example above, the configuration is called 'publisher' but the process is named 'pub'
+This distinction allows you to start multiple instances of the publisher process under different logical names:
 
     I start a publisher process named pub1
-    ...
-    I stop the process named pub1
+    I start a publisher process named pub2
 
-Separating the process configuration **publisher** from process name **pub1** allows you to start the same config several times under different names.
 
-You don't generally need to stop processes explicitly. Every process started during a feature will be terminated when that feature is completed.
+###Stopping the pub process###
 
-If you need to wait for a process to terminate...
+You don't generally need to stop processes explicitly using 'I stop the process' steps.  
+By default any processes started during a scenario will be terminated by Chorus when that scenario is completed.
 
-    I wait for the process pub1 to terminate
+###Setting a process to feature scope###
+
+If you wish to run a process throughout a feature, and reuse it between scenarios, you can configure it to be scoped at feature level, by setting the `scope` property:
+
+e.g. `processes.publisher.scope=feature`
+
+Then the process will not be stopped until feature end.
+
+If you do this it makes sense to start the process during Chorus' [[Feature-Start:|FeatureStartAndEnd]] section, which is a special scenario which always gets run before any others in the feature.
+
+
+###Waiting for a process to terminate###
+
+If you need to wait for a process to terminate there are steps for this..
+
+    I wait for the process pub to terminate
     or
-    I wait for up to 10 seconds for the process pub1 to terminate
+    I wait for up to 10 seconds for the process pub to terminate
 
 
 ###Matching output from processes###
 
-If you set a process stdOutMode or stdErrMode to 'captured' or 'capturedwithlog' then you can match expressions against its output
+If you set a process stdOutMode or stdErrMode to 'captured' or 'capturedwithlog' then you can match regular expressions against its output
 
     #file: myfeature.properties
     processes.myProcess.stdOutMode=captured
 
-    I read the line 'my .* pattern' from the myProcess process
+    I read the line 'my .* pattern' from the pub process
     or
-    I read the line 'my .* pattern' from the myProcess process std error
+    I read the line 'my .* pattern' from the pub process std error
     
     or if you are not expecting a line terminator: 
-    I read 'my .* pattern' from the myProcess process
+    I read 'my .* pattern' from the pub process
+    
+These steps will block for a period waiting to read the output from the process.
+If the output is not detected, eventually the step will timeout and fail
+The timeout length can be configured as a property.
     
 ###Writing to a process std input###
 
 You can also write input to a process which processes handler has started:
 
-    I write the line 'my text here' to the myProcess process
+    I write the line 'my text here' to the pub process
     or
-    I write 'my text no line terminator to be appended' to the myProcess process
+    I write 'my text no line terminator to be appended' to the pub process
 
 ###Logging from your processes###
 
@@ -126,7 +166,7 @@ There are some other standard steps in your processes handler which are sometime
 
 ###Starting a process which is not a java process###
 
-You can set the property pathToExexutable to point to a script or native process.
+Instead of setting main class, you can set the property `pathToExecutable` to point to a script or native process.
 This may be either an absolute path or a path which is relative to the feature file directory
 
 
