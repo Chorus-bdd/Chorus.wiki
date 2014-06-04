@@ -39,6 +39,7 @@ public class WikiNode {
         //camel case so split and add a space before each capital letter, remove trailing.md
         String n = getLinkPageName();
         n = n.replaceAll("\\d+-", "");
+        n = n.replaceAll("QuickStart", "");
         n = n.replaceAll("([A-Z])", " $1").trim();
         return n;
     }
