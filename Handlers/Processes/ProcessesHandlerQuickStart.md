@@ -41,8 +41,6 @@ The new process will use the same JVM and classpath as the chorus interpreter, b
 
 For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
 
-n.b. it's also possible to share process configurations between features in a chorus.properties file, either within a feature directory or at the top level on your classpath
-
 
 ###Starting the same process under different names###
 
