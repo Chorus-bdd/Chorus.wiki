@@ -1,8 +1,8 @@
-Let's pretend we have an integration test environment all ready to run some tests. Several components are running, and we wish to write a feature which tests these components are interacting in the way we expect.
+Let's pretend we have an integration test environment all ready to run some tests. We wish to write a feature which tests components are interacting in the way we expect.
 
 One component is a user interface which traders user to Buy stocks. This component is called *traderUI*. We want to remotely click the 'Buy' button as a step in our test feature
 
-The first thing we need to do is export a handler class with a step definition from the user interface component:
+The first thing we need to do is export a handler class with a step definition from the user interface component. 
 
 **Create and Export Handler classes**
 
@@ -43,16 +43,16 @@ You also need to set the following system property on your remote component to t
 
 **Calling Remote Steps from Chorus**
 
-We are going to run Chorus locally, and add a feature which calls the 'I click the buy button' step on the user interface component. 
+We are now going to run the Chorus interpreter, adding add a feature which calls the 'I click the buy button' step on the user interface component which is running remotely. 
 
 At the top of our feature file we need to add `Uses: Remoting`, to tell Chorus that we will use the built in Remoting Handler. The feature may start like this:
 
 	Uses: Remoting
 
-	Feature: I can buy some stocks 
+	  Feature: I can buy some stocks 
           
-     Scenario: Buy stocks in traderUI
-		When I click the buy button in traderUI
+             Scenario: Buy stocks in traderUI
+                When I click the buy button in traderUI
                 ...
 
 Note that in the scenario above, the 'I click the buy button' step is suffixed with 'in traderUI'
