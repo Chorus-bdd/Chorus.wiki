@@ -70,7 +70,7 @@ This is usually done by adding a properties file in the same folder as the featu
 
 e.g. For a feature file named `clickbuy.feature`, we would add a `clickbuy.properties` with the contents:
 
-	remoting.traderUI.connection=jmx:myserver:18806
+	remoting.traderUI.connection=jmx:myserver.mydomain.com:18806
 
 Now for any step with the suffix `in traderUI` the Chorus interpreter will connect to myserver:18806 to find the exported handler
 
