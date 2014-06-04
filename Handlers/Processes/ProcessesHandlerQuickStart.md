@@ -1,9 +1,9 @@
-Let's imagine you are writing a feature called Publisher Test
+Let's imagine you are writing a feature called Publisher Test  
 This has a scenario in which you want to start a publisher process, which publishes some messages.
 
 ###Create a feature file and import the Processes Handler###
 
-First you might create a feature file called `publisherTest.feature` which contains a scenario to start the publisher.
+First you might create a feature file called `publisherTest.feature`
 
 At the top of your feature, make sure the Processes Handler is imported with the `Uses:` keyword
 
@@ -40,6 +40,8 @@ For a Java process, you must set a property for the main class of your process a
 The new process will use the same JVM and classpath as the chorus interpreter, but you can override these by setting other properties.
 
 For a full list of processes properties see [[Processes Properties|ProcessesHandlerProperties]]
+
+n.b. it's also possible to share process configurations between features in a chorus.properties file, either within a feature directory or at the top level on your classpath
 
 
 ###Starting the same process under different names###
