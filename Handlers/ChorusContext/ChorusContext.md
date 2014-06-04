@@ -70,6 +70,24 @@ So the handler classes which I export from my remote components might look like 
 
 You can use the ChorusContext in both locally executed steps and remotely executed steps. 
 
+###Referencing Context Variables from Scenario steps###
 
+You can also reference a value stored in the chorus context directly from a scenario step.
+For example, once the `humidity` variable is set in the context during the step `I take a humidity reading` you could refer to it in the following step as `${humidity}`
 
+Your scenario would then look like the below:
 
+When I take a humidity reading in humiditySensor
+Then the humidity value ${humidity} is recorded in databaseWriter
+
+When the interpreter encounters a variable name in the format ${.*?} (e.g. ${humidity}) it attempts to replace it with a value from the context if there is one
+
+For the second step to pass you'd need add a parameterised step to check the humidity in databaseWriter:
+
+    @Step("the humidity value (.*) is recorded")
+    public void checkRecordedHumidity(float expectedHumidity) {
+        float latestRecorded = loadLatestHumidityFromDb();
+        assertEquals(latestRecorded, expectedHumidity);
+    }
+
+This technique can allow you to create more general step implementations which don't depend on specific values in the context
