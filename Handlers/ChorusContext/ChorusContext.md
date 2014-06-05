@@ -82,7 +82,7 @@ Your scenario would then look like the below:
 
 When the interpreter encounters a variable name in the format ${.*}, e.g. ${humidity}, it will replace it with the value stored in context under the same key, if there is one
 
-For the second step to pass you'd need add a parameterised step to check the humidity in databaseWriter:
+For the second step to pass you'd need add a parametrised step to check the humidity in databaseWriter:
 
     @Step("the humidity value (.*) was recorded")
     public void checkRecordedHumidity(float expectedHumidity) {
