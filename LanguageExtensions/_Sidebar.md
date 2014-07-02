@@ -1,4 +1,4 @@
-## &nbsp;Chorus 
+## &nbsp;Chorus Wiki
 
 **Getting Started**
 * - [[Getting Started|GettingStarted]]
@@ -27,6 +27,7 @@
 * - &nbsp;&nbsp;[[Passes Within Annotation|PassesWithinAnnotation]]
 * - *Chorus Context*
 * - &nbsp;&nbsp;[[Chorus Context|ChorusContext]]
+* - &nbsp;&nbsp;[[Variables In Steps|VariablesInSteps]]
 * - &nbsp;&nbsp;[[Chorus Context Handler|ChorusContextHandler]]
 * - *Timers*
 * - &nbsp;&nbsp;[[Timers Handler|TimersHandler]]
