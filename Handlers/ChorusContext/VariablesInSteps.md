@@ -21,15 +21,15 @@ Once this step is executed, the stockLevel is then set in the chorus context
 When the Chorus interpreter reads the reference to `${stockLevel}` in the subsequent step, it will expand this into the value stored in the context.
 It will then execute the step using the variable value.
 
-This can help to make your test steps more generic.
-With the variable expanded, your 'place an order step' can be implemented with a standard (\d+) wildcard for the item count this:
+This can help to make test steps more generic.
+With the variable expanded, the 'place an order step' is implemented with a standard (\d+) wildcard for the item count this:
 
      @Step("I place and order for (\\d+) '(.*)')
      public void placeAnOrder(int itemCount, String itemDescription) {
         ...
      }
 
-Otherwise you would need to add some logic to read the stockLevel within the 'I place an order' step
+Otherwise we would need to add some logic to read the stockLevel within the 'I place an order' step
 
      @Step("I place and order for '(.*)')
      public void placeAnOrder(String itemDescription) {
@@ -37,5 +37,5 @@ Otherwise you would need to add some logic to read the stockLevel within the 'I 
      }
 
 That's not as nice..
-Now you have now tied the 'place and order' step to the specific variable named stockLevel
+Now we have now tied the 'place and order' step to a specific variable named stockLevel
 Any usage of this step must now ensure the stockLevel variable has been set up front
