@@ -35,13 +35,13 @@ Otherwise we need to add some logic to read the stockLevel from the context with
      }
 
 That's not as nice..
-Now we have now tied the 'place and order' step to a specific variable named stockLevel
+Now we have now tied the 'place and order' step to a specific variable named stockLevel.
 Any usage of this step must now ensure the stockLevel variable has been set up front
 
 
 ###Using the 'lastResult' variable###
 
-In the example above, the 'I get the stock level' step must set the variable 'stockLevel' im the context.
+In the example above, the 'I get the stock level' step must set the variable 'stockLevel' in the context.
 That might be done like this:
 
 
@@ -52,7 +52,7 @@ That might be done like this:
      }
 
 
-That's all very well, but it's not the most elegant solution. We can do better.
+That's all very well, but it's not the most elegant solution...
 
 Chorus also has the ability to store the returned value of the last step method invoked in the variable 'lastResult'
 To make use of this, simply return a value from the step method:
