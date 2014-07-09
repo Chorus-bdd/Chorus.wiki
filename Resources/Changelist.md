@@ -1,8 +1,16 @@
 
+### Version 1.6.7 ###
+        
+*A minor fix to remove some unnecessary null results from the console output when connecting to components using chorus version before 1.6.6*
+        
+| Changes in 1.6.7 |
+| ------ |
+| BUGFIX: Fix handling of null results in console output with earlier verisons of the chorus remoting api |
+        
 ### Version 1.6.6 ###
-
+        
 *Set the lastResult variable into ChorusContext following each step*
-
+        
 | Changes in 1.6.6 |
 | ------ |
 | Remove the legacy JUnitSuiteRunner (use @Uses(ChorusSuite.class) instead) |
@@ -10,14 +18,14 @@
 | Set the lastResult variable into ChorusContext following each step |
 | Coerce the String null to java null when captured as a step method parameter |
 | Distinguish variable exists with a null value from variable doesn't exist in ChrousContextHandler |
-
+        
 ### Version 1.6.5 ###
         
 *Expand chorus context variables in steps prior to execution, improve ChorusContextHandler*
         
 | Changes in 1.6.5 |
 | ------ |
-| Where a step contains a variable in the form ${variableName} replace this with the value of the variable from the chorus context if available |
+| Where a step contains a variable in the form ${variableName} replace this with the value of the         variable from the chorus context if available |
 | Support some basic mathematical operations in the Chorus Context Handler |
         
 ### Version 1.6.4 ###

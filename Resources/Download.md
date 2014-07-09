@@ -19,6 +19,13 @@ Alternatively, download links are below:
 
 [[Changelist|Changelist]]
 
+###1.6.7###
+
+[[chorus-1.6.7.jar|1.6.7/chorus-1.6.7.jar]]  
+[[chorus-1.6.7-sources.jar|1.6.7/chorus-1.6.7-sources.jar]]  
+[[chorus-spring-1.6.7.jar|1.6.7/chorus-spring-1.6.7.jar]]  
+[[chorus-spring-1.6.7-sources.jar|1.6.7/chorus-spring-1.6.7-sources.jar]] 
+
 ###1.6.6###
 
 [[chorus-1.6.6.jar|1.6.6/chorus-1.6.6.jar]]  
