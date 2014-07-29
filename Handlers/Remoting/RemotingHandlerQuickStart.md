@@ -11,7 +11,7 @@ First create a handler class with a 'click the buy button' step
 The BuyButtonHandler class may look like this:
 
     @Handler("Buy Button")
-    public class ByButtonHandler {
+    public class BuyButtonHandler {
      
         @Step("I click the buy button")
         public void clickBuyButton() {
@@ -49,7 +49,7 @@ At the top of our feature file we need to add `Uses: Remoting`, to tell Chorus t
 
 	Uses: Remoting
 
-	  Feature: I can buy some stocks 
+	  Feature: Buy Button 
           
              Scenario: Buy stocks in traderUI
                 When I click the buy button in traderUI
