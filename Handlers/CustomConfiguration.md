@@ -2,9 +2,16 @@ If you write your own handler classes you can configure them with property files
 
 There are two ways to do this:
 
-##Quick and Easy##
+##Read a properties file directly##
 
-Using this method you can read a standard Java property file residing in the local directory where your feature file is.
+Using this method you can read a standard Java properties file from the local directory where your feature file is.
+
+With this method you access the Java Properties object directly.
+
+The built in handler classes validate these properties and convert them to a handler-specific config class.
+The 2.0.x release will provide a documented way for you to leverage this mechanism, but it is not so easy in 1.6.x
+
+This method also doesn't allow you to set default values in a chorus.properties file
 
     @Handler("LoadMyPropertiesHandler")
     public class LoadMyPropertiesHandler {
