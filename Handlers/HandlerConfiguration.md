@@ -6,12 +6,12 @@ Adding these configuration details to the feature file would not be ideal since 
 
 Chorus properties look like this:
 
-    (handlerType.)propertyGroup.propertyName=propertyValue
+    (handlerType.)configName.propertyName=propertyValue
 
 * **handlerType** identifies the handler type by which the property is used, e.g. **remoting** indicates the `RemotingHandler`
-* **propertyGroup** may have varying interpretations.
-   For the `RemotingHandler` this represents the name of a remote component we want to test
-* **propertyName** identifies a property within the propertyGroup.
+* **configName** the name of the properties group.
+   e.g. for the `RemotingHandler` this represents the name of a remote component we want to test
+* **propertyName** identifies a property.
    e.g. **port** might identify the network port for a remote component
 
 An example of a remoting property might therefore be

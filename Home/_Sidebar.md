@@ -1,4 +1,4 @@
-## &nbsp;Chorus Wiki
+## &nbsp;choruswiki
 
 **Getting Started**
 * - [[Getting Started|GettingStarted]]
@@ -14,6 +14,7 @@
 * - [[Handler Classes|HandlerClasses]]
 * - [[Built In Handlers|BuiltInHandlers]]
 * - [[Handler Configuration|HandlerConfiguration]]
+* - [[Custom Configuration|CustomConfiguration]]
 * - [[Handler Scope|HandlerScope]]
 * - *Processes*
 * - &nbsp;&nbsp;[[Processes Overview|ProcessesOverview]]
