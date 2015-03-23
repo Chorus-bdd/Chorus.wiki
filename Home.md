@@ -1,4 +1,4 @@
-## Docs for 2.0.0
+## Docs for 2.x.x
 
 The Chorus documentation for release 2.0.0 has now moved here:
 
